@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 10 - Diagnostico y mantenimiento de redes</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 10/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Diagnostico y mantenimiento de redes</h1>
+    <p>Metodos sistemáticos para identificar, localizar y resolver fallas en infraestructuras de red utilizando comandos de diagnóstico, herramientas especializadas y planes de mantenimiento preventivo.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <!-- Proposito -->
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra <b>diagnosticar de forma sistematica</b> fallas de conectividad en una red de datos utilizando comandos del sistema operativo, comprender la relation entre capas del modelo OSI y los sintomas de cada tipo de fallo, y aplicar un plan de mantenimiento preventivo y correctivo en instalaciones de red y videovigilancia.</p>
+      <div class="callout"><b>Meta:</b> resolver al menos 3 problemas de red distintos (fisico, de configuracion y de servicios) siguiendo un procedimiento documentado y verificable.</div>
+    </section>
+
+    <!-- Distribucion -->
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>
+        45 min - conceptos y comandos<br>
+        75 min - practica guiada de diagnostico<br>
+        20 min - caso aplicado<br>
+        10 min - evaluacion
+      </p>
+      <div class="callout callout-success" style="margin-top:14px">
+        <b>Prerrequisitos:</b> Temas 1-9 (conceptos basicos de redes, direccionamiento IP, topologias).
+      </div>
+    </aside>
+
+    <!-- Contenido principal con tabs -->
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+
+        <!-- TAB: Conceptos -->
+        <div id="tab-concepts" class="tab-content active">
+          <h3>Modelo OSI y diagnostico por capas</h3>
+          <p>El diagnostico de red mas eficiente sigue el modelo OSI de abajo hacia arriba. Cada capa tiene sus propios sintomas de fallo y herramientas de verificacion:</p>
+
+          <table class="info-table">
+            <thead>
+              <tr><th>Capa</th><th>Nombre</th><th>Problemas comunes</th><th>Herramienta / Comando</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Fisica</td><td>Cable cortado, puerto dañado, LED apagado, conector suelto</td><td>Visual, cable tester, toner probe, multímetro</td></tr>
+              <tr><td>2</td><td>Enlace</td><td>MAC duplicada, loop de switch, VLAN mal configurada</td><td>arp -a, verificacion de LEDs del switch, MAC flapping logs</td></tr>
+              <tr><td>3</td><td>Red</td><td>IP duplicada, mascara incorrecta, gateway ausente, ruta faltante</td><td>ipconfig, ping, tracert, route print</td></tr>
+              <tr><td>4</td><td>Transporte</td><td>Puerto bloqueado por firewall, servicio no escuchando</td><td>netstat -an, telnet host puerto</td></tr>
+              <tr><td>5-7</td><td>Sesion / Presentacion / Aplicacion</td><td>Servicio caido, DNS no resuelve, autenticacion fallida</td><td>nslookup, curl, navegador</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Comandos esenciales de diagnostico</h3>
+
+          <div class="accordion">
+            <div class="accordion-item open">
+              <button class="accordion-header"><span class="acc-icon">P</span>ping<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Verifica conectividad bidireccional con un host remoto mediante paquetes ICMP Echo Request/Reply.</p>
+                <p><b>Ejecucion:</b> <code>ping 192.168.1.1</code></p>
+                <p><b>Que busca:</b> Si el host responde, el camino de red (capas 1-3) funciona. Si no responde, se debe verificar si es firewall, ruta o falla fisica.</p>
+                <p><b>Variantes importantes:</b></p>
+                <ul>
+                  <li><code>ping -t 192.168.1.1</code> (Windows): envio continuo para detectar perdida intermitente.</li>
+                  <li><code>ping -c 10 192.168.1.1</code> (Linux): envia exactamente 10 paquetes.</li>
+                  <li><code>ping 127.0.0.1</code>: prueba el loopback, verificando que la pila TCP/IP del equipo funciona localmente.</li>
+                </ul>
+                <p><b>Indicadores clave:</b> Tiempo de respuesta (RTT) en milisegundos, porcentaje de paquetes perdidos (debe ser 0%), TTL (Time To Live) que indica saltos restantes.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">T</span>Tracert / Traceroute<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Muestra el camino completo (hops) que toman los paquetes desde el origen hasta el destino. En Windows se usa <code>tracert</code>, en Linux/Mac <code>traceroute</code>.</p>
+                <p><b>Ejecucion:</b> <code>tracert google.com</code></p>
+                <p><b>Interpretacion:</b> Cada fila representa un router (hop). Los tiempos de respuesta indican latencia por salto. Un timeout (*) puede indicar un router que no responde ICMP pero aun reenvia paquetes.</p>
+                <p><b>Aplicacion practica:</b> Identifica en que punto exacto de la red se produce un cuello de botella o se pierde la ruta hacia un destino. Muy util para diagnosticar problemas con enlaces WAN o rutas entre subredes.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">I</span>ipconfig / ifconfig<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Muestra la configuracion IP de todas las interfaces de red del equipo local.</p>
+                <p><b>Windows:</b> <code>ipconfig</code> (basico), <code>ipconfig /all</code> (detallado incluyendo DNS, DHCP, MAC).</p>
+                <p><b>Linux:</b> <code>ifconfig</code> o <code>ip addr show</code> (el moderno).</p>
+                <p><b>Que verificar:</b> Direccion IP asignada, mascara de subred, gateway predeterminado, servidores DNS, si DHCP esta activo o es IP estatica.</p>
+                <p><b>Comandos de reparacion:</b></p>
+                <ul>
+                  <li><code>ipconfig /release</code> y <code>ipconfig /renew</code>: renueva la concesion DHCP.</li>
+                  <li><code>ipconfig /flushdns</code>: limpia la cache DNS local.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">A</span>arp -a<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Muestra la tabla ARP (Address Resolution Protocol) que mapea direcciones IP a direcciones MAC en la red local.</p>
+                <p><b>Ejecucion:</b> <code>arp -a</code></p>
+                <p><b>Que indica:</b> Confirma que el equipo puede resolver direcciones MAC en la capa 2. Si la tabla esta vacia o contiene entradas incompletas, puede haber un problema en la red local o con el protocolo ARP.</p>
+                <p><b>Problema comun:</b> Un ataque ARP spoofing provoca que las entradas se llenen con MAC falsas, desviando el trafico. Tambien un conflicto de IP puede causar que una misma IP aparezca con dos MAC distintas en la tabla.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">N</span>netstat<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Muestra las conexiones de red activas, puertos en escucha y estadisticas de trafico.</p>
+                <p><b>Ejecucion:</b> <code>netstat -an</code> (Windows/Linux).</p>
+                <p><b>Uso principal:</b> Verificar si un servicio esta escuchando en un puerto especifico, identificar conexiones establecidas y detectar trafico inusual.</p>
+                <p><b>Ejemplo aplicado:</b> Si un DVR de videovigilancia no responde en el puerto 80, se ejecuta <code>netstat -an | findstr :80</code> en el DVR para confirmar si el servicio esta activo y escuchando en la interfaz correcta.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">D</span>nslookup / nslookup<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Consulta servidores DNS para resolver nombres de dominio a direcciones IP y viceversa.</p>
+                <p><b>Ejecucion:</b> <code>nslookup google.com</code></p>
+                <p><b>Que verifica:</b> Si el servidor DNS configurado responde correctamente. Si el problema de conectividad es realmente un problema de resolucion DNS (el equipo no puede traducir nombres a IPs).</p>
+                <p><b>Prueba rapida:</b> Si <code>ping google.com</code> falla pero <code>ping 8.8.8.8</code> funciona, el problema es DNS, no de conectividad. Se resuelve con <code>ipconfig /flushdns</code> o cambiando el servidor DNS.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:20px">Herramientas fisicas de diagnostico</h3>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">T</span><span class="spec-label">Cable Tester<br>Verifica continuidad y pines</span></div>
+            <div class="spec-item"><span class="spec-value">T</span><span class="spec-label">Toner Probe<br>Rastrea cables en paneles</span></div>
+            <div class="spec-item"><span class="spec-value">M</span><span class="spec-label">Multimetro<br>Mide voltaje y continuidad</span></div>
+            <div class="spec-item"><span class="spec-value">L</span><span class="spec-label">Light Cable Tester<br>Verifica enlace y velocidad</span></div>
+          </div>
+
+          <h3 style="margin-top:20px">Metodologia de diagnostico sistematico</h3>
+          <ol class="steps">
+            <li><b>Recoleccion de informacion:</b> Preguntar al usuario que falla exactamente, cuando empezo, si algo cambio recientemente (actualizaciones, nuevos equipos, mudanzas).</li>
+            <li><b>Verificar lo obvio primero:</b> Cable conectado, LED del puerto encendido, equipo encendido, sin errores en pantalla. El 70% de los problemas de red son fisicos.</li>
+            <li><b>Diagnostico local:</b> Ejecutar ipconfig para verificar configuracion IP. Hacer ping a loopback (127.0.0.1), a la IP propia, al gateway y a un DNS externo.</li>
+            <li><b>Diagnostico segmentado:</b> Ir probando conectividad hacia el destino hop por hop con tracert. El punto donde falla indica la zona del problema.</li>
+            <li><b>Verificacion de servicios:</b> Probar resolucion DNS, puertos abiertos con netstat, servicios remotos con telnet o navegador.</li>
+            <li><b>Solucion y verificacion:</b> Aplicar la correccion, confirmar con pruebas, documentar el incidente y las acciones tomadas.</li>
+          </ol>
+
+          <h3 style="margin-top:20px">Problemas comunes y sus causas</h3>
+          <div class="compare-grid">
+            <div class="compare-card con">
+              <h4>Sin conectividad</h4>
+              <ul>
+                <li>Cable desconectado o dañado</li>
+                <li>Puerto del switch apagado</li>
+                <li>IP configurada incorrectamente</li>
+                <li>DHCP no asigna direccion</li>
+                <li>Falla en el router o gateway</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>Velocidad lenta</h4>
+              <ul>
+                <li>Duplex mismatch (half vs full)</li>
+                <li>Cable Cat5 deteriorado (solo 100 Mbps)</li>
+                <li>Colisiones por dominio de colision demasiado grande</li>
+                <li>Switch sobrecargado o conirmware desactualizado</li>
+                <li>Trafico broadcast excesivo</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>Conexion intermitente</h4>
+              <ul>
+                <li>Cable con pines sueltos o entorchado deficiente</li>
+                <li>Interferencia electromagnetica (cable cerca de motor)</li>
+                <li>Puerto con oxidacion en contactos</li>
+                <li>Conflicto de IP entre dos equipos</li>
+                <li>STP activado innecesariamente en puerto de usuario</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="margin-top:20px">Plan de mantenimiento de red</h3>
+          <h4>Mantenimiento preventivo (programado)</h4>
+          <table class="info-table">
+            <thead><tr><th>Frecuencia</th><th>Actividad</th></tr></thead>
+            <tbody>
+              <tr><td>Semanal</td><td>Revisar estado de LEDs en switches, verificar grabs en DVRs/NVRs, comprobar espacio en disco de grabadores</td></tr>
+              <tr><td>Mensual</td><td>Limpiar equipos electronicos, revisar tensiones de alimentacion UPS, actualizar firmware de dispositivos criticos, revisar logs de errores</td></tr>
+              <tr><td>Trimestral</td><td>Realizar pruebas de velocidad entre puntos clave, revisar cableado estructurado, verificar redundancia de enlaces, actualizar documentacion de red</td></tr>
+              <tr><td>Anual</td><td>Auditoria completa de infraestructura, re-certificar enlaces criticos, reemplazar UPS si es necesario, capacitar al personal</td></tr>
+            </tbody>
+          </table>
+
+          <h4>Mantenimiento correctivo (ante falla)</h4>
+          <div class="callout callout-warning">
+            <b>Protocolo:</b> Detener -> Diagnosticar -> Solucionar -> Verificar -> Documentar. Nunca aplicar cambios sin diagnosticar primero, y nunca cerrar un ticket sin verificar que la solucion funciona.
+          </div>
+        </div>
+
+        <!-- TAB: Diagrama -->
+        <div id="tab-diagram" class="tab-content">
+          <h3>Flujo de diagnostico por capas del modelo OSI</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#42a5f5"/><stop offset="100%" stop-color="#1565c0"/></linearGradient>
+                <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#66bb6a"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient>
+                <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffa726"/><stop offset="100%" stop-color="#ef6c00"/></linearGradient>
+                <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="100%" stop-color="#c62828"/></linearGradient>
+                <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ab47bc"/><stop offset="100%" stop-color="#6a1b9a"/></linearGradient>
+              </defs>
+
+              <!-- Fondo de capas -->
+              <rect x="20" y="10" width="240" height="500" rx="14" fill="#e3f2fd" stroke="#bbdefb" stroke-width="1"/>
+              <text x="140" y="38" text-anchor="middle" font-weight="800" font-size="13" fill="#0d1b3e">EQUIPO LOCAL</text>
+
+              <rect x="460" y="10" width="240" height="500" rx="14" fill="#e8f5e9" stroke="#c8e6c9" stroke-width="1"/>
+              <text x="580" y="38" text-anchor="middle" font-weight="800" font-size="13" fill="#0d1b3e">EQUIPO REMOTO</text>
+
+              <!-- Capas del lado izquierdo -->
+              <rect x="35" y="52" width="210" height="52" rx="8" fill="url(#gPurple)"/>
+              <text x="140" y="73" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 7 - Aplicacion</text>
+              <text x="140" y="90" text-anchor="middle" font-size="9" fill="#f3e5f5">nslookup, curl, navegador</text>
+
+              <rect x="35" y="114" width="210" height="52" rx="8" fill="url(#gPurple)" opacity="0.7"/>
+              <text x="140" y="135" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capas 5-6</text>
+              <text x="140" y="152" text-anchor="middle" font-size="9" fill="#f3e5f5">Sesion / Presentacion</text>
+
+              <rect x="35" y="176" width="210" height="52" rx="8" fill="url(#gRed)"/>
+              <text x="140" y="197" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 4 - Transporte</text>
+              <text x="140" y="214" text-anchor="middle" font-size="9" fill="#ffcdd2">netstat, puertos TCP/UDP</text>
+
+              <rect x="35" y="238" width="210" height="52" rx="8" fill="url(#gOrange)"/>
+              <text x="140" y="259" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 3 - Red</text>
+              <text x="140" y="276" text-anchor="middle" font-size="9" fill="#fff3e0">ipconfig, ping, tracert</text>
+
+              <rect x="35" y="300" width="210" height="52" rx="8" fill="url(#gBlue)"/>
+              <text x="140" y="321" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 2 - Enlace</text>
+              <text x="140" y="338" text-anchor="middle" font-size="9" fill="#e3f2fd">arp -a, MAC, switch</text>
+
+              <rect x="35" y="362" width="210" height="52" rx="8" fill="url(#gGreen)"/>
+              <text x="140" y="383" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 1 - Fisica</text>
+              <text x="140" y="400" text-anchor="middle" font-size="9" fill="#e8f5e9">cables, puertos, LEDs</text>
+
+              <!-- Flechas de conexion entre capas locales -->
+              <line x1="140" y1="104" x2="140" y2="114" stroke="#0d1b3e" stroke-width="2" marker-end="url(#arrowD)"/>
+              <line x1="140" y1="166" x2="140" y2="176" stroke="#0d1b3e" stroke-width="2"/>
+              <line x1="140" y1="228" x2="140" y2="238" stroke="#0d1b3e" stroke-width="2"/>
+              <line x1="140" y1="290" x2="140" y2="300" stroke="#0d1b3e" stroke-width="2"/>
+              <line x1="140" y1="352" x2="140" y2="362" stroke="#0d1b3e" stroke-width="2"/>
+
+              <!-- Capas del lado derecho (resumen) -->
+              <rect x="475" y="52" width="210" height="52" rx="8" fill="url(#gPurple)" opacity="0.5"/>
+              <text x="580" y="82" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capas 5-7: Servicios</text>
+
+              <rect x="475" y="114" width="210" height="52" rx="8" fill="url(#gRed)" opacity="0.5"/>
+              <text x="580" y="144" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 4: Puertos</text>
+
+              <rect x="475" y="176" width="210" height="52" rx="8" fill="url(#gOrange)" opacity="0.5"/>
+              <text x="580" y="206" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 3: Routing</text>
+
+              <rect x="475" y="238" width="210" height="52" rx="8" fill="url(#gBlue)" opacity="0.5"/>
+              <text x="580" y="268" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 2: Switching</text>
+
+              <rect x="475" y="300" width="210" height="52" rx="8" fill="url(#gGreen)" opacity="0.5"/>
+              <text x="580" y="330" text-anchor="middle" font-weight="700" font-size="11" fill="white">Capa 1: Fisica</text>
+
+              <!-- Flecha horizontal principal -->
+              <path d="M245 264 L475 264" stroke="#0d1b3e" stroke-width="2.5" stroke-dasharray="8,4" fill="none" marker-end="url(#arrowD)"/>
+              <text x="360" y="258" text-anchor="middle" font-weight="700" font-size="10" fill="#0d1b3e">PING / TRAFICO</text>
+
+              <!-- Indicador de diagnostico -->
+              <rect x="140" y="424" width="440" height="70" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+              <text x="360" y="448" text-anchor="middle" font-weight="800" font-size="12" fill="#e65100">METODO DE DIAGNOSTICO</text>
+              <text x="360" y="468" text-anchor="middle" font-size="10" fill="#bf360c">Siempre empezar desde la Capa 1 hacia arriba: Fisica -> Enlace -> Red</text>
+              <text x="360" y="484" text-anchor="middle" font-size="10" fill="#bf360c">Verificar cada capa antes de pasar a la siguiente</text>
+
+              <defs><marker id="arrowD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d1b3e"/></marker></defs>
+            </svg>
+          </div>
+          <p style="color:var(--muted);margin-top:10px">El diagnostico sistematico comienza verificando la capa fisica (cables, puertos) y avanza hacia las capas superiores hasta encontrar la causa raiz del problema.</p>
+
+          <h3 style="margin-top:20px">Arbol de decision para diagnostico</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg">
+              <!-- Nodo raiz -->
+              <rect x="260" y="10" width="200" height="44" rx="10" fill="#0d1b3e"/>
+              <text x="360" y="37" text-anchor="middle" font-weight="700" font-size="12" fill="white">USUARIO REPORTA FALLA</text>
+
+              <!-- Nivel 1 -->
+              <line x1="310" y1="54" x2="140" y2="90" stroke="#1565c0" stroke-width="1.5"/>
+              <line x1="360" y1="54" x2="360" y2="90" stroke="#1565c0" stroke-width="1.5"/>
+              <line x1="410" y1="54" x2="580" y2="90" stroke="#1565c0" stroke-width="1.5"/>
+
+              <rect x="50" y="90" width="180" height="40" rx="8" fill="#1565c0"/>
+              <text x="140" y="115" text-anchor="middle" font-weight="700" font-size="10" fill="white">ping 127.0.0.1 falla?</text>
+
+              <rect x="270" y="90" width="180" height="40" rx="8" fill="#1565c0"/>
+              <text x="360" y="115" text-anchor="middle" font-weight="700" font-size="10" fill="white">ping IP propia falla?</text>
+
+              <rect x="490" y="90" width="180" height="40" rx="8" fill="#1565c0"/>
+              <text x="580" y="115" text-anchor="middle" font-weight="700" font-size="10" fill="white">ping gateway falla?</text>
+
+              <!-- Respuestas nivel 1 -->
+              <rect x="50" y="146" width="180" height="36" rx="6" fill="#c62828"/>
+              <text x="140" y="168" text-anchor="middle" font-size="9" fill="white">Problema local TCP/IP</text>
+
+              <rect x="270" y="146" width="180" height="36" rx="6" fill="#ef6c00"/>
+              <text x="360" y="168" text-anchor="middle" font-size="9" fill="white">Problema de interfaz/red</text>
+
+              <rect x="490" y="146" width="180" height="36" rx="6" fill="#ef6c00"/>
+              <text x="580" y="168" text-anchor="middle" font-size="9" fill="white">Problema de enrutamiento</text>
+
+              <!-- Nivel 2 -->
+              <line x1="580" y1="130" x2="520" y2="210" stroke="#2e7d32" stroke-width="1.5"/>
+              <line x1="580" y1="130" x2="640" y2="210" stroke="#2e7d32" stroke-width="1.5"/>
+
+              <rect x="440" y="210" width="160" height="36" rx="6" fill="#2e7d32"/>
+              <text x="520" y="232" text-anchor="middle" font-size="9" fill="white">tracert: donde falla?</text>
+
+              <rect x="610" y="210" width="110" height="36" rx="6" fill="#c62828"/>
+              <text x="665" y="232" text-anchor="middle" font-size="9" fill="white">DNS: nslookup</text>
+
+              <!-- Nivel 3 -->
+              <line x1="520" y1="246" x2="460" y2="280" stroke="#1565c0" stroke-width="1.5"/>
+              <line x1="520" y1="246" x2="580" y2="280" stroke="#1565c0" stroke-width="1.5"/>
+
+              <rect x="380" y="280" width="160" height="36" rx="6" fill="#6a1b9a"/>
+              <text x="460" y="302" text-anchor="middle" font-size="9" fill="white">Revisar enlace local</text>
+
+              <rect x="560" y="280" width="160" height="36" rx="6" fill="#00695c"/>
+              <text x="640" y="302" text-anchor="middle" font-size="9" fill="white">Revisar configuracion</text>
+
+              <!-- Acciones finales -->
+              <line x1="460" y1="316" x2="460" y2="350" stroke="#0d1b3e" stroke-width="1.5"/>
+              <rect x="370" y="350" width="180" height="44" rx="8" fill="#0d1b3e"/>
+              <text x="460" y="368" text-anchor="middle" font-weight="700" font-size="9" fill="white">Verificar cable, puerto,</text>
+              <text x="460" y="382" text-anchor="middle" font-size="9" fill="white">LEDs, conector, patch panel</text>
+
+              <line x1="640" y1="316" x2="640" y2="350" stroke="#0d1b3e" stroke-width="1.5"/>
+              <rect x="555" y="350" width="170" height="44" rx="8" fill="#0d1b3e"/>
+              <text x="640" y="368" text-anchor="middle" font-weight="700" font-size="9" fill="white">ipconfig, ARP, rutas,</text>
+              <text x="640" y="382" text-anchor="middle" font-size="9" fill="white">DNS, firewall, netstat</text>
+
+              <!-- Leyenda -->
+              <rect x="30" y="350" width="14" height="14" rx="3" fill="#c62828"/>
+              <text x="50" y="362" font-size="9" fill="#37474f">Falla critica</text>
+              <rect x="30" y="372" width="14" height="14" rx="3" fill="#ef6c00"/>
+              <text x="50" y="384" font-size="9" fill="#37474f">Falla intermedia</text>
+              <rect x="130" y="350" width="14" height="14" rx="3" fill="#2e7d32"/>
+              <text x="150" y="362" font-size="9" fill="#37474f">Accion correctiva</text>
+              <rect x="130" y="372" width="14" height="14" rx="3" fill="#1565c0"/>
+              <text x="150" y="384" font-size="9" fill="#37474f">Pregunta de diagnostico</text>
+            </svg>
+          </div>
+          <p style="color:var(--muted);margin-top:10px">Arbol de decision simplificado: cada nodo representa una pregunta clave y cada rama conduce a la accion de diagnostico o solucion correspondiente.</p>
+        </div>
+
+        <!-- TAB: Ejemplos -->
+        <div id="tab-examples" class="tab-content">
+          <h3>Ejemplo 1: Sin conectividad a Internet</h3>
+          <div class="callout callout-danger">
+            <b>Sintoma reportado:</b> El equipo muestra "Sin acceso a Internet" pero esta conectado al switch.
+          </div>
+          <p><b>Paso 1 - Verificacion fisica:</b> El LED del puerto del switch parpadea normalmente. El cable esta conectado firmemente.</p>
+          <p><b>Paso 2 - ipconfig:</b> Se ejecuta <code>ipconfig /all</code>. Resultado: IP = 169.254.x.x (APIPA). Esto significa que el equipo no pudo contactar al servidor DHCP.</p>
+          <p><b>Paso 3 - Diagnostico DHCP:</b> Se ejecuta <code>ipconfig /release</code> y luego <code>ipconfig /renew</code>. No obtiene DHCP. Se asigna IP estatica temporal (192.168.1.100/24).</p>
+          <p><b>Paso 4 - Prueba con IP estatica:</b> Ahora ping al gateway (192.168.1.1) funciona. Ping a 8.8.8.8 funciona. Ping a google.com falla. Conclusión: problema DNS.</p>
+          <p><b>Paso 5 - Solucion:</b> Se configura DNS manualmente (8.8.8.8, 8.8.4.4) o se repara el servidor DHCP. Se documenta: "Falla en servidor DHCP, requiere revisión del scope."</p>
+
+          <h3 style="margin-top:20px">Ejemplo 2: Camara CCTV no visible en el NVR</h3>
+          <div class="callout callout-danger">
+            <b>Sintoma reportado:</b> La camara IP del parking no aparece en el NVR. Las demas camaras funcionan.
+          </div>
+          <p><b>Paso 1 - Verificacion fisica:</b> La camara tiene LED de poder encendido y LED de red parpadeando.</p>
+          <p><b>Paso 2 - Prueba local:</b> Desde una laptop conectada al mismo switch, se ejecuta <code>arp -a</code> y aparece la MAC de la camara. Se hace ping a su IP (192.168.1.50) y responde.</p>
+          <p><b>Paso 3 - Verificacion de servicios:</b> Se accede al navegador web de la camara (http://192.168.1.50) y muestra imagen en vivo. El problema no es de conectividad.</p>
+          <p><b>Paso 4 - Diagnostico NVR:</b> En el NVR, la camara aparece como "Canal offline". Se verifica: el NVR usa el puerto RTSP 554 pero la camara esta configurada en el puerto 8080 por un cambio de fabrica.</p>
+          <p><b>Paso 5 - Solucion:</b> Se ajusta el puerto RTSP en la configuracion del NVR para ese canal. La imagen aparece inmediatamente.</p>
+
+          <h3 style="margin-top:20px">Ejemplo 3: Red lenta intermitente</h3>
+          <div class="callout callout-warning">
+            <b>Sintoma reportado:</b> La velocidad de la red fluctua entre 10 Mbps y 100 Mbps sin patron aparente.
+          </div>
+          <p><b>Paso 1 - Verificacion de enlace:</b> Se ejecuta <code>ipconfig /all</code> y se observa que la velocidad de enlace cambia entre 100 y 10 Mbps. El cable Cat5e instalado deberia soportar Gigabit.</p>
+          <p><b>Paso 2 - Diagnostico fisico:</b> Se inspecciona el cable UTP en la ruta. Se encuentra un doblez agudo (menos de 2 cm radio) donde el cable pasa por una canalizacion metálica, y un par de cables esta destorchado solo hasta 3 pines en vez de los 8.</p>
+          <p><b>Paso 3 - Prueba con cable temporal:</b> Se conecta un cable temporal直通 directo. La velocidad se estabiliza en 1000 Mbps. Confirmado: problema en el cableado.</p>
+          <p><b>Paso 4 - Solucion:</b> Se rehace el conector RJ-45 en ambos extremos del cable problematico. Se corrige la ruta para evitar dobleces agudos. Velocidad estable en Gigabit.</p>
+
+          <div class="callout callout-success" style="margin-top:16px">
+            <b>Leccion clave:</b> En los tres casos, el diagnostico sistematico evito reemplazar equipos funcionales y permitio encontrar la causa raiz real. El orden siempre es: fisica -> configuracion -> servicios.
+          </div>
+        </div>
+
+        <!-- TAB: Practica -->
+        <div id="tab-practice" class="tab-content">
+          <h3>Practica: Diagnostico de 3 problemas simultaneos</h3>
+          <p>En esta practica, el estudiante debera identificar y resolver tres fallas distintas en una red de prueba con 4 equipos conectados a un switch manageable y un enlace a Internet a traves de un router.</p>
+
+          <h4>Escenario de la practica</h4>
+          <table class="info-table">
+            <thead><tr><th>Equipo</th><th>Problema</th><th>Sintoma observable</th></tr></thead>
+            <tbody>
+              <tr><td>PC-Admin (192.168.1.10)</td><td>Cable RJ-45 con pin 1 cortado</td><td>Sin enlace de red, LED apagado</td></tr>
+              <tr><td>PC-Ventas (192.168.1.20)</td><td>IP duplicada con PC-Almacen</td><td>Conexion intermitente, ARP conflictos</td></tr>
+              <tr><td>DVR-CCTV (192.168.1.50)</td><td>Gateway configurado incorrectamente</td><td>Camaras accesibles localmente, pero no desde Internet</td></tr>
+            </tbody>
+          </table>
+
+          <h4>Pasos de la practica</h4>
+          <ol class="steps">
+            <li><b>Documentar el estado inicial:</b> Anotar que falla en cada equipo. Tomar capturas de pantalla de ipconfig, arp -a y resultados de ping.</li>
+            <li><b>Diagnosticar PC-Admin:</b> Verificar LED del puerto. Usar cable tester para encontrar el pin cortado. Cambiar el conector RJ-45. Verificar con ping a gateway.</li>
+            <li><b>Diagnosticar PC-Ventas:</b> Ejecutar arp -a y observar dos MAC distintas para la misma IP. Hacer ping -t a la otra PC para ver respuestas cruzadas. Cambiar la IP de PC-Almacen a unicamente asignada. Verificar con arp -a limpio.</li>
+            <li><b>Diagnosticar DVR-CCTV:</b> Ejecutar ipconfig en el DVR y revisar el campo Gateway. Corregir a la IP correcta del router (192.168.1.1). Verificar con tracert 8.8.8.8 que llega al Internet.</li>
+            <li><b>Verificacion final:</b> Todos los equipos con conectividad completa. Documentar la solucion de cada problema en una tabla de incidentes.</li>
+          </ol>
+
+          <div class="callout">
+            <b>Criterio de exito:</b> El estudiante debe resolver los 3 problemas en menos de 45 minutos, documentar cada paso y explicar verbalmente la logica de diagnostico utilizada.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Caso Practico Resuelto -->
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Una empresa con 25 empleados reporta que despues de las 2 PM la red se vuelve extremadamente lenta. Los problemas cesan despues de las 6 PM. Se sabe que el switch principal esta en el primer piso y hay 3 switches secundarios en oficinas.</p>
+
+          <h4>Diagnostico realizado</h4>
+          <ol class="steps">
+            <li><b>Verificacion basica:</b> Se verifica que a las 2 PM la tabla ARP del switch principal tiene 3 veces mas entradas que en la mañana. Hay trafico broadcast elevado.</li>
+            <li><b>Tracert a servidor interno:</b> Muestra 12 hops normales. No hay problema de ruta. La latencia esta dentro de parametros.</li>
+            <li><b>Analisis de tramas:</b> Se conecta un sniffer de red al puerto trunk del switch. Se detecta un loop: una PC tiene un cable conectado al switch y otro al mismo switch por un segundo puerto, creando un loop de capa 2.</li>
+            <li><b>Identificacion del origen:</b> El loop se activa solo cuando un empleado llega a las 2 PM y conecta un concentrador USB de red que crea un enlace adicional al switch. Se desconecta el concentrador a las 6 PM.</li>
+          </ol>
+
+          <h4>Solucion aplicada</h4>
+          <p>Se activa <b>Spanning Tree Protocol (STP)</b> en el switch. Tambien se configura <b>port security</b> para limitar a 1 MAC por puerto en los puertos de usuario. Se documenta el incidente y se capacita al empleado.</p>
+
+          <div class="callout callout-success"><b>Resultado:</b> El problema de lentitud desaparece completamente. STP detecta y bloquea automaticamente cualquier loop futuro. El diagnostico tomo 45 minutos pero el problema llevaba semanas sin resolverse porque nadie habia investigado a fondo.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reto del estudiante -->
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>En una red CCTV con 8 camaras IP conectadas a traves de 2 switches y un NVR, una camara del segundo switch periodicamente se desconecta durante 30 segundos y luego reconecta sola. Diseña un plan de diagnostico completo que incluya: (1) que comandos ejecutarias desde el NVR, (2) que herramientas fisicas utilizarias, (3) que configuraciones del switch revisarias, y (4) como documentarias el incidente para su resolucion definitiva.</p>
+    </section>
+
+    <!-- Cuestionario -->
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>1. En el modelo OSI, desde que capa se debe iniciar el diagnostico de una falla de red?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> A) Capa 7 - Aplicacion</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> B) Capa 1 - Fisica</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> C) Capa 3 - Red</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> D) Capa 4 - Transporte</label>
+        <div class="explanation">El diagnostico sistematico siempre comienza desde la capa fisica (cables, puertos, LEDs) y avanza hacia las capas superiores. Si no hay conectividad fisica, no tiene sentido revisar configuracion IP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>2. Que indica un LED apagado en el puerto de un switch?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> A) Que el switch esta apagado</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> B) Que el cable esCategoria 6</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> C) Que no hay enlace fisico detectado</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> D) Que el puerto esta en modo trunk</label>
+        <div class="explanation">El LED apagado indica que el switch no detecta enlace fisico en ese puerto: cable cortado, cable suelto, equipo apagado o puerto dañado. Es un sintoma de falla en capa 1.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>3. Que comando muestra la direccion MAC de los vecinos en la red local?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> A) arp -a</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> B) ping -t</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> C) nslookup</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> D) tracert</label>
+        <div class="explanation">El comando arp -a muestra la tabla ARP que contiene el mapeo de direcciones IP a direcciones MAC de los dispositivos vecinos en la red local (capa 2).</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>4. Un equipo obtiene una IP con formato 169.254.x.x. Que problema indica esto?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> A) Que el DNS esta mal configurado</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> B) Que la mascara es incorrecta</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> C) Que el equipo tiene virus</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> D) Que el servidor DHCP no responde</label>
+        <div class="explanation">Las direcciones APIPA (169.254.0.0/16) se asignan automaticamente cuando Windows no puede contactar al servidor DHCP. Indica un problema en capa 2 o 3 con la infraestructura DHCP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>5. Que herramienta permite identificar en que router se pierde la conexion hacia un destino?</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> A) ipconfig</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> B) tracert / traceroute</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> C) arp -a</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> D) netstat</label>
+        <div class="explanation">tracert (Windows) o traceroute (Linux) muestra cada salto (hop) que toma el paquete. Si en un hop aparece asteriscos o tiempos muy elevados, indica el punto de falla en la ruta.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>6. Que porcentaje aproximado de problemas de red son de naturaleza fisica?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> A) 20%</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> B) 40%</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> C) 70%</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> D) 10%</label>
+        <div class="explanation">Estudios de la industria indican que aproximadamente el 70% de las fallas de red son de naturaleza fisica: cables dañados, conectores sueltos, puertos quemados o equipos sin alimentacion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>7. Que comando limpia la cache DNS local en Windows?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> A) ipconfig /flushdns</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> B) ipconfig /release</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> C) arp -d *</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> D) netstat /flush</label>
+        <div class="explanation">ipconfig /flushdns elimina todas las entradas de la cache DNS resolver, forzando al equipo a consultar el servidor DNS para resolver nombres nuevamente.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>8. Si ping 192.168.1.1 funciona pero ping google.com falla, el problema es:</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> A) Cable de red cortado</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> B) Servidor DNS no funciona</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> C) El gateway esta apagado</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> D) La IP del equipo es incorrecta</label>
+        <div class="explanation">Si el ping por IP funciona pero el ping por nombre de dominio falla, el problema es de resolucion DNS: el equipo no puede traducir "google.com" a su direccion IP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>9. Que herramienta verifica si un puerto TCP esta escuchando en un equipo remoto?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> A) ping</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> B) arp -a</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> C) tracert</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> D) netstat -an</label>
+        <div class="explanation">netstat -an muestra todos los puertos en escucha (LISTENING) y conexiones establecidas. Se puede filtrar con findstr para verificar si un servicio especifico esta activo en un puerto determinado.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>10. Un toner probe (sonda tonal) se utiliza para:</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> A) Medir la velocidad de la red</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> B) Detectar virus en la red</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> C) Rastrear un cable especifico en un panel de conexiones</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> D) Configurar el router</label>
+        <div class="explanation">El toner probe inyecta una señal tonal en un cable y permite identificarlo en el otro extremo (panel de conexiones) usando una sonda receptora con audible. Es esencial para el etiquetado y rastreo de cableado.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>11. Que indica un porcentaje de paquetes perdidos del 50% en un ping prolongado?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> A) Intermitencia grave en la conectividad</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> B) Que la red funciona normalmente</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> C) Que el equipo destino esta apagado</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> D) Que el DNS esta lento</label>
+        <div class="explanation">Una perdida del 50% de paquetes indica una falla intermitente grave: cable parcialmente cortado, interferencia electromagnetica, o problema en el switch que esta perdiendo tramas.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>12. El comando ipconfig /release seguido de ipconfig /renew se utiliza para:</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> A) Cambiar el servidor DNS</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> B) Renovar la concesion de IP del servidor DHCP</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> C) Eliminar la tabla ARP</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> D) Reiniciar el adaptador de red</label>
+        <div class="explanation">/release libera la IP actual del DHCP y /renew solicita una nueva concesion. Es util cuando la IP asignada es incorrecta o cuando hay un conflicto de direcciones.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>13. Un duplex mismatch (incompatibilidad de duplex) causa:</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> A) Desconexion total</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> B) Velocidad constante pero baja</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> C) Bloqueo del puerto</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> D) Velocidad reducida y colisiones</label>
+        <div class="explanation">Cuando un extremo esta en full-duplex y el otro en half-duplex, se producen colisiones y la velocidad cae dramaticamente. Se resuelve forzando la negociacion o configurando ambos extremos manualmente.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>14. En el mantenimiento preventivo de red, que accion se realiza semanalmente?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> A) Re-certificar todos los enlaces de fibra</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> B) Actualizar firmware de todos los dispositivos</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> C) Verificar estado de LEDs en switches y espacio en disco de DVRs</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> D) Cambiar todos los UPS de la instalacion</label>
+        <div class="explanation">El mantenimiento semanal es de bajo impacto y alta frecuencia: revisar visuales de LEDs, comprobar que los DVRs/NVRs estan grabando, y verificar espacio de almacenamiento disponible.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>15. Que herramienta mide la continuidad electrica de un par de cables UTP?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> A) Multimetro en modo continuidad</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> B) Navegador web</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> C) Comando ping</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> D) nslookup</label>
+        <div class="explanation">Un multimetro en modo continuidad emite un sonido cuando los dos puntos de prueba tienen conexion electrica continua. Sirve para verificar que los pines del cable estan correctamente conectados.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>16. Si una camara CCTV no se puede acceder por IP pero el LED de red parpadea, el problema probablemente esta en:</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> A) Capa 1 - Fisica</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> B) Capa 3 - Red o superior</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> C) Capa 2 - Enlace</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> D) El cable esta cortado</label>
+        <div class="explanation">El LED de red parpadeando indica que hay enlace fisico activo (capa 1 OK) y comunicacion en capa 2. El problema debe estar en configuracion IP, puertos bloqueados o servicios en capas superiores.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>17. Un ataque ARP spoofing se detecta cuando en la tabla ARP aparecen:</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> A) Todas las entradas vacias</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> B) MAC addresses con formato hexadecimal invalido</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> C) La misma IP asociada a diferentes MAC addresses</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> D) Solo la IP del gateway</label>
+        <div class="explanation">En ARP spoofing, un atacante envia respuestas ARP falsas para asociar su MAC con la IP del gateway. Si se observa una misma IP con dos MAC distintas, es indicio de este tipo de ataque.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>18. En un plan de mantenimiento trimestral de red, que accion es mas apropiada?</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> A) Limpiar el polvo de los switches</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> B) Cambiar el password del WiFi</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> C) Revisar solo las camaras IP</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> D) Realizar pruebas de velocidad entre puntos clave y revisar cableado</label>
+        <div class="explanation">El mantenimiento trimestral incluye pruebas de rendimiento (iperf entre puntos criticos), inspeccion visual de cableado, verificacion de redundancia de enlaces, y actualizacion de documentacion de red.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>19. Que@protocolo usa el comando arp -a para resolver direcciones MAC?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> A) HTTP</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> B) ARP (Address Resolution Protocol)</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> C) DNS</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> D) DHCP</label>
+        <div class="explanation">ARP es el protocolo de capa 2 que resuelve direcciones IP (capa 3) a direcciones MAC (capa 2). El comando arp -a simplemente muestra la tabla cache local de resoluciones ARP aprendidas.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>20. La documentacion de un incidente de red debe incluir obligatoriamente:</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> A) Sintoma, diagnostico, solucion aplicada y verificacion</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> B) Solo el nombre del equipo afectado</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> C) Unicamente la fecha en que se reporto</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> D) La marca del equipo</label>
+        <div class="explanation">La documentacion completa de un incidente permite trazabilidad, aprendizaje organizacional y mantenimiento futuro. Debe incluir: que fallo, como se diagnostico, que se hizo para solucionarlo, y como se verifico que quedo resuelto.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <!-- Navegacion inferior -->
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_09/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_11/index.html">Siguiente</a>
+    </div>
+
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

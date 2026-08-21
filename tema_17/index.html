@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 17 - Configuracion de acceso remoto y aplicaciones moviles</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header><div class="nav">
+  <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+  <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+  <div class="spacer"></div>
+  <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="chips"><span class="chip">Tema 17/19</span><span class="chip">2 h 30 min</span><span class="chip">Teorico-practico</span></div>
+  <h1>Configuracion de acceso remoto y aplicaciones moviles</h1>
+  <p>Domina las tecnicas de acceso remoto a sistemas CCTV: P2P, port forwarding, DDNS, VPN y aplicaciones moviles para monitoreo desde cualquier lugar.</p>
+</div></section>
+
+<main><div class="wrap"><div class="grid">
+
+<section class="card span-8">
+  <h2>Proposito de aprendizaje</h2>
+  <p>Al finalizar, el estudiante podra <b>configurar acceso remoto seguro a un sistema CCTV</b> utilizando P2P, port forwarding, DDNS y VPN, ademas de configurar aplicaciones moviles para monitoreo en tiempo real.</p>
+  <div class="callout"><b>Meta:</b> establecer acceso remoto via P2P y port forwarding, verificando la conexion desde un dispositivo movil y un navegador web.</div>
+</section>
+
+<aside class="card span-4">
+  <h3>Distribucion sugerida</h3>
+  <p>45 min conceptos<br>75 min practica<br>20 min caso<br>10 min evaluacion</p>
+</aside>
+
+<section class="card span-12">
+  <h2>Contenido del tema</h2>
+  <div class="tabs" data-tabs="tab-container">
+    <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+    <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+    <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+    <button class="tab-btn" data-tab="tab-practice">Practica</button>
+  </div>
+  <div id="tab-container">
+
+    <div id="tab-concepts" class="tab-content active">
+      <h3>Acceso P2P (Peer-to-Peer)</h3>
+      <p>El acceso P2P permite conectarse al NVR sin configurar puertos en el router. Funciona mediante un servidor intermedio del fabricante:</p>
+      <ol class="steps">
+        <li><b>Registro en la nube:</b> el NVR se registra automaticamente con el servidor del fabricante (Hik-Connect, Guarding Vision, etc.) al conectar a internet.</li>
+        <li><b>Emparejamiento QR:</b> el usuario escanea un codigo QR en la app movil. El servidor establece un tunel punto a punto.</li>
+        <li><b>Conexion:</b> la app se conecta a traves del servidor relay. No se necesitan puertos abiertos en el router.</li>
+        <li><b>Limitaciones:</b> depende del servidor del fabricante; latencia variable; posible discontinuacion del servicio.</li>
+      </ol>
+      <div class="callout callout-info"><b>Ventaja:</b> ideal para instalaciones simples sin necesidad de configuracion de red avanzada.</div>
+
+      <h3>Port forwarding (reenvio de puertos)</h3>
+      <p>Consiste en abrir puertos especificos en el router para redirigir el trafico externo hacia el NVR:</p>
+      <table class="info-table">
+        <thead><tr><th>Servicio</th><th>Puerto TCP</th><th>Puerto UDP</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td><b>HTTP</b></td><td>80</td><td>-</td><td>Panel de administracion web</td></tr>
+          <tr><td><b>RTSP</b></td><td>554</td><td>-</td><td>Stream de video en tiempo real</td></tr>
+          <tr><td><b>SDK</b></td><td>37777</td><td>37778</td><td>App movil y software de gestion</td></tr>
+          <tr><td><b>ONVIF</b></td><td>8080</td><td>-</td><td>Interoperabilidad estandar</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-warning"><b>Seguridad:</b> cambiar puertos por defecto, usar contrasenas fuertes y restringir acceso IP cuando sea posible.</div>
+
+      <h3>DDNS (Dynamic DNS)</h3>
+      <p>Cuando la IP publica cambia (ISP dinamico), DDNS actualiza automaticamente un nombre de dominio para apuntar a la IP actual:</p>
+      <ul class="steps">
+        <li><b>Servicios populares:</b> No-IP, DynDNS, DuckDNS. Algunos fabricantes incluyen DDNS proprio.</li>
+        <li><b>Configuracion:</b> registrar dominio, configurar en el router o NVR con credenciales del servicio DDNS.</li>
+        <li><b>Actualizacion:</b> el router/NVR envia periodicamente la IP publica al servidor DDNS para mantener el registro actualizado.</li>
+        <li><b>Uso:</b> combinar con port forwarding para acceder via nombre de dominio (ej: miparquecctv.ddns.net).</li>
+      </ul>
+
+      <h3>VPN para acceso seguro</h3>
+      <p>Una VPN crea un tunel cifrado entre el dispositivo remoto y la red local del CCTV:</p>
+      <div class="compare-grid">
+        <div class="compare-card pro"><h4>OpenVPN</h4><ul><li>Gratuito y open source</li><li>Alta seguridad (AES-256)</li><li>Funciona en la mayoria de routers</li><li>Requiere configuracion manual</li></ul></div>
+        <div class="compare-card"><h4>WireGuard</h4><ul><li>Protocolo moderno y rapido</li><li>Configuracion mas simple</li><li>Menor overhead que OpenVPN</li><li>Soporte creciente en routers</li></ul></div>
+        <div class="compare-card con"><h4>PPTP</h4><ul><li>Facil de configurar</li><li>Protocolo obsoleto</li><li>Vulnerabilidades conocidas</li><li>No recomendado para CCTV</li></ul></div>
+      </div>
+
+      <h3>Aplicaciones moviles</h3>
+      <table class="info-table">
+        <thead><tr><th>Fabricante</th><th>App</th><th>Plataformas</th><th>Protocolo</th></tr></thead>
+        <tbody>
+          <tr><td>Hikvision</td><td>Hik-Connect</td><td>iOS / Android</td><td>P2P / DDNS</td></tr>
+          <tr><td>Dahua</td><td>DMSS</td><td>iOS / Android</td><td>P2P / DDNS</td></tr>
+          <tr><td>Uniview</td><td>EZView</td><td>iOS / Android</td><td>P2P</td></tr>
+          <tr><td>Generico</td><td>GDMSS / iDMSS</td><td>iOS / Android</td><td>P2P / Port Fwd</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Acceso via navegador web</h3>
+      <p>La mayoria de NVR modernos ofrecen interfaz web que se accede via navegador:</p>
+      <ul>
+        <li>Ingresar la IP local o el dominio DDNS en la barra de direcciones.</li>
+        <li>Puerto por defecto: 80 (HTTP) o 443 (HTTPS si esta habilitado).</li>
+        <li>Plugins necesarios: algunos fabricantes requieren ActiveX (IE) o plugins NPAPI.</li>
+        <li>Solucion moderna: NVR con soporte HTML5 no necesita plugins.</li>
+      </ul>
+
+      <h3>Ancho de banda para monitoreo remoto</h3>
+      <div class="callout callout-success"><b>Formula:</b> Ancho de banda necesario = Bitrate por camara x Numero de camaras simultaneas</div>
+      <p>Para ver 4 camaras a 2 Mbps cada una remotamente: 4 x 2 = 8 Mbps de subida en la sede y 8 Mbps de bajada en el cliente.</p>
+      <div class="callout callout-warning"><b>Nota:</b> la mayoria de conexiones residenciales tienen subida limitada (1-5 Mbps). Limitar a 2-3 camaras simultaneas o reducir resolucion/segundo flujo.</div>
+
+      <h3>Seguridad en acceso remoto</h3>
+      <ol class="steps">
+        <li><b>Contrasenas fuertes:</b> minimo 12 caracteres con complejidad para todos los usuarios.</li>
+        <li><b>Cambiar puertos por defecto:</b> evitar 80, 554, 37777 que son escaneados automaticamente.</li>
+        <li><b>2FA:</b> habilitar autenticacion de dos factores en apps y servidores del fabricante.</li>
+        <li><b>Firmware actualizado:</b> parches de seguridad para vulnerabilidades CVE conocidas.</li>
+        <li><b>ACL y IP whitelist:</b> restringir acceso remoto a IPs especificas cuando sea posible.</li>
+        <li><b>Logs de acceso:</b> revisar periodicamente quien accede al sistema y desde donde.</li>
+      </ol>
+
+      <h3>Solucion de problemas</h3>
+      <table class="info-table">
+        <thead><tr><th>Problema</th><th>Causa probable</th><th>Solucion</th></tr></thead>
+        <tbody>
+          <tr><td>No conecta desde movil</td><td>Puertos bloqueados o firewall</td><td>Verificar port forwarding y reglas de firewall</td></tr>
+          <tr><td>IP publica cambia</td><td>ISP dinamico sin DDNS</td><td>Configurar DDNS en router o NVR</td></tr>
+          <tr><td>Video lento o con lag</td><td>Baja subida en la sede</td><td>Reducir bitrate, usar segundo flujo</td></tr>
+          <tr><td>P2P no conecta</td><td>Sin internet o servidor caido</td><td>Verificar conexion WAN, usar port forwarding como respaldo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="tab-diagram" class="tab-content">
+      <h3>Metodos de acceso remoto</h3>
+      <div class="diagram-box">
+        <svg class="svg-diagram" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g17" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d1b3e;stop-opacity:0.08"/><stop offset="100%" style="stop-color:#00695c;stop-opacity:0.08"/></linearGradient>
+            <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+            <marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef6c00"/></marker>
+          </defs>
+          <rect width="700" height="400" fill="url(#g17)" rx="14"/>
+          <!-- NVR local -->
+          <g transform="translate(20,60)"><rect width="130" height="90" rx="12" fill="#fff" stroke="#6a1b9a" stroke-width="2"/><text x="65" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#6a1b9a">NVR / DVR</text><text x="65" y="38" text-anchor="middle" font-size="9" fill="#607d8b">IP: 192.168.1.100</text><text x="65" y="52" text-anchor="middle" font-size="9" fill="#607d8b">Puerto: 37777</text><text x="65" y="66" text-anchor="middle" font-size="9" fill="#607d8b">RTSP: 554</text><text x="65" y="82" text-anchor="middle" font-size="9" fill="#2e7d32">Activo en red local</text></g>
+          <!-- Router -->
+          <g transform="translate(200,50)"><rect width="120" height="110" rx="12" fill="#fff" stroke="#ef6c00" stroke-width="2.5"/><text x="60" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#e65100">Router NAT</text><text x="60" y="38" text-anchor="middle" font-size="9" fill="#607d8b">IP Publica Dinamica</text><text x="60" y="54" text-anchor="middle" font-size="9" font-weight="bold" fill="#e65100">Port Forward:</text><text x="60" y="68" text-anchor="middle" font-size="9" fill="#37474f">37777 -> NVR</text><text x="60" y="82" text-anchor="middle" font-size="9" fill="#37474f">554 -> NVR</text><text x="60" y="96" text-anchor="middle" font-size="9" fill="#2e7d32">DDNS activo</text></g>
+          <!-- Lines NVR-Router -->
+          <line x1="150" y1="105" x2="200" y2="105" stroke="#1565c0" stroke-width="2.5" marker-end="url(#aB)"/>
+          <!-- Cloud -->
+          <g transform="translate(370,20)"><rect width="150" height="55" rx="28" fill="#e3f2fd" stroke="#42a5f5" stroke-width="2"/><text x="75" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565c0">Internet</text><text x="75" y="42" text-anchor="middle" font-size="9" fill="#607d8b">ISP / WAN Publica</text></g>
+          <line x1="320" y1="105" x2="370" y2="47" stroke="#42a5f5" stroke-width="2" stroke-dasharray="6,3"/>
+          <!-- P2P Server -->
+          <g transform="translate(370,100)"><rect width="150" height="60" rx="12" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="75" y="20" text-anchor="middle" font-size="10" font-weight="bold" fill="#1b5e20">Servidor P2P</text><text x="75" y="35" text-anchor="middle" font-size="9" fill="#607d8b">Hik-Connect / DMSS</text><text x="75" y="50" text-anchor="middle" font-size="9" fill="#607d8b">Tunel cifrado relay</text></g>
+          <line x1="370" y1="47" x2="445" y2="100" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- App movil -->
+          <g transform="translate(570,90)"><rect width="110" height="70" rx="12" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="55" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#0d1b3e">App Movil</text><text x="55" y="38" text-anchor="middle" font-size="9" fill="#607d8b">Escaneo QR</text><text x="55" y="52" text-anchor="middle" font-size="9" fill="#607d8b">P2P o DDNS</text><text x="55" y="64" text-anchor="middle" font-size="9" fill="#2e7d32">En vivo + replay</text></g>
+          <line x1="520" y1="130" x2="570" y2="125" stroke="#1565c0" stroke-width="1.5" marker-end="url(#aB)"/>
+          <!-- Navegador -->
+          <g transform="translate(570,200)"><rect width="110" height="60" rx="12" fill="#fff" stroke="#00695c" stroke-width="2"/><text x="55" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#00695c">Navegador</text><text x="55" y="36" text-anchor="middle" font-size="9" fill="#607d8b">https://ddns.net</text><text x="55" y="50" text-anchor="middle" font-size="9" fill="#607d8b">HTTP/HTTPS 80/443</text></g>
+          <line x1="445" y1="50" x2="570" y2="220" stroke="#00695c" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- VPN -->
+          <g transform="translate(370,200)"><rect width="150" height="55" rx="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/><text x="75" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="#6a1b9a">VPN Segura</text><text x="75" y="33" text-anchor="middle" font-size="9" fill="#607d8b">OpenVPN / WireGuard</text><text x="75" y="48" text-anchor="middle" font-size="9" fill="#607d8b">Tunel cifrado AES-256</text></g>
+          <line x1="370" y1="50" x2="445" y2="200" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <!-- Labels -->
+          <text x="170" y="25" text-anchor="middle" font-size="10" font-weight="bold" fill="#0d1b3e">LAN Local</text>
+          <text x="545" y="25" text-anchor="middle" font-size="10" font-weight="bold" fill="#0d1b3e">Cliente Remoto</text>
+        </svg>
+      </div>
+      <p style="color:var(--muted);margin-top:12px;text-align:center">Metodos de acceso remoto: P2P, Port Forwarding con DDNS, VPN cifrada.</p>
+    </div>
+
+    <div id="tab-examples" class="tab-content">
+      <h3>Ejemplo 1: P2P con Hikvision Hik-Connect</h3>
+      <ul class="steps">
+        <li>En el NVR: Configuracion > Red > Plataforma avanzada > Habilitar Hik-Connect.</li>
+        <li>Crear cuenta en hik-connect.com o desde la app. Verificar con codigo de verificacion del NVR.</li>
+        <li>En la app: agregar dispositivo > escanear QR code (etiqueta del NVR o menu NVR).</li>
+        <li>Ingresar codigo de verificacion. El NVR aparece online en la app.</li>
+        <li>Configurar stream: sub-flujo (flujo 2) para movil con conexion movil, flujo principal para WiFi.</li>
+      </ul>
+      <h3>Ejemplo 2: Port forwarding en router TP-Link</h3>
+      <ul class="steps">
+        <li>Asignar IP estatica al NVR: 192.168.1.100 (reservar MAC en DHCP).</li>
+        <li>Entrar al router: Virtual Servers > Add.</li>
+        <li>Service: CCTV_NVR. Internal IP: 192.168.1.100. Port: 37777 TCP/UDP.</li>
+        <li>Agregar regla para RTSP: puerto 554 TCP.</li>
+        <li>Verificar IP publica con whatismyip.com. Probar desde datos moviles.</li>
+      </ul>
+      <h3>Ejemplo 3: Configuracion DDNS con No-IP</h3>
+      <ul class="steps">
+        <li>Registrar cuenta gratis en no-ip.com. Crear hostname: miparque.ddns.net.</li>
+        <li>En el router: DDNS > seleccionar No-IP. Ingresar credenciales y hostname.</li>
+        <li>El router actualiza automaticamente la IP publica al servidor DDNS.</li>
+        <li>Combinar con port forwarding. Acceder via https://miparque.ddns.net:8080.</li>
+      </ul>
+      <h3>Ejemplo 4: VPN con OpenVPN en router</h3>
+      <div class="callout"><b>Pasos resumidos:</b> 1) Generar certificados SSL (OpenSSL). 2) Configurar servidor OpenVPN en el router. 3) Exportar archivo .ovpn. 4) Importar en cliente OpenVPN del movil/PC. 5) Conectar a la VPN y acceder al NVR como si estuviera en la red local.</div>
+    </div>
+
+    <div id="tab-practice" class="tab-content">
+      <h3>Practica: Acceso remoto completo</h3>
+      <div class="callout callout-info"><b>Objetivo:</b> configurar acceso remoto via P2P y port forwarding, verificando conexion desde movil y navegador.</div>
+      <h4>Materiales</h4>
+      <ul><li>NVR con 2 camaras configuradas</li><li>Router con acceso WAN real</li><li>Smartphone con app del fabricante</li><li>Conexion datos moviles para pruebas</li></ul>
+      <h4>Pasos</h4>
+      <ol class="steps">
+        <li><b>Preparar NVR:</b> verificar que camaras graban y tienen IP correcta (192.168.1.x).</li>
+        <li><b>P2P:</b> habilitar plataforma en el NVR, escanear QR con la app, verificar video en vivo.</li>
+        <li><b>Port forwarding:</b> configurar puertos 37777 y 554 en el router hacia la IP del NVR.</li>
+        <li><b>DDNS:</b> registrar hostname en No-IP o servicio similar. Configurar en el router.</li>
+        <li><b>Prueba movil:</b> desconectar WiFi, usar datos moviles. Verificar P2P y DDNS.</li>
+        <li><b>Prueba navegador:</b> desde otro computador, acceder via http://hostname:puerto.</li>
+        <li><b>Seguridad:</b> cambiar puertos por defecto, verificar contrasena, revisar logs.</li>
+        <li><b>Documentar:</b> registrar hostname, puertos, credenciales (en vault seguro) y diagrama.</li>
+      </ol>
+      <div class="callout callout-success"><b>Exito:</b> conexion remota estable por P2P y port forwarding. Video en vivo fluido desde datos moviles y navegador.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="card span-12">
+  <div class="case-box">
+    <div class="case-header">Caso Practico Resuelto</div>
+    <div class="case-body">
+      <h4>Situacion</h4>
+      <p>Un hotel con 24 camaras necesita acceso remoto para el gerente desde su celular y desde la oficina central. El ISP asigna IP publica dinamica.</p>
+      <h4>Solucion implementada</h4>
+      <ol>
+        <li>Configurar P2P (Hik-Connect) para acceso rapido desde el celular del gerente.</li>
+        <li>Port forwarding: puertos 37777, 554 y 8080 hacia el NVR (IP fija 192.168.1.100).</li>
+        <li>DDNS con No-IP: hotelcctv.ddns.net para acceso desde oficina central.</li>
+        <li>Seguridad: puertos cambiados a 13777, 10554, 18080. 2FA habilitado en Hik-Connect.</li>
+        <li>Sub-flujo a 1 Mbps para movil; flujo principal solo via WiFi o VPN.</li>
+      </ol>
+      <div class="callout"><b>Resultado:</b> acceso remoto estable desde cualquier ubicacion. El gerente monitorea en vivo y recibe alertas push por motion detection.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card span-12">
+  <h2>Reto del estudiante</h2>
+  <p>Configura acceso remoto a tu NVR usando dos metodos diferentes (P2P y port forwarding). Documenta los pasos, compara la latencia y calidad de cada metodo, y senala cual recomendarias para una instalacion corporativa con requisitos de seguridad estrictos.</p>
+</section>
+
+<section class="card span-12 quiz-section" id="quiz">
+  <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+  <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+  <div class="progress-bar"><span></span></div>
+
+  <div class="quiz-q" data-answer="b"><strong>1. Que es el acceso P2P en CCTV?</strong><label class="opt"><input type="radio" name="q1" value="a"> A) Conexion directa punto a punto sin internet</label><label class="opt"><input type="radio" name="q1" value="b"> B) Conexion a traves de un servidor relay del fabricante usando QR code</label><label class="opt"><input type="radio" name="q1" value="c"> C) Protocolo de compresion de video</label><label class="opt"><input type="radio" name="q1" value="d"> D) Sistema de archivos en el disco</label><div class="explanation">P2P en CCTV usa un servidor intermedio del fabricante que establece el tunel. El usuario escanea un QR para emparejar.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>2. Que puerto se usa tipicamente para RTSP en CCTV?</strong><label class="opt"><input type="radio" name="q2" value="a"> A) 554</label><label class="opt"><input type="radio" name="q2" value="b"> B) 80</label><label class="opt"><input type="radio" name="q2" value="c"> C) 37777</label><label class="opt"><input type="radio" name="q2" value="d"> D) 443</label><div class="explanation">RTSP (Real Time Streaming Protocol) usa el puerto 554 TCP para传输 de video en tiempo real.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>3. Que problema resuelve DDNS?</strong><label class="opt"><input type="radio" name="q3" value="a"> A) Lentitud del video</label><label class="opt"><input type="radio" name="q3" value="b"> B) Falta de puertos en el router</label><label class="opt"><input type="radio" name="q3" value="c"> C) IP publica dinamica que cambia periodicamente</label><label class="opt"><input type="radio" name="q3" value="d"> D) Baja capacidad de almacenamiento</label><div class="explanation">DDNS actualiza automaticamente un hostname cuando la IP publica cambia, manteniendo el acceso remoto estable.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>4. Que protocolo VPN es mas recomendable para CCTV?</strong><label class="opt"><input type="radio" name="q4" value="a"> A) PPTP</label><label class="opt"><input type="radio" name="q4" value="b"> B) L2TP sin cifrado</label><label class="opt"><input type="radio" name="q4" value="c"> C) Telnet</label><label class="opt"><input type="radio" name="q4" value="d"> D) OpenVPN o WireGuard con AES-256</label><div class="explanation">OpenVPN y WireGuard ofrecen cifrado fuerte (AES-256). PPTP es obsoleto con vulnerabilidades conocidas.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>5. Para ver 4 camaras a 2 Mbps remotamente, cuanto ancho de banda se necesita?</strong><label class="opt"><input type="radio" name="q5" value="a"> A) 2 Mbps</label><label class="opt"><input type="radio" name="q5" value="b"> B) 8 Mbps</label><label class="opt"><input type="radio" name="q5" value="c"> C) 32 Mbps</label><label class="opt"><input type="radio" name="q5" value="d"> D) 512 Kbps</label><div class="explanation">4 camaras x 2 Mbps = 8 Mbps. Esto se requiere en la subida del sitio y bajada del cliente.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>6. Cual es la desventaja principal del acceso P2P?</strong><label class="opt"><input type="radio" name="q6" value="a"> A) Requiere configurar puertos</label><label class="opt"><input type="radio" name="q6" value="b"> B) No funciona con datos moviles</label><label class="opt"><input type="radio" name="q6" value="c"> C) Depende del servidor del fabricante y puede tener latencia</label><label class="opt"><input type="radio" name="q6" value="d"> D) Solo funciona con cable</label><div class="explanation">P2P depende del servidor relay del fabricante. Si el servidor cae o tiene alta latencia, la conexion se afecta.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>7. Que paso es necesario ANTES de configurar port forwarding?</strong><label class="opt"><input type="radio" name="q7" value="a"> A) Asignar IP fija o reservar IP del NVR en el router</label><label class="opt"><input type="radio" name="q7" value="b"> B) Formatear el disco del NVR</label><label class="opt"><input type="radio" name="q7" value="c"> C) Desactivar el firewall del NVR</label><label class="opt"><input type="radio" name="q7" value="d"> D) Actualizar el firmware del NVR</label><div class="explanation">Si la IP del NVR cambia por DHCP, las reglas de port forwarding apuntaran a la IP incorrecta. Siempre usar IP estatica.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>8. Que app usa Dahua para monitoreo movil?</strong><label class="opt"><input type="radio" name="q8" value="a"> A) Hik-Connect</label><label class="opt"><input type="radio" name="q8" value="b"> B) EZView</label><label class="opt"><input type="radio" name="q8" value="c"> C) iVMS-4200</label><label class="opt"><input type="radio" name="q8" value="d"> D) DMSS</label><div class="explanation">DMSS (Digital Mobile Security System) es la app actual de Dahua. Hik-Connect es de Hikvision y EZView de Uniview.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>9. Que significa cambiar los puertos por defecto del NVR?</strong><label class="opt"><input type="radio" name="q9" value="a"> A) Reducir la calidad del video</label><label class="opt"><input type="radio" name="q9" value="b"> B) Aumentar el almacenamiento</label><label class="opt"><input type="radio" name="q9" value="c"> C) Reducir el riesgo de escaneo y ataque automatico</label><label class="opt"><input type="radio" name="q9" value="d"> D) Mejorar la velocidad de conexion</label><div class="explanation">Los bots escanean puertos comunes (80, 554, 37777). Cambiarlos reduce la exposicion a ataques automatizados.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>10. Que es un sub-flujo (stream 2) en CCTV?</strong><label class="opt"><input type="radio" name="q10" value="a"> A) Una segunda camara</label><label class="opt"><input type="radio" name="q10" value="b"> B) Un flujo de video de menor resolucion y bitrate para conexiones limitadas</label><label class="opt"><input type="radio" name="q10" value="c"> C) Una copia de seguridad</label><label class="opt"><input type="radio" name="q10" value="d"> D) Un flujo de audio exclusivo</label><div class="explanation">El sub-flujo ofrece menor resolucion (CIF/D1) y bitrate reducido, ideal para movil o conexiones con poco ancho de banda.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>11. Que es un servidor relay en el contexto P2P?</strong><label class="opt"><input type="radio" name="q11" value="a"> A) Un servidor intermedio que facilita la conexion entre NVR y app movil</label><label class="opt"><input type="radio" name="q11" value="b"> B) El router principal de la instalacion</label><label class="opt"><input type="radio" name="q11" value="c"> C) El disco duro del NVR</label><label class="opt"><input type="radio" name="q11" value="d"> D) Un switch de red</label><div class="explanation">El servidor relay del fabricante actua como intermediario, facilitando la conexion cuando el NVR esta detras de NAT.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>12. Que tecnologia HTML5 ha eliminado en el acceso web a NVR?</strong><label class="opt"><input type="radio" name="q12" value="a"> A) JavaScript</label><label class="opt"><input type="radio" name="q12" value="b"> B) CSS3</label><label class="opt"><input type="radio" name="q12" value="c"> C) WebSocket</label><label class="opt"><input type="radio" name="q12" value="d"> D) La dependencia de plugins ActiveX / NPAPI</label><div class="explanation">Los NVR modernos con HTML5 usan WebRTC o MSE para video, eliminando la necesidad de ActiveX (IE) o plugins obsoletos.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>13. Que es 2FA en el contexto de CCTV remoto?</strong><label class="opt"><input type="radio" name="q13" value="a"> A) Dos camaras de respaldo</label><label class="opt"><input type="radio" name="q13" value="b"> B) Autenticacion de dos factores: contrasena + codigo temporal</label><label class="opt"><input type="radio" name="q13" value="c"> C) Doble grabacion en dos discos</label><label class="opt"><input type="radio" name="q13" value="d"> D) Dos rutas de red simultaneas</label><div class="explanation">2FA agrega una capa de seguridad: ademas de la contrasena, se requiere un codigo temporal (SMS, app authenticator).</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>14. Que es ACL en la configuracion de seguridad del NVR?</strong><label class="opt"><input type="radio" name="q14" value="a"> A) Lista de camaras activas</label><label class="opt"><input type="radio" name="q14" value="b"> B) Configuracion de alarma</label><label class="opt"><input type="radio" name="q14" value="c"> C) Lista de control de acceso que restringe IPs autorizadas</label><label class="opt"><input type="radio" name="q14" value="d"> D) Protocolo de compresion</label><div class="explanation">ACL (Access Control List) permite definir que direcciones IP pueden conectarse al NVR, bloqueando accesos no autorizados.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>15. Si el ISP cambia la IP publica y no hay DDNS, que ocurre?</strong><label class="opt"><input type="radio" name="q15" value="a"> A) Se pierde el acceso remoto hasta que se actualice manualmente</label><label class="opt"><input type="radio" name="q15" value="b"> B) Las camaras dejan de grabar</label><label class="opt"><input type="radio" name="q15" value="c"> C) El NVR se reinicia</label><label class="opt"><input type="radio" name="q15" value="d"> D) Se formatea el disco automaticamente</label><div class="explanation">Sin DDNS, el hostname apunta a la IP anterior. El acceso remoto falla hasta que se actualice manualmente el registro DNS.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>16. Para acceso remoto seguro, cual es la mejor combinacion?</strong><label class="opt"><input type="radio" name="q16" value="a"> A) Port forwarding en puerto 80 + contrasena admin por defecto</label><label class="opt"><input type="radio" name="q16" value="b"> B) P2P sin contraseña + puertos por defecto</label><label class="opt"><input type="radio" name="q16" value="c"> C) VPN cifrada + puertos no estandar + contrasena fuerte + firmware actualizado</label><label class="opt"><input type="radio" name="q16" value="d"> D) Solo acceso local sin internet</label><div class="explanation">La combinacion de VPN + puertos no estandar + contrasena fuerte + firmware actualizado ofrece la maxima seguridad.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>17. Que es ONVIF en el contexto de acceso remoto?</strong><label class="opt"><input type="radio" name="q17" value="a"> A) Un tipo de VPN</label><label class="opt"><input type="radio" name="q17" value="b"> B) Un servicio de DDNS</label><label class="opt"><input type="radio" name="q17" value="c"> C) Un protocolo de compresion</label><label class="opt"><input type="radio" name="q17" value="d"> D) Un estandar abierto para interoperabilidad de dispositivos CCTV</label><div class="explanation">ONVIF permite que dispositivos de diferentes fabricantes se comuniquen entre si, usando puertos tipicos como 8080.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>18. Que middleware web necesitaban los NVR antiguos para ver video en navegador?</strong><label class="opt"><input type="radio" name="q18" value="a"> A) HTML5 nativo</label><label class="opt"><input type="radio" name="q18" value="b"> B) Plugin ActiveX (Internet Explorer)</label><label class="opt"><input type="radio" name="q18" value="c"> C) Java Runtime</label><label class="opt"><input type="radio" name="q18" value="d"> D) Flash Player</label><div class="explanation">Los NVR antiguos usaban ActiveX para IE que permitia renderizar el stream de video. Los modernos usan HTML5/JS nativo.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>19. Que servicio DDNS es gratuito y de codigo abierto?</strong><label class="opt"><input type="radio" name="q19" value="a"> A) DuckDNS</label><label class="opt"><input type="radio" name="q19" value="b"> B) DynDNS (premium)</label><label class="opt"><input type="radio" name="q19" value="c"> C) Amazon Route 53</label><label class="opt"><input type="radio" name="q19" value="d"> D) Cloudflare Workers</label><div class="explanation">DuckDNS es gratuito y facilita la actualizacion de registros DNS. DynDNS ahora es de pago para uso avanzado.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>20. Que es lo primero que se debe verificar si el acceso remoto deja de funcionar?</strong><label class="opt"><input type="radio" name="q20" value="a"> A) Reinstalar la app movil</label><label class="opt"><input type="radio" name="q20" value="b"> B) Cambiar el disco duro del NVR</label><label class="opt"><input type="radio" name="q20" value="c"> C) Verificar conectividad WAN, IP publica y estado del servidor P2P</label><label class="opt"><input type="radio" name="q20" value="d"> D) Reiniciar todas las camaras</label><div class="explanation">El primer paso es verificar la capa de red: hay internet en el sitio? Cambio la IP publica? Esta online el servidor P2P?</div></div>
+
+  <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+  <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+  <div id="result" class="quiz-score"></div>
+</section>
+
+<div class="card span-12 nav-bottom">
+  <a class="btn btn-outline" href="../tema_16/index.html">Anterior</a>
+  <a class="btn btn-primary" href="../tema_18/index.html">Siguiente</a>
+</div>
+
+</div></div></main>
+<footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+<button class="back-top" aria-label="Volver arriba">&#8593;</button>
+<script src="../assets/app.js"></script>
+</body></html>

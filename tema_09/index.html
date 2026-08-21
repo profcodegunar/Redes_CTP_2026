@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tema 09 - Diseno e instalacion de una red estructurada</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header><div class="nav">
+<img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+<div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+<div class="spacer"></div>
+<a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+</div></header>
+<section class="hero"><div class="wrap">
+<div class="chips"><span class="chip">Tema 09/19</span><span class="chip">2 h 30 min</span><span class="chip">Teorico-practico</span></div>
+<h1>Diseno e instalacion de una red estructurada</h1>
+<p>Aprende a disenar e instalar una red estructurada siguiendo estandares TIA/EIA-568, incluyendo seleccion de rack, patch panel, gestion de cableado, etiquetado y pruebas de certificacion para entornos de videovigilancia.</p>
+</div></section>
+<main><div class="wrap"><div class="grid">
+<section class="card span-8">
+<h2>Proposito de aprendizaje</h2>
+<p>El estudiante debera ser capaz de disenar una red estructurada completa para un entorno de oficina o CCTV, seleccionar los componentes adecuados (rack, patch panel, cableado), ejecutar la instalacion siguiendo estandares TIA/EIA-568A/B, y realizar pruebas de certificacion para garantizar el rendimiento del sistema.</p>
+<div class="callout"><b>Meta:</b> Disenar la red estructurada de una oficina pequena (10 puntos de red + 6 camaras CCTV), documentar la instalacion con etiquetado estandar, y certificar cada enlace con tester de cable.</div>
+</section>
+<aside class="card span-4">
+<h3>Distribucion sugerida</h3>
+<p>45 min conceptos<br>75 min practica<br>20 min caso<br>10 min evaluacion</p>
+</aside>
+<section class="card span-12">
+<h2>Contenido del tema</h2>
+<div class="tabs" data-tabs="tc09">
+<button class="tab-btn active" data-tab="t09c">Conceptos</button>
+<button class="tab-btn" data-tab="t09d">Diagrama</button>
+<button class="tab-btn" data-tab="t09e">Ejemplos</button>
+<button class="tab-btn" data-tab="t09p">Practica</button>
+</div>
+<div id="tc09">
+
+<div id="t09c" class="tab-content active">
+<h3>1. Concepto de red estructurada y estandares</h3>
+<p>Una <b>red estructurada</b> es un sistema de cableado organizado que sigue estandares internacionales para garantizar instalaciones consistentes, escalables y mantenibles. Los estandares principales son:</p>
+<table class="info-table">
+<thead><tr><th>Estandar</th><th>Organizacion</th><th>Alcance</th></tr></thead>
+<tbody>
+<tr><td>TIA/EIA-568-A</td><td>Telecommunications Industry Association</td><td>Cableado comercial (version inicial, obsoleta)</td></tr>
+<tr class="highlight"><td>TIA/EIA-568-B</td><td>TIA/EIA</td><td>Cableado comercial actual (T568A y T568B)</td></tr>
+<tr><td>TIA-568-C / 568-D</td><td>TIA</td><td>Actualizaciones de cat cable y componentes</td></tr>
+<tr><td>TIA/EIA-569</td><td>TIA/EIA</td><td>Caminos de cableado y penetraciones</td></tr>
+<tr><td>TIA/EIA-606</td><td>TIA/EIA</td><td>Etiquetado y documentacion</td></tr>
+<tr><td>TIA/EIA-607</td><td>TIA/EIA</td><td>Tierra y puesta a tierra</td></tr>
+</tbody></table>
+
+<h3>2. Cableado horizontal y vertical</h3>
+<div class="compare-grid">
+<div class="compare-card pro">
+<h4>Cableado horizontal</h4>
+<ul>
+<li>Conecta cada punto de red con el rack de telecomunicaciones</li>
+<li>Usa cable UTP Cat5e, Cat6 o Cat6a</li>
+<li>Distancia maxima: 90m (cable permanente) + 10m (patch cords) = 100m total</li>
+<li>Topologia estrella: cada punto tiene su propio cable hasta el rack</li>
+<li>Se ejecuta por canaletas, tuberias o bandejas portacables</li>
+</ul></div>
+<div class="compare-card" style="border-color:var(--purple);background:var(--purple-soft)">
+<h4>Cableado vertical (backbone)</h4>
+<ul>
+<li>Conecta racks entre pisos o zonas del edificio</li>
+<li>Usa cable de par trenzado Cat6a o fibra optica</li>
+<li>Distancia maxima: 300m (par trenzado) o 2km (fibra multimodo)</li>
+<li>Topologia estrella o arbol</li>
+<li>Se ejecuta por ductos verticales o troneras del edificio</li>
+</ul></div></div>
+
+<h3>3. Tipos de rack</h3>
+<table class="info-table">
+<thead><tr><th>Tipo</th><th>Ancho</th><th>Uso</th><th>Capacidad</th></tr></thead>
+<tbody>
+<tr><td>Rack de piso 19"</td><td>19 pulgadas (482.6mm)</td><td>Data centers, cuartos de telecomunicaciones</td><td>42U a 47U</td></tr>
+<tr><td>Rack de pared 10"</td><td>10 pulgadas (254mm)</td><td>Salas pequenas, closets de piso</td><td>6U a 12U</td></tr>
+<tr><td>Rack de pared 19"</td><td>19 pulgadas</td><td>Closets de comunicaciones, CCTV</td><td>6U a 18U</td></tr>
+<tr><td>Gabinete de piso</td><td>600mm ancho x 800mm fondo</td><td>Servidores, NVR, equipos criticos</td><td>varios tamaños</td></tr>
+</tbody></table>
+<div class="callout callout-info"><b>Unidad de rack (U):</b> 1U = 1.75 pulgadas (44.45mm). Un patch panel de 24 puertos ocupa 1U. Un switch de 24 puertos ocupa 1U. Un NVR tipico ocupa 2U a 4U.</div>
+
+<h3>4. Patch panel (panel de parcheo)</h3>
+<p>El patch panel es el componente central del rack que centraliza todas las conexiones de cableado horizontal:</p>
+<ol>
+<li>Cada cable UTP del punto de red termina en un <b>keystone</b> del patch panel.</li>
+<li>Se usa <b>punch down</b> (IDC) para conectar los 8 hilos del cable a los pines del keystone.</li>
+<li>Desde el patch panel, se conecta al switch usando <b>patch cords</b> cortos.</li>
+<li>Permite reconfigurar conexiones sin tocar el cableado permanente.</li>
+<li>El patch panel cumple con <b>TIA-568B</b> (mas comun) o TIA-568A.</li>
+</ol>
+<table class="info-table">
+<thead><tr><th>Componente</th><th>Funcion</th><th>Ubicacion</th></tr></thead>
+<tbody>
+<tr><td>Keystone jack</td><td>Termina el cable UTP con conector RJ-45</td><td>En patch panel o faceplate</td></tr>
+<tr><td>Patch cord</td><td>Conecta patch panel con switch (corto, 0.5-2m)</td><td>Dentro del rack</td></tr>
+<tr><td>Conector RJ-45</td><td>Extremo del patch cord para conexion al equipo</td><td>Extremo del patch cord</td></tr>
+<tr><td>Cable UTP permanente</td><td>Cable fijo desde punto de red hasta el rack</td><td>En canaletas/tuberias</td></tr>
+</tbody></table>
+
+<h3>5. Gestion de cableado</h3>
+<ul>
+<li><b>Canaletas (raceways):</b> Canales de plástico o metal que protegen el cable en paredes y techos. Tamaños: 50x25mm, 100x50mm, 150x75mm.</li>
+<li><b>Braided tubing (malla tejida):</b> Proteccion flexible para cables en trayectorias cortas.</li>
+<li><b>Bandejas portacables:</b> Estantes en el rack para organizar y soportar cables.</li>
+<li><b>Grapas de amarre:</b> Fijan el cable a la canaleta cada 30-50cm.</li>
+<li><b>Ties de velcro:</b> Prenden cables en haces organizados sin apretar (preferible a zip ties).</li>
+<li><b>Managers de cable:</b> Canaletas verticales en los costados del rack.</li>
+</ul>
+
+<h3>6. Faceplates y keystones</h3>
+<p>Los <b>faceplates</b> (placas frontales) se instalan en las paredes de cada punto de red. Contienen <b>keystones</b> que son modulares: RJ-45 para datos, RJ-11 para telefono, FI para fibra.</p>
+<table class="info-table">
+<thead><tr><th>Tipo de faceplate</th><th>Puertos</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td>1 puerto</td><td>1 keystone</td><td>Punto individual (camara IP, telefono)</td></tr>
+<tr><td>2 puertos</td><td>2 keystones</td><td>Punto de escritorio (datos + telefono)</td></tr>
+<tr><td>4 puertos</td><td>4 keystones</td><td>Punto de trabajo multiple</td></tr>
+<tr><td>6 puertos</td><td>6 keystones</td><td>Sala de juntas, area de servidores</td></tr>
+</tbody></table>
+
+<h3>7. Regla de los 100 metros</h3>
+<p>El estandar TIA/EIA-568 establece una distancia maxima de <b>100 metros</b> para cable de par trenzado:</p>
+<ul>
+<li><b>90 metros:</b> Cable permanente (desde faceplate hasta patch panel).</li>
+<li><b>10 metros:</b> Patch cords (del patch panel al switch, y del faceplate al equipo).</li>
+<li><b>Si se superan 100m:</b> Se necesita un switch intermedio, repetidor o conversor de fibra.</li>
+</ul>
+<div class="callout callout-warning"><b>En CCTV:</b> Si una camara esta a mas de 100m del rack, use fibra optica multimodo (hasta 300m) o monomodo (hasta 2km) con un par de conversores de fibra a Ethernet.</div>
+
+<div class="accordion">
+<div class="accordion-item">
+<button class="accordion-header"><span class="acc-icon">A</span>Etiquetado y documentacion (TIA-606)<span class="arrow">&#9660;</span></button>
+<div class="accordion-body">
+<p>El estandar TIA-606 establece el sistema de identificacion para cableado estructurado:</p>
+<ul>
+<li><b>Cada cable:</b> Etiqueta en ambos extremos con codigo unico (ej: C01, C02...)</li>
+<li><b>Cada faceplate:</b> Numero de sala + numero de puerto (ej: 201-A1, 201-A2)</li>
+<li><b>Cada puerto del patch panel:</b> Numero correlativo (P01, P02... P24)</li>
+<li><b>Cada patch cord:</b> Etiqueta con codigo del puerto patch panel + puerto destino</li>
+</ul>
+<p><b>Ejemplo de esquema de etiquetado:</b></p>
+<table class="info-table">
+<thead><tr><th>Elemento</th><th>Codigo</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>Cable</td><td>C-01</td><td>Cable numero 1, desde faceplate Piso2-201-A hasta Rack01-P01</td></tr>
+<tr><td>Faceplate</td><td>F-201-A</td><td>Faceplate en piso 2, salon 201, pared A</td></tr>
+<tr><td>Patch panel</td><td>PP-01</td><td>Patch panel numero 1 en el rack</td></tr>
+<tr><td>Patch cord</td><td>PC-P01-SW3</td><td>Del puerto P01 del patch panel al switch 3</td></tr>
+</tbody></table>
+</div></div>
+<div class="accordion-item">
+<button class="accordion-header"><span class="acc-icon">B</span>Pruebas y certificacion<span class="arrow">&#9660;</span></button>
+<div class="accordion-body">
+<p>Despues de la instalacion, cada enlace debe ser probado y certificado:</p>
+<table class="info-table">
+<thead><tr><th>Nivel de prueba</th><th>Equipo</th><th>Que mide</th></tr></thead>
+<tbody>
+<tr><td>Basico (Tier 1)</td><td>Tester de cable (Fluke MS2)</td><td>Continuidad, par, polarity, longitud</td></tr>
+<tr><td>Avanzado (Tier 2)</td><td>Certificador (Fluke DSX-5000)</td><td>NEXT, FEXT, IL, RL, crosstalk, return loss</td></tr>
+<tr><td>Optico</td><td>Metro de potencia optica (OLTS)</td><td>Atenuacion de fibra, insert loss</td></tr>
+</tbody></table>
+<p><b>Parametros criticos:</b></p>
+<ul>
+<li><b>NEXT (Near-End Crosstalk):</b> Interferencia entre pares en el extremo cercano. Minimo -44 dB para Cat5e.</li>
+<li><b>IL (Insertion Loss):</b> Atenuacion de la senal a lo largo del cable. Max 22 dB para 100m en Cat5e.</li>
+<li><b>Return Loss:</b> Senal reflejada por impededancia. Minimo 20 dB para Cat5e.</li>
+<li><b>Length (longitud):</b> No debe superar 90m en cable permanente.</li>
+</ul>
+<div class="callout callout-success"><b>Recomendacion:</b> Siempre certifique cada enlace con un certificador Fluke o equivalente. Guarde los reportes PDF como parte de la documentacion del proyecto.</div>
+</div></div>
+<div class="accordion-item">
+<button class="accordion-header"><span class="acc-icon">C</span>Categorias de cable UTP<span class="arrow">&#9660;</span></button>
+<div class="accordion-body">
+<table class="info-table">
+<thead><tr><th>Categoria</th><th>Ancho de banda</th><th>Velocidad max</th><th>Distancia</th><th>Uso CCTV</th></tr></thead>
+<tbody>
+<tr><td>Cat5</td><td>100 MHz</td><td>100 Mbps (Fast Ethernet)</td><td>100m</td><td>Camaras SD (obsoleta)</td></tr>
+<tr class="highlight"><td>Cat5e</td><td>100 MHz</td><td>1 Gbps (Gigabit)</td><td>100m</td><td>Camaras HD/4MP, NVR</td></tr>
+<tr><td>Cat6</td><td>250 MHz</td><td>1 Gbps (10G hasta 55m)</td><td>100m</td><td>Camaras 4K, uplinks</td></tr>
+<tr><td>Cat6a</td><td>500 MHz</td><td>10 Gbps</td><td>100m</td><td>Servidores, fibra backbone</td></tr>
+<tr><td>Cat7</td><td>600 MHz</td><td>10 Gbps</td><td>100m</td><td>Data centers premium</td></tr>
+</tbody></table>
+<div class="callout callout-info"><b>Recomendacion para CCTV:</b> Use Cat5e como minimo para camaras HD (4MP). Para camaras 4K (8MP) y NVR, use Cat6. El costo adicional de Cat6 sobre Cat5e es minimo (~15% mas).</div>
+</div></div>
+</div>
+</div>
+
+<div id="t09d" class="tab-content">
+<h3>Componentes de una red estructurada</h3>
+<div class="diagram-box">
+<svg class="svg-diagram" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="180" height="400" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="100" y="35" text-anchor="middle" fill="#00695c" font-weight="700" font-size="12">PUNTO DE RED</text>
+<rect x="30" y="50" width="60" height="24" rx="4" fill="#00695c"/>
+<text x="60" y="66" text-anchor="middle" fill="white" font-size="8">Faceplate</text>
+<rect x="100" y="50" width="60" height="24" rx="4" fill="#00695c"/>
+<text x="130" y="66" text-anchor="middle" fill="white" font-size="8">Keystone</text>
+<rect x="30" y="85" width="130" height="24" rx="4" fill="#b2dfdb"/>
+<text x="95" y="101" text-anchor="middle" fill="#00695c" font-size="8">Cable UTP Cat5e/Cat6</text>
+<text x="95" y="125" text-anchor="middle" fill="#37474f" font-size="9">Canaleta o tuberia</text>
+<text x="95" y="142" text-anchor="middle" fill="#c62828" font-weight="600" font-size="10">Max 90m permanente</text>
+<rect x="30" y="155" width="130" height="24" rx="4" fill="#b2dfdb"/>
+<text x="95" y="171" text-anchor="middle" fill="#00695c" font-size="8">Cable llega al rack</text>
+<rect x="30" y="190" width="60" height="24" rx="4" fill="#ef6c00"/>
+<text x="60" y="206" text-anchor="middle" fill="white" font-size="8">Patch Panel</text>
+<rect x="100" y="190" width="60" height="24" rx="4" fill="#ef6c00"/>
+<text x="130" y="206" text-anchor="middle" fill="white" font-size="8">Punch Down</text>
+<rect x="30" y="225" width="130" height="24" rx="4" fill="#fff3e0"/>
+<text x="95" y="241" text-anchor="middle" fill="#e65100" font-size="8">Patch cord (0.5-2m)</text>
+<rect x="30" y="260" width="130" height="24" rx="4" fill="#1565c0"/>
+<text x="95" y="276" text-anchor="middle" fill="white" font-size="8">Switch PoE</text>
+<rect x="30" y="295" width="130" height="24" rx="4" fill="#0d1b3e"/>
+<text x="95" y="311" text-anchor="middle" fill="white" font-size="8">Router/Gateway</text>
+<line x1="190" y1="200" x2="250" y2="200" stroke="#42a5f5" stroke-width="3"/>
+<text x="220" y="192" fill="#37474f" font-size="9">Trunk</text>
+<rect x="250" y="10" width="220" height="400" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="360" y="35" text-anchor="middle" fill="#1565c0" font-weight="700" font-size="12">RACK DE TELECOMUNICACIONES</text>
+<rect x="270" y="55" width="180" height="28" rx="4" fill="#1565c0"/>
+<text x="360" y="73" text-anchor="middle" fill="white" font-weight="600" font-size="10">Patch Panel 24 puertos (1U)</text>
+<rect x="270" y="90" width="180" height="28" rx="4" fill="#00695c"/>
+<text x="360" y="108" text-anchor="middle" fill="white" font-weight="600" font-size="10">Switch PoE 24 puertos (1U)</text>
+<rect x="270" y="125" width="180" height="28" rx="4" fill="#0d1b3e"/>
+<text x="360" y="143" text-anchor="middle" fill="white" font-weight="600" font-size="10">Router / Firewall (1U)</text>
+<rect x="270" y="160" width="180" height="32" rx="4" fill="#6a1b9a"/>
+<text x="360" y="180" text-anchor="middle" fill="white" font-weight="600" font-size="10">NVR (2U-4U)</text>
+<rect x="270" y="200" width="180" height="24" rx="4" fill="#ef6c00"/>
+<text x="360" y="216" text-anchor="middle" fill="white" font-size="9">UPS / PDU</text>
+<rect x="270" y="235" width="180" height="50" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="360" y="255" text-anchor="middle" fill="#1b5e20" font-weight="600" font-size="10">Patch cords organizados</text>
+<text x="360" y="272" text-anchor="middle" fill="#37474f" font-size="8">Conectan patch panel a switch</text>
+<rect x="270" y="295" width="180" height="30" rx="4" fill="#f0f4f8" stroke="#90a4ae" stroke-width="1"/>
+<text x="360" y="314" text-anchor="middle" fill="#37474f" font-size="9">Bandeja para cableado (1U)</text>
+<rect x="270" y="340" width="80" height="50" rx="4" fill="#f0f4f8" stroke="#90a4ae" stroke-width="1"/>
+<text x="310" y="365" text-anchor="middle" fill="#37474f" font-size="8">Manager izq</text>
+<rect x="370" y="340" width="80" height="50" rx="4" fill="#f0f4f8" stroke="#90a4ae" stroke-width="1"/>
+<text x="410" y="365" text-anchor="middle" fill="#37474f" font-size="8">Manager der</text>
+<rect x="500" y="10" width="190" height="400" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="595" y="35" text-anchor="middle" fill="#2e7d32" font-weight="700" font-size="12">PUNTOS DE RED</text>
+<rect x="510" y="55" width="80" height="28" rx="4" fill="#2e7d32"/>
+<text x="550" y="73" text-anchor="middle" fill="white" font-size="9">Escritorio</text>
+<rect x="600" y="55" width="80" height="28" rx="4" fill="#2e7d32"/>
+<text x="640" y="73" text-anchor="middle" fill="white" font-size="9">Telefono</text>
+<rect x="510" y="95" width="80" height="28" rx="4" fill="#00695c"/>
+<text x="550" y="113" text-anchor="middle" fill="white" font-size="9">Camara IP</text>
+<rect x="600" y="95" width="80" height="28" rx="4" fill="#00695c"/>
+<text x="640" y="113" text-anchor="middle" fill="white" font-size="9">NVR punto</text>
+<rect x="510" y="135" width="80" height="28" rx="4" fill="#2e7d32"/>
+<text x="550" y="153" text-anchor="middle" fill="white" font-size="9">Impresora</text>
+<rect x="600" y="135" width="80" height="28" rx="4" fill="#2e7d32"/>
+<text x="640" y="153" text-anchor="middle" fill="white" font-size="9">AP WiFi</text>
+<rect x="510" y="185" width="170" height="100" rx="6" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="595" y="205" text-anchor="middle" fill="#1b5e20" font-weight="700" font-size="11">Etiquetado TIA-606</text>
+<text x="595" y="225" text-anchor="middle" fill="#37474f" font-size="9">Faceplate: F-201-A</text>
+<text x="595" y="242" text-anchor="middle" fill="#37474f" font-size="9">Cable: C-01 (ambos extremos)</text>
+<text x="595" y="259" text-anchor="middle" fill="#37474f" font-size="9">Puerto: P01 en patch panel</text>
+<rect x="510" y="300" width="170" height="90" rx="6" fill="white" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="595" y="320" text-anchor="middle" fill="#e65100" font-weight="700" font-size="11">Regla 100m</text>
+<text x="595" y="340" text-anchor="middle" fill="#37474f" font-size="9">90m cable permanente</text>
+<text x="595" y="357" text-anchor="middle" fill="#37474f" font-size="9">+ 5m patch panel</text>
+<text x="595" y="374" text-anchor="middle" fill="#37474f" font-size="9">+ 5m patch cord = 100m max</text>
+</svg></div>
+
+<h3 style="margin-top:20px">Orden de instalacion en rack</h3>
+<div class="diagram-box">
+<svg class="svg-diagram" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+<rect x="50" y="10" width="300" height="360" rx="10" fill="white" stroke="#1565c0" stroke-width="2"/>
+<text x="200" y="30" text-anchor="middle" fill="#1565c0" font-weight="700" font-size="13">Rack 19" - Vista frontal</text>
+<rect x="70" y="42" width="260" height="22" rx="3" fill="#ef6c00"/><text x="200" y="57" text-anchor="middle" fill="white" font-size="9">Panel de alimentacion / UPS (1U)</text>
+<rect x="70" y="70" width="260" height="22" rx="3" fill="#0d1b3e"/><text x="200" y="85" text-anchor="middle" fill="white" font-size="9">Router / Firewall (1U)</text>
+<rect x="70" y="98" width="260" height="22" rx="3" fill="#1565c0"/><text x="200" y="113" text-anchor="middle" fill="white" font-size="9">Switch Gigabit管理 (1U)</text>
+<rect x="70" y="126" width="260" height="22" rx="3" fill="#00695c"/><text x="200" y="141" text-anchor="middle" fill="white" font-size="9">Switch PoE para camaras (1U)</text>
+<rect x="70" y="154" width="260" height="22" rx="3" fill="#ef6c00"/><text x="200" y="169" text-anchor="middle" fill="white" font-size="9">Patch Panel 24p datos (1U)</text>
+<rect x="70" y="182" width="260" height="22" rx="3" fill="#ef6c00"/><text x="200" y="197" text-anchor="middle" fill="white" font-size="9">Patch Panel 24p CCTV (1U)</text>
+<rect x="70" y="210" width="260" height="22" rx="3" fill="#90a4ae"/><text x="200" y="225" text-anchor="middle" fill="white" font-size="9">Bandeja cableado (1U)</text>
+<rect x="70" y="238" width="260" height="42" rx="3" fill="#6a1b9a"/><text x="200" y="263" text-anchor="middle" fill="white" font-size="9">NVR 8 canales (2U)</text>
+<rect x="70" y="286" width="260" height="22" rx="3" fill="#90a4ae"/><text x="200" y="301" text-anchor="middle" fill="white" font-size="9">Bandeja cableado (1U)</text>
+<rect x="70" y="314" width="260" height="22" rx="3" fill="#ef6c00"/><text x="200" y="329" text-anchor="middle" fill="white" font-size="9">PDU / Regleta protegida (1U)</text>
+<rect x="70" y="342" width="260" height="22" rx="3" fill="#f0f4f8" stroke="#90a4ae" stroke-width="1"/><text x="200" y="357" text-anchor="middle" fill="#37474f" font-size="9">Espacio libre para expansion</text>
+</svg></div>
+</div>
+
+<div id="t09e" class="tab-content">
+<h3>Ejemplo 1: Diseno de red estructurada para oficina pequena</h3>
+<div class="tip-box tip-blue"><div class="tip-icon">E1</div><div><b>Escenario:</b> Oficina de 200 m2 con 10 puntos de red (8 datos + 2 CCTV) y 4 camaras IP adicionales en el exterior.</div></div>
+<ol class="steps">
+<li><b>Levantamiento:</b> Se miden distancias del punto mas lejano al closet. Maximo 75m (dentro del limite de 90m).</li>
+<li><b>Numero de puertos:</b> 10 puntos interiores + 4 exteriores = 14 puertos. Se compra patch panel de 24 puertos (para expansion).</li>
+<li><b>Cableado:</b> Cat5e para puntos de datos. Cat6 para NVR y uplinks. Cable UTP outdoor (gel-filled) para camaras exteriores.</li>
+<li><b>Rack:</b> Rack de pared 19" de 12U. Contenido: patch panel 24p (1U), switch PoE 16p (1U), switch gestion 8p (1U), NVR (2U), UPS (2U) = 7U ocupadas, 5U libres.</li>
+<li><b>Canaleta:</b> Canaleta de 100x50mm desde el rack hasta el techo. Ramificaciones de 50x25mm a cada punto.</li>
+<li><b>Etiquetado:</b> Cada cable etiquetado en ambos extremos: C-01 a C-14. Patch panel etiquetado P01 a P14.</li>
+<li><b>Certificacion:</b> Tester Fluke DSX-5000 en cada enlace. Reporte PDF generado.</li>
+</ol>
+
+<h3 style="margin-top:24px">Ejemplo 2: Calculo de materiales para 6 camaras CCTV</h3>
+<div class="tip-box tip-green"><div class="tip-icon">E2</div><div><b>Escenario:</b> Instalacion de 6 camaras IP en un edificio de 3 pisos. Closet de telecomunicaciones en planta baja.</div></div>
+<table class="info-table">
+<thead><tr><th>Material</th><th>Unidades</th><th>Especificacion</th><th>Justificacion</th></tr></thead>
+<tbody>
+<tr><td>Cable UTP Cat6</td><td>350m</td><td>U/UTP, 4 pares, CCA o solido</td><td>Promedio 50m por camara</td></tr>
+<tr><td>Faceplate 1 puerto</td><td>6 unidades</td><td>Blanco, keystone RJ-45</td><td>Una por cada camara</td></tr>
+<tr><td>Keystone RJ-45 Cat6</td><td>8 unidades</td><td>T568B, toolless</td><td>6 camaras + 2 spare</td></tr>
+<tr><td>Patch panel 24p</td><td>1 unidad</td><td>Cat6, 1U, rack 19"</td><td>Para 6 camaras + expansion</td></tr>
+<tr><td>Patch cord 1m</td><td>8 unidades</td><td>Cat6, boot, blanco</td><td>6 camaras + 2 spare</td></tr>
+<tr><td>Canaleta 50x25</td><td>20 metros</td><td>PVC, con tapa</td><td>Trayectoria en pisos</td></tr>
+<tr><td>Canaleta 100x50</td><td>5 metros</td><td>PVC, con tapa</td><td>Bajante vertical</td></tr>
+<tr><td>Grapas tipo U</td><td>80 unidades</td><td>Plastico, para Cat6</td><td>Cada 30-50cm</td></tr>
+<tr><td>Etiquetas TIA-606</td><td>30 unidades</td><td>Adhesivas, para impresora</td><td>Cables y faceplates</td></tr>
+<tr><td>Rack pared 19"</td><td>1 unidad</td><td>12U, con puerta</td><td>Closet planta baja</td></tr>
+<tr><td>Abrazaderas velcro</td><td>20 unidades</td><td>20cm, reutilizables</td><td>Organizacion en rack</td></tr>
+</tbody></table>
+
+<h3 style="margin-top:24px">Ejemplo 3: Resolucion de problemas de cableado</h3>
+<div class="tip-box tip-orange"><div class="tip-icon">E3</div><div><b>Problema:</b> Camara IP se desconecta intermitentemente. El cable mide 95m y el tester muestra atenuacion alta.</div></div>
+<table class="info-table">
+<thead><tr><th>Diagnostico</th><th>Equipo usado</th><th>Solucion</th></tr></thead>
+<tbody>
+<tr><td>Cable cercano a 100m</td><td>Tester de longitud</td><td>Acortar trayectoria o usar switch intermedio</td></tr>
+<tr><td>Par 3-6 con crosstalk alto</td><td>Certificador Fluke</td><td>Re-terminar keystone con orden correcto T568B</td></tr>
+<tr><td>Conector RJ-45 mal crimpado</td><td>Tester de cable</td><td>Recrimpar ambos extremos del cable</td></tr>
+<tr><td>Cable doblado a 90 grados</td><td>Inspeccion visual</td><td>Redirigir cable con radio de curvatura minimo 4x diametro</td></tr>
+</tbody></table>
+</div>
+
+<div id="t09p" class="tab-content">
+<h3>Guia Practica: Disenar red estructurada para oficina pequena</h3>
+<div class="callout callout-purple"><b>Equipo necesario:</b> Tester de cable Fluke o equivalente, herramienta de punch down (krone/110), crimper RJ-45, pelacables, patch panel, keystones, cable UTP Cat5e/Cat6, faceplates.</div>
+<ol class="steps">
+<li><b>Levantamiento de sitio:</b> Mida la distancia desde cada punto de red hasta el closet. Identifique rutas de canaletas. Verifique que ninguna ruta exceda 90m.</li>
+<li><b>Plano de cableado:</b> Dibuje un plano de la oficina marque cada punto de red con su codigo (C-01, C-02...). Indique la ruta de cada cable.</li>
+<li><b>Instalacion de canaletas:</b> Monte las canaletas en paredes y techos siguiendo las rutas planificadas.</li>
+<li><b>Descascare y terminacion:</b> Pelar el cable UTP 3cm. Ordenar los hilos segun T568B (naranja-blanco, naranja, verde-blanco, azul, azul-blanco, verde, marron-blanco, marron). Insertar en keystone y prensar con herramienta punch down.</li>
+<li><b>Instalar faceplates:</b> Monte cada faceplate en la pared y conecte el keystone terminado.</li>
+<li><b>Terminar en patch panel:</b> En el extremo del rack, termine cada cable en el patch panel usando punch down. Verifique el orden T568B.</li>
+<li><b>Etiquetado:</b> Coloque etiquetas en ambos extremos de cada cable con el codigo correspondiente.</li>
+<li><b>Patch cords:</b> Conecte cada puerto del patch panel al switch usando patch cords cortos.</li>
+<li><b>Prueba de continuidad:</b> Use el tester basico para verificar que cada par esta correctamente conectado.</li>
+<li><b>Certificacion:</b> Use el certificador para medir NEXT, IL y longitud. Guardar los reportes.</li>
+</ol>
+<div class="spec-grid">
+<div class="spec-item"><span class="spec-value">100m</span><span class="spec-label">Distancia max por cable</span></div>
+<div class="spec-item"><span class="spec-value">90m</span><span class="spec-label">Cable permanente max</span></div>
+<div class="spec-item"><span class="spec-value">T568B</span><span class="spec-label">Estandar de orden de colores</span></div>
+<div class="spec-item"><span class="spec-value">1U=44.45mm</span><span class="spec-label">Altura de unidad de rack</span></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="card span-12">
+<div class="case-box">
+<div class="case-header">Caso Practico Resuelto</div>
+<div class="case-body">
+<h4>Enunciado</h4>
+<p>Una escuela primaria de 2 pisos necesita red estructurada: 20 puntos de red en el primer piso (12 aulas + 4 oficinas + 2 biblioteca + 2 direccion) y 15 en el segundo piso (10 aulas + 3 oficinas + 2 laboratorio). Ademas, 8 camaras CCTV en puntos estrategicos. El closet de telecomunicaciones esta en el primer piso.</p>
+<h4>Diseno propuesto</h4>
+<ul>
+<li><b>Patch panel:</b> 2 paneles de 48 puertos cada uno (96 puertos total, para expansion futura).</li>
+<li><b>Cable:</b> Cat5e para puntos de datos y Cat6 para las 8 camaras CCTV y uplinks.</li>
+<li><b>Cableado vertical:</b> Cable Cat6a SFTP en ducto vertical para conectar 2do piso al closet.</li>
+<li><b>Rack:</b> Rack de piso 19" de 22U con puerta perforada.</li>
+<li><b>Switches:</b> 1 switch administrable 48 puertos Gigabit + 1 switch PoE 24 puertos para camaras.</li>
+<li><b>Canalizacion:</b> Canaleta 100x50 vertical + canaletas 50x25 en cada piso.</li>
+</ul>
+<h4>Instalacion</h4>
+<ol>
+<li>Se instalo la canalizacion vertical en ducto existente del edificio (dia 1-2).</li>
+<li>Se tendieron los 35 cables del segundo piso (dia 2-3).</li>
+<li>Se instalaron faceplates en 35 puntos del primer piso y 15 del segundo (dia 3-5).</li>
+<li>Se tendieron 8 cables Cat6 para camaras CCTV (dia 5-6).</li>
+<li>Se terminaron todos los cables en patch panels en el rack (dia 6-7).</li>
+<li>Se etiqueto cada cable en ambos extremos segun TIA-606 (dia 7).</li>
+<li>Se conectaron patch cords y se configuro switch y VLANs (dia 8).</li>
+<li>Se certificaron 43 enlaces con Fluke DSX-5000, todos PASS (dia 9).</li>
+</ol>
+<h4>Resultado</h4>
+<p>43 puntos de red + 8 camaras CCTV operativos. Todos los enlaces certificados Cat5e/Cat6 con margen. Rack organizado con etiquetado completo. Documentacion entregada con planos y reportes de certificacion.</p>
+</div></div>
+</section>
+
+<section class="card span-12">
+<h2>Reto del estudiante</h2>
+<p>Diseñe la red estructurada para un local comercial de 2 pisos con 12 puntos de datos y 4 camaras CCTV. Elija los materiales, calcule metros de cable, tipo de rack, numero de patch panels, y genere un plano de cableado con el esquema de etiquetado TIA-606.</p>
+</section>
+
+<section class="card span-12 quiz-section" id="quiz09">
+<h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+<p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+<div class="progress-bar"><span></span></div>
+
+<div class="quiz-q" data-answer="2">
+<strong>1. Cual es la distancia maxima total permitida por el estandar para cable de par trenzado?</strong>
+<label class="opt"><input type="radio" name="q09_1" value="1"> 50 metros</label>
+<label class="opt"><input type="radio" name="q09_1" value="2"> 100 metros (90m permanente + 10m patch cords)</label>
+<label class="opt"><input type="radio" name="q09_1" value="3"> 150 metros</label>
+<label class="opt"><input type="radio" name="q09_1" value="4"> 200 metros</label>
+<div class="explanation">El estandar TIA/EIA-568 establece 90m para cable permanente y 10m para patch cords, totalizando 100m maximo.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>2. Que es un patch panel?</strong>
+<label class="opt"><input type="radio" name="q09_2" value="1"> Un tipo de switch administrable</label>
+<label class="opt"><input type="radio" name="q09_2" value="2"> Un regulador de voltaje para PoE</label>
+<label class="opt"><input type="radio" name="q09_2" value="3"> Panel que centraliza las conexiones de cableado horizontal usando keystones</label>
+<label class="opt"><input type="radio" name="q09_2" value="4"> Un conector de fibra optica</label>
+<div class="explanation">El patch panel organiza todas las terminaciones de cable UTP en un solo punto, permitiendo reconfigurar conexiones con patch cords.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>3. En que orden de colores se termina un cable segun T568B?</strong>
+<label class="opt"><input type="radio" name="q09_3" value="1"> Naranja-blanco, naranja, verde-blanco, azul, azul-blanco, verde, marron-blanco, marron</label>
+<label class="opt"><input type="radio" name="q09_3" value="2"> Verde-blanco, verde, naranja-blanco, azul, azul-blanco, naranja, marron-blanco, marron</label>
+<label class="opt"><input type="radio" name="q09_3" value="3"> Marron-blanco, marron, naranja-blanco, azul, azul-blanco, naranja, verde-blanco, verde</label>
+<label class="opt"><input type="radio" name="q09_3" value="4"> Azul, azul-blanco, naranja-blanco, naranja, verde-blanco, verde, marron-blanco, marron</label>
+<div class="explanation">T568B orden: pin 1 naranja-blanco, pin 2 naranja, pin 3 verde-blanco, pin 4 azul, pin 5 azul-blanco, pin 6 verde, pin 7 marron-blanco, pin 8 marron.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>4. Cuantos milimetros equivale 1U de rack?</strong>
+<label class="opt"><input type="radio" name="q09_4" value="1"> 25.4 mm</label>
+<label class="opt"><input type="radio" name="q09_4" value="2"> 35.0 mm</label>
+<label class="opt"><input type="radio" name="q09_4" value="3"> 50.8 mm</label>
+<label class="opt"><input type="radio" name="q09_4" value="4"> 44.45 mm</label>
+<div class="explanation">1U = 1.75 pulgadas = 44.45 mm. Es la unidad estandar de altura para equipos de rack 19 pulgadas.</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>5. Que tipo de cable se recomienda para camaras IP de 4K (8MP)?</strong>
+<label class="opt"><input type="radio" name="q09_5" value="1"> Cat5 (obsoleto)</label>
+<label class="opt"><input type="radio" name="q09_5" value="2"> Cat6 o superior</label>
+<label class="opt"><input type="radio" name="q09_5" value="3"> Coaxial RG-6</label>
+<label class="opt"><input type="radio" name="q09_5" value="4"> Fibra multimodo</label>
+<div class="explanation">Cat6 soporta 10G hasta 55m y tiene 250 MHz de ancho de banda, adecuado para el alto bitrate de camaras 4K.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>6. Que es un keystone jack?</strong>
+<label class="opt"><input type="radio" name="q09_6" value="1"> Modulo que se inserta en un patch panel o faceplate para terminar un cable UTP</label>
+<label class="opt"><input type="radio" name="q09_6" value="2"> Un tipo de switch de 4 puertos</label>
+<label class="opt"><input type="radio" name="q09_6" value="3"> Un conector de fibra optica</label>
+<label class="opt"><input type="radio" name="q09_6" value="4"> Un software de administracion de red</label>
+<div class="explanation">El keystone es un modulo modular que se prensa (punch down) con los hilos del cable y se inserta en el panel o faceplate.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>7. Que estandar define la documentacion y etiquetado de cableado estructurado?</strong>
+<label class="opt"><input type="radio" name="q09_7" value="1"> TIA/EIA-568</label>
+<label class="opt"><input type="radio" name="q09_7" value="2"> TIA/EIA-569</label>
+<label class="opt"><input type="radio" name="q09_7" value="3"> TIA/EIA-606</label>
+<label class="opt"><input type="radio" name="q09_7" value="4"> TIA/EIA-607</label>
+<div class="explanation">TIA/EIA-606 establece las directrices para identificacion, etiquetado y documentacion de cableado estructurado.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>8. Que parammetro mide el NEXT (Near-End Crosstalk)?</strong>
+<label class="opt"><input type="radio" name="q09_8" value="1"> La velocidad del cable</label>
+<label class="opt"><input type="radio" name="q09_8" value="2"> La temperatura del cable</label>
+<label class="opt"><input type="radio" name="q09_8" value="3"> La resistencia electrica</label>
+<label class="opt"><input type="radio" name="q09_8" value="4"> La interferencia entre pares en el extremo cercano de la conexion</label>
+<div class="explanation">NEXT mide la senal que se "escapa" de un par a otro en el extremo donde se realiza la medicion. Un valor mas negativo es mejor (-44 dB o menos para Cat5e).</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>9. Que es el cableado vertical (backbone)?</strong>
+<label class="opt"><input type="radio" name="q09_9" value="1"> Cable que conecta escritorios al patch panel</label>
+<label class="opt"><input type="radio" name="q09_9" value="2"> Cable que conecta racks entre pisos o zonas del edificio</label>
+<label class="opt"><input type="radio" name="q09_9" value="3"> Cable que conecta el NVR a las camaras</label>
+<label class="opt"><input type="radio" name="q09_9" value="4"> Cable de alimentacion electrica</label>
+<div class="explanation">El backbone o cableado vertical conecta los racks de telecomunicaciones entre pisos, generalmente usando fibra optica o Cat6a.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>10. Que tipo de rack se usa para un closet de telecomunicaciones pequeno?</strong>
+<label class="opt"><input type="radio" name="q09_10" value="1"> Rack de pared 19" de 6U a 18U</label>
+<label class="opt"><input type="radio" name="q09_10" value="2"> Rack de piso 42U</label>
+<label class="opt"><input type="radio" name="q09_10" value="3"> Rack de 10" de 42U</label>
+<label class="opt"><input type="radio" name="q09_10" value="4"> No se necesita rack</label>
+<div class="explanation">Para closets pequenos se usan racks de pared 19" de 6U a 18U. Los racks de piso 42U son para data centers.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>11. Que es la Insertion Loss (IL) en un enlace de red?</strong>
+<label class="opt"><input type="radio" name="q09_11" value="1"> Ganancia de senal en el cable</label>
+<label class="opt"><input type="radio" name="q09_11" value="2"> Ruido electromagnetic del entorno</label>
+<label class="opt"><input type="radio" name="q09_11" value="3"> Atenuacion de la senal a lo largo del cable</label>
+<label class="opt"><input type="radio" name="q09_11" value="4"> Velocidad de transmision de datos</label>
+<div class="explanation">Insertion Loss mide cuanto se debilita la senal a medida que viaja por el cable. Maximo 22 dB para 100m en Cat5e.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>12. Que herramienta se usa para terminar cables UTP en un patch panel?</strong>
+<label class="opt"><input type="radio" name="q09_12" value="1"> Crimper RJ-45</label>
+<label class="opt"><input type="radio" name="q09_12" value="2"> Soldador electrico</label>
+<label class="opt"><input type="radio" name="q09_12" value="3"> Llave inglesa</label>
+<label class="opt"><input type="radio" name="q09_12" value="4"> Herramienta punch down (Krone/110)</label>
+<div class="explanation">La herramienta punch down prensa los hilos del cable en las cuchillas IDC del keystone, haciendo contacto sin necesidad de soldar.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>13. Cual es la diferencia entre T568A y T568B?</strong>
+<label class="opt"><input type="radio" name="q09_13" value="1"> El orden de los pares verde y naranja en los pines 1-2 y 3-6</label>
+<label class="opt"><input type="radio" name="q09_13" value="2"> El tipo de conector utilizado</label>
+<label class="opt"><input type="radio" name="q09_13" value="3"> La distancia maxima del cable</label>
+<label class="opt"><input type="radio" name="q09_13" value="4"> La velocidad de transmision</label>
+<div class="explanation">T568A usa verde en pins 1-2 y naranja en 3-6. T568B usa naranja en 1-2 y verde en 3-6. Debe mantenerse consistencia en toda la instalacion.</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>14. Para que sirve una bandeja portacables en un rack?</strong>
+<label class="opt"><input type="radio" name="q09_14" value="1"> Para alimentar los equipos con electricidad</label>
+<label class="opt"><input type="radio" name="q09_14" value="2"> Para soportar y organizar los cables horizontalmente dentro del rack</label>
+<label class="opt"><input type="radio" name="q09_14" value="3"> Para ventilacion del rack</label>
+<label class="opt"><input type="radio" name="q09_14" value="4"> Para bloquear puertos no usados</label>
+<div class="explanation">Las bandejas portacables sostienen el exceso de cable dentro del rack, manteniendolo organizado y evitando tension en las conexiones.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>15. Si una camara esta a 120m del closet, que solucion tecnica aplica?</strong>
+<label class="opt"><input type="radio" name="q09_15" value="1"> Usar cable Cat7 en vez de Cat5e</label>
+<label class="opt"><input type="radio" name="q09_15" value="2"> Usar un repeater WiFi</label>
+<label class="opt"><input type="radio" name="q09_15" value="3"> Usar switch administrable para extender el alcance</label>
+<label class="opt"><input type="radio" name="q09_15" value="4"> Usar fibra optica con conversor de fibra a Ethernet</label>
+<div class="explanation">El par trenzado no supera 100m. Para distancias mayores se usa fibra optica (300m-2km) con conversores media converter en cada extremo.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>16. Que es un punch down?</strong>
+<label class="opt"><input type="radio" name="q09_16" value="1"> Un tipo de ataque de red</label>
+<label class="opt"><input type="radio" name="q09_16" value="2"> Un conector de fibra optica</label>
+<label class="opt"><input type="radio" name="q09_16" value="3"> Metodo de terminacion donde los hilos se prensan en cuchillas IDC</label>
+<label class="opt"><input type="radio" name="q09_16" value="4"> Un protocolo de gestion de switches</label>
+<div class="explanation">Punch down es el metodo de terminar cables UTP en keystones o patch panels usando una herramienta especial que presiona los hilos en contactos IDC.</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>17. Cuantos patch cords se necesitan para conectar 8 camaras a un switch via patch panel?</strong>
+<label class="opt"><input type="radio" name="q09_17" value="1"> 8 patch cords</label>
+<label class="opt"><input type="radio" name="q09_17" value="2"> 16 patch cords (8 del patch panel al switch + 8 de spare)</label>
+<label class="opt"><input type="radio" name="q09_17" value="3"> 4 patch cords</label>
+<label class="opt"><input type="radio" name="q09_17" value="4"> 24 patch cords</label>
+<div class="explanation">Cada camara necesita 1 patch cord del patch panel al switch (8 total) y se recomienda tener 8 de spare para reemplazos futuros.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>18. Que es el Return Loss en certificacion de cable?</strong>
+<label class="opt"><input type="radio" name="q09_18" value="1"> Senal reflejada por impededancia no uniforme en el cable</label>
+<label class="opt"><input type="radio" name="q09_18" value="2"> Perdida total de conexion</label>
+<label class="opt"><input type="radio" name="q09_18" value="3"> Velocidad de transferencia</label>
+<label class="opt"><input type="radio" name="q09_18" value="4"> Numero de paquetes perdidos</label>
+<div class="explanation">Return Loss mide la senal reflejada hacia el emisor por cambios de impededancia. Minimo 20 dB para Cat5e a 100 MHz.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>19. Que ventaja ofrece la fibra optica sobre el par trenzado para backbone?</strong>
+<label class="opt"><input type="radio" name="q09_19" value="1"> Es mas barata</label>
+<label class="opt"><input type="radio" name="q09_19" value="2"> Es mas facil de instalar</label>
+<label class="opt"><input type="radio" name="q09_19" value="3"> No necesita equipo activo</label>
+<label class="opt"><input type="radio" name="q09_19" value="4"> Mayor distancia (hasta 2km), inmunidad electromagnetic y mayor ancho de banda</label>
+<div class="explanation">Fibra soporta distancias de hasta 2km (monomodo), es inmune a interferencias electromagneticas y ofrece velocidades de 10Gbps a 100Gbps.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>20. Que se verifica con un tester basico de cable (no certificador)?</strong>
+<label class="opt"><input type="radio" name="q09_20" value="1"> NEXT y FEXT</label>
+<label class="opt"><input type="radio" name="q09_20" value="2"> Return Loss e IL</label>
+<label class="opt"><input type="radio" name="q09_20" value="3"> Continuidad, orden de pares, longitud y polaridad</label>
+<label class="opt"><input type="radio" name="q09_20" value="4"> Ancho de banda real del enlace</label>
+<div class="explanation">Un tester basico verifica que los 8 hilos esten conectados correctamente, en el orden correcto, y la longitud aproximada. No mide parametros de rendimiento como NEXT o IL.</div>
+</div>
+
+<button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+<button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+<div id="result" class="quiz-score"></div>
+</section>
+
+<div class="card span-12 nav-bottom">
+<a class="btn btn-outline" href="../tema_08/index.html">Anterior</a>
+<a class="btn btn-primary" href="../tema_10/index.html">Siguiente</a>
+</div>
+</div></div></main>
+<footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+<button class="back-top" aria-label="Volver arriba">&#8593;</button>
+<script src="../assets/app.js"></script>
+</body></html>

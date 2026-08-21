@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 05 - Direcciones IP y Configuracion IPv4</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 05/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Direcciones IP y Configuracion IPv4</h1>
+    <p>Domina el sistema de direccionamiento IPv4, desde la estructura de las direcciones IP, clases y mascaras de subred, hasta la configuracion manual y automatica de dispositivos en una red.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra identificar y configurar direcciones IPv4, calcular rangos de subred, distinguir entre IP publica y privada, y comprender el funcionamiento de DHCP y DNS en una red local.</p>
+      <div class="callout"><b>Meta:</b> Asignar direcciones IP estaticas a 5 dispositivos en la subred 192.168.10.0/24 y verificar conectividad con ping.</div>
+    </section>
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>50 min - conceptos y demostracion<br>60 min - practica guiada<br>30 min - caso aplicado<br>10 min - evaluacion</p>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container-05">
+        <button class="tab-btn active" data-tab="tab-concepts-05">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram-05">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples-05">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice-05">Practica</button>
+      </div>
+      <div id="tab-container-05">
+
+        <div id="tab-concepts-05" class="tab-content active">
+          <div class="accordion">
+            <div class="accordion-item open">
+              <button class="accordion-header">
+                <span class="acc-icon">01</span>Que es una direccion IP?
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Una direccion IP (Internet Protocol) es un identificador numerico unico asignado a cada dispositivo en una red. En IPv4, esta compuesta por 32 bits, escritos como 4 octetos en formato decimal separados por puntos.</p>
+                <p>Ejemplo: <b>192.168.1.10</b></p>
+                <p>En binario: <b>11000000.10101000.00000001.00001010</b></p>
+                <div class="spec-grid">
+                  <div class="spec-item"><span class="spec-value">32</span><span class="spec-label">Bits en IPv4</span></div>
+                  <div class="spec-item"><span class="spec-value">4</span><span class="spec-label">Octetos (bytes)</span></div>
+                  <div class="spec-item"><span class="spec-value">0-255</span><span class="spec-label">Rango por octeto</span></div>
+                  <div class="spec-item"><span class="spec-value">4.3 mil M</span><span class="spec-label">Direcciones posibles</span></div>
+                </div>
+                <div class="tip-box tip-blue">
+                  <span class="tip-icon">TIP</span>
+                  <div>Cada octeto representa 8 bits. Con 8 bits se pueden formar 256 valores (0-255). 4 octetos x 8 bits = 32 bits totales.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">02</span>Clases de direcciones IPv4
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Las direcciones IPv4 se clasifican en 5 clases segun el primer octeto:</p>
+                <table class="info-table">
+                  <thead><tr><th>Clase</th><th>Primer octeto</th><th>Rango</th><th>Mascara default</th><th>Redes/Hosts</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>A</b></td><td>1 - 126</td><td>1.0.0.0 - 126.255.255.255</td><td>255.0.0.0 (/8)</td><td>126 redes, 16M hosts</td></tr>
+                    <tr><td><b>B</b></td><td>128 - 191</td><td>128.0.0.0 - 191.255.255.255</td><td>255.255.0.0 (/16)</td><td>16K redes, 65K hosts</td></tr>
+                    <tr class="highlight"><td><b>C</b></td><td>192 - 223</td><td>192.0.0.0 - 223.255.255.255</td><td>255.255.255.0 (/24)</td><td>2M redes, 254 hosts</td></tr>
+                    <tr><td><b>D</b></td><td>224 - 239</td><td>224.0.0.0 - 239.255.255.255</td><td>N/A</td><td>Multicast</td></tr>
+                    <tr><td><b>E</b></td><td>240 - 255</td><td>240.0.0.0 - 255.255.255.255</td><td>N/A</td><td>Experimental/Reservada</td></tr>
+                  </tbody>
+                </table>
+                <div class="callout-warning callout"><b>Nota:</b> La direccion 127.0.0.1 es la direccion de loopback (localhost), reservada para pruebas internas del equipo. No es asignable a ningun dispositivo en la red.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">03</span>Mascara de subred
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>La mascara de subred determina que portion de una direccion IP corresponde a la red y cual a los hosts. Se aplica con una operacion AND logico.</p>
+                <p>Ejemplo con <b>192.168.1.10 / 255.255.255.0:</b></p>
+                <ul>
+                  <li>IP: 192.168.1.10 = 11000000.10101000.00000001.00001010</li>
+                  <li>Mascara: 255.255.255.0 = 11111111.11111111.11111111.00000000</li>
+                  <li>Red: 192.168.1.0 (los primeros 24 bits)</li>
+                  <li>Host: .10 (los ultimos 8 bits)</li>
+                </ul>
+                <div class="callout-info callout"><b>CIDR:</b> En notacion CIDR, 255.255.255.0 se escribe como /24 (24 bits de red). /8 = 255.0.0.0, /16 = 255.255.0.0, /24 = 255.255.255.0.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">04</span>IP publica vs privada
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p><b>IP publica:</b> Asignada por un ISP, unica en Internet. Permite la comunicacion con el mundo exterior.</p>
+                <p><b>IP privada:</b> Solo util dentro de una red local. No es enrutable en Internet.</p>
+                <table class="info-table">
+                  <thead><tr><th>Clase</th><th>Rango privado</th><th>CIDR</th><th>Cantidad</th></tr></thead>
+                  <tbody>
+                    <tr class="highlight"><td>A</td><td>10.0.0.0 - 10.255.255.255</td><td>/8</td><td>16.7M direcciones</td></tr>
+                    <tr class="highlight"><td>B</td><td>172.16.0.0 - 172.31.255.255</td><td>/12</td><td>1M direcciones</td></tr>
+                    <tr class="highlight"><td>C</td><td>192.168.0.0 - 192.168.255.255</td><td>/16</td><td>65K direcciones</td></tr>
+                  </tbody>
+                </table>
+                <div class="tip-box tip-green">
+                  <span class="tip-icon">NAT</span>
+                  <div>NAT (Network Address Translation) permite que multiples dispositivos con IPs privadas compartan una sola IP publica para acceder a Internet.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">05</span>DHCP - Asignacion automatica
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>DHCP (Dynamic Host Configuration Protocol) asigna automaticamente direcciones IP a los dispositivos que se conectan a la red. El proceso DORA:</p>
+                <ol class="steps">
+                  <li class="step"><b>Discover:</b> El cliente envia un广播 (broadcast) buscando servidores DHCP.</li>
+                  <li class="step"><b>Offer:</b> El servidor DHCP ofrece una IP disponible al cliente.</li>
+                  <li class="step"><b>Request:</b> El cliente acepta la oferta y solicita la IP.</li>
+                  <li class="step"><b>Acknowledge:</b> El servidor confirma y registra la asignacion.</li>
+                </ol>
+                <p>Informacion que DHCP puede asignar: IP, mascara, gateway, servidor DNS, tiempo de concesion (lease).</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">06</span>DNS y Gateway
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p><b>DNS (Domain Name System):</b> Resuelve nombres de dominio a direcciones IP. Ejemplo: www.google.com = 142.250.80.46. Usa los puertos 53 TCP/UDP.</p>
+                <p><b>Gateway (Puerta de enlace):</b> Es el punto de salida de la red local hacia otras redes. Generalmente es la IP del router. Todos los dispositivos que quieran acceder a Internet deben tener configurado el gateway.</p>
+                <div class="compare-grid">
+                  <div class="compare-card">
+                    <h4>IP Estatica</h4>
+                    <ul>
+                      <li>Asignada manualmente</li>
+                      <li>No cambia nunca</li>
+                      <li>Ideal para servidores, impresoras, camaras IP</li>
+                      <li>Requiere configuracion manual en cada equipo</li>
+                    </ul>
+                  </div>
+                  <div class="compare-card pro">
+                    <h4>IP Dinamica (DHCP)</h4>
+                    <ul>
+                      <li>Asignada automaticamente</li>
+                      <li>Puede cambiar al reconectar</li>
+                      <li>Ideal para PCs, laptops, dispositivos moviles</li>
+                      <li>Sin configuracion manual requerida</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">07</span>Subnetting basico
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Subnetting es dividir una red en subredes mas pequenas. Al tomar bits prestados de la parte de hosts, se crean mas redes con menos hosts.</p>
+                <table class="info-table">
+                  <thead><tr><th>Mascara</th><th>CIDR</th><th>Hosts por subred</th><th>Subredes posibles (clase C)</th></tr></thead>
+                  <tbody>
+                    <tr><td>255.255.255.0</td><td>/24</td><td>254</td><td>1</td></tr>
+                    <tr><td>255.255.255.128</td><td>/25</td><td>126</td><td>2</td></tr>
+                    <tr><td>255.255.255.192</td><td>/26</td><td>62</td><td>4</td></tr>
+                    <tr><td>255.255.255.224</td><td>/27</td><td>30</td><td>8</td></tr>
+                    <tr><td>255.255.255.240</td><td>/28</td><td>14</td><td>16</td></tr>
+                  </tbody>
+                </table>
+                <div class="callout"><b>Formula:</b> Hosts = 2^n - 2, donde n es el numero de bits prestados. Se restan 2 porque la primera IP es de red (red ID) y la ultima es broadcast.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-diagram-05" class="tab-content">
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+              <text x="350" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#0d1b3e">Estructura de una direccion IPv4</text>
+
+              <!-- IP Address visual -->
+              <rect x="60" y="55" width="580" height="100" rx="14" fill="white" stroke="#1565c0" stroke-width="2"/>
+              <text x="130" y="80" font-size="10" fill="#607d8b">Octeto 1</text>
+              <text x="270" y="80" font-size="10" fill="#607d8b">Octeto 2</text>
+              <text x="410" y="80" font-size="10" fill="#607d8b">Octeto 3</text>
+              <text x="550" y="80" font-size="10" fill="#607d8b">Octeto 4</text>
+
+              <rect x="90" y="90" width="80" height="45" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="130" y="118" text-anchor="middle" font-size="18" font-weight="800" fill="#1565c0">192</text>
+
+              <rect x="220" y="90" width="80" height="45" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="260" y="118" text-anchor="middle" font-size="18" font-weight="800" fill="#1565c0">168</text>
+
+              <rect x="350" y="90" width="80" height="45" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="390" y="118" text-anchor="middle" font-size="18" font-weight="800" fill="#1565c0">1</text>
+
+              <rect x="480" y="90" width="80" height="45" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="520" y="118" text-anchor="middle" font-size="18" font-weight="800" fill="#2e7d32">10</text>
+
+              <text x="130" y="145" text-anchor="middle" font-size="9" fill="#1565c0">Red</text>
+              <text x="260" y="145" text-anchor="middle" font-size="9" fill="#1565c0">Red</text>
+              <text x="390" y="145" text-anchor="middle" font-size="9" fill="#1565c0">Red</text>
+              <text x="520" y="145" text-anchor="middle" font-size="9" fill="#2e7d32">Host</text>
+
+              <!-- Binary representation -->
+              <text x="130" y="175" text-anchor="middle" font-size="9" fill="#607d8b">11000000</text>
+              <text x="260" y="175" text-anchor="middle" font-size="9" fill="#607d8b">10101000</text>
+              <text x="390" y="175" text-anchor="middle" font-size="9" fill="#607d8b">00000001</text>
+              <text x="520" y="175" text-anchor="middle" font-size="9" fill="#607d8b">00001010</text>
+
+              <!-- Class ranges -->
+              <text x="350" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#0d1b3e">Rangos por Clase</text>
+
+              <rect x="30" y="225" width="180" height="140" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="120" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">Clase A</text>
+              <text x="120" y="270" text-anchor="middle" font-size="10" fill="#37474f">1.0.0.0 - 126.x.x.x</text>
+              <text x="120" y="290" text-anchor="middle" font-size="10" fill="#37474f">Mascara: /8</text>
+              <text x="120" y="310" text-anchor="middle" font-size="10" fill="#37474f">126 redes</text>
+              <text x="120" y="330" text-anchor="middle" font-size="10" fill="#37474f">~16M hosts/red</text>
+              <text x="120" y="350" text-anchor="middle" font-size="9" fill="#1565c0">Grandes empresas</text>
+
+              <rect x="260" y="225" width="180" height="140" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <text x="350" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#ef6c00">Clase B</text>
+              <text x="350" y="270" text-anchor="middle" font-size="10" fill="#37474f">128.0.0.0 - 191.x.x.x</text>
+              <text x="350" y="290" text-anchor="middle" font-size="10" fill="#37474f">Mascara: /16</text>
+              <text x="350" y="310" text-anchor="middle" font-size="10" fill="#37474f">16K redes</text>
+              <text x="350" y="330" text-anchor="middle" font-size="10" fill="#37474f">~65K hosts/red</text>
+              <text x="350" y="350" text-anchor="middle" font-size="9" fill="#ef6c00">Universidades</text>
+
+              <rect x="490" y="225" width="180" height="140" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="580" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">Clase C</text>
+              <text x="580" y="270" text-anchor="middle" font-size="10" fill="#37474f">192.0.0.0 - 223.x.x.x</text>
+              <text x="580" y="290" text-anchor="middle" font-size="10" fill="#37474f">Mascara: /24</text>
+              <text x="580" y="310" text-anchor="middle" font-size="10" fill="#37474f">2M redes</text>
+              <text x="580" y="330" text-anchor="middle" font-size="10" fill="#37474f">254 hosts/red</text>
+              <text x="580" y="350" text-anchor="middle" font-size="9" fill="#2e7d32">Redes peque&ntilde;as</text>
+            </svg>
+          </div>
+
+          <div style="margin-top:20px">
+            <div class="diagram-box">
+              <svg class="svg-diagram" viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+                <text x="350" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0d1b3e">Proceso DHCP - DORA</text>
+
+                <!-- Client -->
+                <rect x="30" y="50" width="100" height="70" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+                <text x="80" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b3e">Cliente</text>
+                <text x="80" y="95" text-anchor="middle" font-size="9" fill="#607d8b">PC / Camara</text>
+                <text x="80" y="110" text-anchor="middle" font-size="8" fill="#ef6c00">Sin IP</text>
+
+                <!-- Arrows -->
+                <!-- D: Discover -->
+                <line x1="130" y1="65" x2="270" y2="65" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                <text x="200" y="58" text-anchor="middle" font-size="9" fill="#1565c0" font-weight="700">D - Discover</text>
+                <text x="200" y="78" text-anchor="middle" font-size="8" fill="#607d8b">Broadcast</text>
+
+                <!-- Server -->
+                <rect x="270" y="50" width="160" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+                <text x="350" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b3e">Servidor DHCP</text>
+                <text x="350" y="95" text-anchor="middle" font-size="9" fill="#607d8b">Pool: 192.168.1.100-200</text>
+
+                <!-- O: Offer -->
+                <line x1="270" y1="95" x2="130" y2="95" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow-green)"/>
+                <text x="200" y="103" text-anchor="middle" font-size="9" fill="#2e7d32" font-weight="700">O - Offer</text>
+
+                <!-- R: Request -->
+                <line x1="130" y1="130" x2="270" y2="130" stroke="#ef6c00" stroke-width="2" marker-end="url(#arrow-orange)"/>
+                <text x="200" y="143" text-anchor="middle" font-size="9" fill="#ef6c00" font-weight="700">R - Request</text>
+                <text x="200" y="155" text-anchor="middle" font-size="8" fill="#607d8b">Acepto IP</text>
+
+                <!-- A: Acknowledge -->
+                <line x1="270" y1="150" x2="130" y2="150" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrow-purple)"/>
+                <text x="200" y="168" text-anchor="middle" font-size="9" fill="#6a1b9a" font-weight="700">A - Acknowledge</text>
+                <text x="200" y="180" text-anchor="middle" font-size="8" fill="#607d8b">IP asignada</text>
+
+                <!-- Result -->
+                <rect x="470" y="60" width="200" height="110" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+                <text x="570" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b3e">Resultado</text>
+                <text x="570" y="105" text-anchor="middle" font-size="9" fill="#37474f">IP: 192.168.1.105</text>
+                <text x="570" y="120" text-anchor="middle" font-size="9" fill="#37474f">Mascara: 255.255.255.0</text>
+                <text x="570" y="135" text-anchor="middle" font-size="9" fill="#37474f">Gateway: 192.168.1.1</text>
+                <text x="570" y="150" text-anchor="middle" font-size="9" fill="#37474f">DNS: 8.8.8.8</text>
+                <text x="570" y="165" text-anchor="middle" font-size="8" fill="#607d8b">Lease: 24 horas</text>
+
+                <!-- Arrow markers -->
+                <defs>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#1565c0"/>
+                  </marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e7d32"/>
+                  </marker>
+                  <marker id="arrow-orange" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef6c00"/>
+                  </marker>
+                  <marker id="arrow-purple" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#6a1b9a"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-examples-05" class="tab-content">
+          <h3>Ejemplo practico de subnetting</h3>
+          <div class="callout"><b>Problema:</b> Red 192.168.10.0/24 dividir en 4 subredes. Cuantos hosts hay en cada una?</div>
+          <table class="info-table">
+            <thead><tr><th>Subred</th><th>Rango de IPs</td><th>Broadcast</th><th>Hosts</th></tr></thead>
+            <tbody>
+              <tr><td>192.168.10.0/26</td><td>192.168.10.1 - 192.168.10.62</td><td>192.168.10.63</td><td>62</td></tr>
+              <tr><td>192.168.10.64/26</td><td>192.168.10.65 - 192.168.10.126</td><td>192.168.10.127</td><td>62</td></tr>
+              <tr><td>192.168.10.128/26</td><td>192.168.10.129 - 192.168.10.190</td><td>192.168.10.191</td><td>62</td></tr>
+              <tr class="highlight"><td>192.168.10.192/26</td><td>192.168.10.193 - 192.168.10.254</td><td>192.168.10.255</td><td>62</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Tabla de conversion CIDR a Mascara</h3>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">/8</span><span class="spec-label">255.0.0.0</span></div>
+            <div class="spec-item"><span class="spec-value">/16</span><span class="spec-label">255.255.0.0</span></div>
+            <div class="spec-item"><span class="spec-value">/24</span><span class="spec-label">255.255.255.0</span></div>
+            <div class="spec-item"><span class="spec-value">/25</span><span class="spec-label">255.255.255.128</span></div>
+            <div class="spec-item"><span class="spec-value">/26</span><span class="spec-label">255.255.255.192</span></div>
+            <div class="spec-item"><span class="spec-value">/27</span><span class="spec-label">255.255.255.224</span></div>
+          </div>
+
+          <h3>Comandos para ver configuracion IP</h3>
+          <table class="info-table">
+            <thead><tr><th>Sistema</th><th>Comando</th><th>Funcion</th></tr></thead>
+            <tbody>
+              <tr><td>Windows</td><td><code>ipconfig</code></td><td>Muestra configuracion IP actual</td></tr>
+              <tr><td>Windows</td><td><code>ipconfig /all</code></td><td>Muestra info completa (DHCP, DNS, MAC)</td></tr>
+              <tr><td>Linux/Mac</td><td><code>ip addr show</code></td><td>Muestra direcciones IP asignadas</td></tr>
+              <tr><td>Linux/Mac</td><td><code>ifconfig</code></td><td>Comando classico (aun disponible)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-practice-05" class="tab-content">
+          <h3>Procedimiento paso a paso: Configuracion IP estatica en Windows</h3>
+          <ol class="steps">
+            <li class="step"><b>Abrir Panel de Control</b> &gt; Centro de redes y recursos compartidos &gt; Cambiar configuracion del adaptador.</li>
+            <li class="step"><b>Hacer clic derecho</b> en el adaptador de red (Ethernet o Wi-Fi) y seleccionar Propiedades.</li>
+            <li class="step"><b>Seleccionar</b> "Protocolo de Internet version 4 (TCP/IPv4)" y hacer clic en Propiedades.</li>
+            <li class="step"><b>Seleccionar</b> "Usar la siguiente direccion IP" y completar:</li>
+          </ol>
+          <table class="info-table">
+            <thead><tr><th>Campo</th><th>Valor de ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td>Direccion IP</td><td>192.168.10.50</td></tr>
+              <tr><td>Mascara de subred</td><td>255.255.255.0</td></tr>
+              <tr><td>Puerta de enlace predeterminada</td><td>192.168.10.1</td></tr>
+              <tr><td>Servidor DNS preferido</td><td>8.8.8.8</td></tr>
+              <tr><td>Servidor DNS alternativo</td><td>8.8.4.4</td></tr>
+            </tbody>
+          </table>
+          <ol class="steps" start="5">
+            <li class="step"><b>Hacer clic en Aceptar</b> y cerrar las ventanas. Verificar con <code>ipconfig</code> en el símbolo del sistema.</li>
+          </ol>
+
+          <h3>Configuracion IP en Linux (Ubuntu/Debian)</h3>
+          <ol class="steps">
+            <li class="step"><b>Editar el archivo de configuracion:</b> <code>sudo nano /etc/netplan/01-config.yaml</code></li>
+            <li class="step"><b>Definir la IP estatica:</b></li>
+          </ol>
+          <div class="tip-box tip-green">
+            <span class="tip-icon">CODE</span>
+            <div>network:<br>&nbsp;&nbsp;version: 2<br>&nbsp;&nbsp;ethernets:<br>&nbsp;&nbsp;&nbsp;&nbsp;eth0:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [192.168.10.50/24]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gateway4: 192.168.10.1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nameservers:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [8.8.8.8, 8.8.4.4]</div>
+          </div>
+          <ol class="steps" start="3">
+            <li class="step"><b>Aplicar la configuracion:</b> <code>sudo netplan apply</code></li>
+            <li class="step"><b>Verificar:</b> <code>ip addr show eth0</code> y <code>ping 192.168.10.1</code></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Un servidor de grabacion NVR en una red CCTV necesita una IP fija para que las 16 camaras IP puedan conectarse a el. La red existente es 192.168.1.0/24 pero el ISP usa el mismo rango en su red, causando conflictos.</p>
+          <h4>Problema identificado</h4>
+          <p>Conflicto de IPs: el NVR tenia 192.168.1.100 asignada por DHCP, pero al reiniciar el router del ISP, la camara tambien recibia 192.168.1.100, causando perdida de conexion con todas las camaras.</p>
+          <h4>Solucion</h4>
+          <ol class="steps">
+            <li class="step"><b>Cambiar la subred CCTV:</b> Se configuro la red de videovigilancia en 192.168.10.0/24, un rango completamente diferente a la red del ISP.</li>
+            <li class="step"><b>NVR:</b> IP estatica 192.168.10.2, mascara /24, sin gateway (no necesita Internet).</li>
+            <li class="step"><b>Camaras IP:</b> IP estatica 192.168.10.101 a 192.168.10.116, cada una con IP unica.</li>
+            <li class="step"><b>VLAN:</b> Se configuro una VLAN separada en el switch para aislar el trafico de CCTV del trafico regular.</li>
+            <li class="step"><b>Resultado:</b> Las 16 camaras conectan establemente al NVR sin conflictos de IP.</li>
+          </ol>
+          <div class="tip-box tip-orange">
+            <span class="tip-icon">!</span>
+            <div><b>Leccion aprendida:</b> En CCTV siempre use IPs estaticas para camaras y NVR, y aisle la red de videovigilancia de la red corporativa/Internet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Configuracion de subredes: Dada la red 10.0.0.0/8, divida en subredes que acomoden exactamente 500 hosts cada una. Calcule las mascaras, rangos y broadcasts para las primeras 4 subredes. Luego configure una PC con la ultima IP util de la segunda subred y haga ping al gateway.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q">
+        <strong>1. Cual es el rango de la clase A de direcciones IP?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> 128.0.0.0 - 191.255.255.255</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> 1.0.0.0 - 126.255.255.255</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> 192.0.0.0 - 223.255.255.255</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> 224.0.0.0 - 239.255.255.255</label>
+        <div class="explanation"><b>Explicacion:</b> La clase A va del 1 al 126 en el primer octeto. 127 esta reservado para loopback y 0 no se usa.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>2. En que notacion CIDR se escribe la mascara 255.255.255.0?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> /8</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> /16</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> /24</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> /32</label>
+        <div class="explanation"><b>Explicacion:</b> 255.255.255.0 tiene 24 bits encendidos (1s) en binario, por eso se escribe /24.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>3. A que clase pertenece la direccion 192.168.1.1?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> Clase A</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> Clase B</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> Clase C</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> Clase D</label>
+        <div class="explanation"><b>Explicacion:</b> 192 esta en el rango 192-223, que corresponde a la clase C. Es ademas una direccion IP privada.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>4. Que significa DHCP?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> Dynamic Host Configuration Protocol</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> Direct Host Connection Protocol</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> Data High Capacity Protocol</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> Digital Hub Control Protocol</label>
+        <div class="explanation"><b>Explicacion:</b> DHCP significa Dynamic Host Configuration Protocol. Asigna IPs automaticamente a los dispositivos en la red.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>5. Que puerto utiliza el DNS para resolver nombres?</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> Puerto 80</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> Puerto 53</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> Puerto 443</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> Puerto 25</label>
+        <div class="explanation"><b>Explicacion:</b> DNS usa el puerto 53 tanto para consultas UDP como para transferencias zona TCP.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>6. Cual de estas es una direccion IP privada de clase C?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> 10.0.0.1</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> 172.16.0.1</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> 192.168.1.1</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> 8.8.8.8</label>
+        <div class="explanation"><b>Explicacion:</b> 192.168.x.x es el rango privado de clase C (192.168.0.0 - 192.168.255.255). 10.x.x.x es clase A y 172.16.x.x es clase B.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>7. Cuantos hosts asignables hay en la subred /24?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> 256</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> 254</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> 255</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> 128</label>
+        <div class="explanation"><b>Explicacion:</b> Con /24 hay 8 bits para hosts. 2^8 = 256, pero se restan 2 (red ID y broadcast), resultando en 254 hosts utilizables.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>8. Que sucede con la direccion 127.0.0.1?</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> Es la IP del router por defecto</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> Es la direccion de loopback (localhost)</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> Es una IP publica reservada</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> Es una direccion de broadcast</label>
+        <div class="explanation"><b>Explicacion:</b> 127.0.0.1 es la direccion de loopback, reservada para pruebas internas del equipo. Se usa para verificar que la pila TCP/IP funciona correctamente.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>9. Cual es la formula para calcular hosts asignables en una subred?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> 2^n</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> 2^n - 2</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> 2^n - 1</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> 2^n + 2</label>
+        <div class="explanation"><b>Explicacion:</b> Se restan 2: uno para la direccion de red (todos 0s en hosts) y otro para la direccion de broadcast (todos 1s en hosts).</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>10. Que paso del DHCP es el primer mensaje enviado por el cliente?</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> Offer</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> Acknowledge</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> Request</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> Discover</label>
+        <div class="explanation"><b>Explicacion:</b> El cliente inicia con un Discover (broadcast) buscando servidores DHCP disponibles en la red.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>11. Que funcion tiene el gateway predeterminado?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> Asigna IPs a los dispositivos</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> Resuelve nombres de dominio a IPs</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> Es el punto de salida hacia otras redes</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> Filtra el trafico malicioso</label>
+        <div class="explanation"><b>Explicacion:</b> El gateway (generalmente el router) es el punto de salida de la red local hacia Internet u otras redes.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>12. Cuantos bits tiene una direccion IPv4?</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> 16 bits</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> 32 bits</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> 64 bits</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> 128 bits</label>
+        <div class="explanation"><b>Explicacion:</b> IPv4 usa 32 bits (4 octetos). IPv6 usa 128 bits para la futura expansion.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>13. Que es NAT en el contexto de redes?</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> Network Address Translation, traduce IPs privadas a publicas</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> Network Access Terminal, punto de acceso</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> Native Address Type, tipo de direccion nativa</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> Network Administration Tool, herramienta de administracion</label>
+        <div class="explanation"><b>Explicacion:</b> NAT permite que multiples dispositivos con IPs privadas compartan una sola IP publica para acceder a Internet.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>14. Que mascara necesitas para dividir una red /24 en 4 subredes iguales?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> /25 (255.255.255.128)</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> /26 (255.255.255.192)</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> /27 (255.255.255.224)</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> /28 (255.255.255.240)</label>
+        <div class="explanation"><b>Explicacion:</b> Para 4 subredes se necesitan 2 bits prestados (2^2 = 4). /24 + 2 = /26, que es 255.255.255.192.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>15. Que comando muestra la configuracion IP detallada en Windows?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> ipconfig</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> ipconfig /all</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> ip addr show</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> netstat</label>
+        <div class="explanation"><b>Explicacion:</b> ipconfig /all muestra toda la informacion: IP, mascara, gateway, DNS, MAC, servidor DHCP y tiempo de concesion.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>16. Cual es la direccion de broadcast de la red 192.168.10.0/24?</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> 192.168.10.1</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> 192.168.10.254</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> 192.168.10.255</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> 192.168.10.0</label>
+        <div class="explanation"><b>Explicacion:</b> La direccion de broadcast tiene todos los bits de host en 1. En /24, el ultimo octeto es 255 (todos 1s en 8 bits).</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>17. Que es la direccion de red en una subred?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> La primera IP utilizable</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> La IP con todos los bits de host en 0</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> La ultima IP utilizable</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> La IP del gateway</label>
+        <div class="explanation"><b>Explicacion:</b> La direccion de red tiene todos los bits del host en 0. No se puede asignar a un dispositivo.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>18. Cuantas subredes de 30 hosts cada una caben en 192.168.1.0/24?</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> 4 subredes</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> 6 subredes</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> 8 subredes</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> 16 subredes</label>
+        <div class="explanation"><b>Explicacion:</b> Para 30 hosts se necesita /27 (2^5 - 2 = 30). En una /24 se prestan 3 bits, dando 2^3 = 8 subredes.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>19. Que clase de direccion IP es 224.0.0.1?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> Clase C</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> Clase D</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> Clase E</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> Clase A</label>
+        <div class="explanation"><b>Explicacion:</b> 224 esta en el rango 224-239, que corresponde a la clase D reservada para trafico multicast.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>20. Que servidor se necesita para que los dispositivos obtengan IPs automaticamente?</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> Servidor DNS</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> Servidor DHCP</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> Servidor web</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> Servidor FTP</label>
+        <div class="explanation"><b>Explicacion:</b> El servidor DHCP asigna automaticamente direcciones IP, mascaras, gateways y DNS a los dispositivos que se conectan a la red.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_04/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_06/index.html">Siguiente</a>
+    </div>
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

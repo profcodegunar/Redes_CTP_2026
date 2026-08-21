@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CTP - Redes Informaticas y Videovigilancia</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .course-card{
+      text-decoration:none;color:inherit;transition:all .3s var(--ease);
+      position:relative;overflow:hidden;display:flex;flex-direction:column;
+    }
+    .course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--blue)}
+    .course-card .card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .course-card .card-num{
+      width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+      font-size:1.1rem;font-weight:900;flex-shrink:0;
+    }
+    .course-card .card-num.net{background:var(--blue);color:white}
+    .course-card .card-num.cam{background:var(--teal);color:white}
+    .course-card .card-num.proj{background:var(--purple);color:white}
+    .course-card h3{margin:0;font-size:1rem;color:var(--blue-deep);line-height:1.3}
+    .course-card .card-desc{font-size:.85rem;color:var(--muted);margin:8px 0;flex:1;line-height:1.5}
+    .course-card .card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+    .course-card .card-tag{
+      padding:3px 8px;border-radius:6px;font-size:.72rem;font-weight:600;
+      background:var(--blue-light);color:var(--blue);
+    }
+    .course-card .card-tag.cctv{background:var(--teal-soft);color:var(--teal)}
+    .course-card .card-tag.proj{background:var(--purple-soft);color:var(--purple)}
+    .course-card .card-link{
+      display:block;padding:10px;text-align:center;font-weight:700;
+      color:var(--blue);border-top:1px solid var(--line-light);
+      margin-top:12px;transition:background .2s var(--ease);font-size:.88rem;
+    }
+    .course-card:hover .card-link{background:var(--blue-light);color:var(--blue-deep)}
+
+    .hero-stats{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap}
+    .hero-stat{text-align:center}
+    .hero-stat .stat-num{font-size:2rem;font-weight:900;display:block}
+    .hero-stat .stat-label{font-size:.8rem;opacity:.8}
+
+    .path-line{position:relative;padding:20px 0}
+    .path-line::before{
+      content:'';position:absolute;left:20px;top:0;bottom:0;width:3px;
+      background:linear-gradient(180deg,var(--blue),var(--teal),var(--purple));
+      border-radius:99px;
+    }
+    .path-section{margin:16px 0 16px 48px;position:relative}
+    .path-section::before{
+      content:'';position:absolute;left:-36px;top:8px;width:16px;height:16px;
+      border-radius:50%;border:3px solid var(--blue);background:white;z-index:1;
+    }
+    .path-section:nth-child(2)::before{border-color:var(--teal)}
+    .path-section:nth-child(3)::before{border-color:var(--purple)}
+    .path-section h3{font-size:1rem;margin-bottom:4px}
+
+    .how-it-works{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+    .how-step{padding:20px;border-radius:var(--radius);background:white;border:1px solid var(--line);text-align:center}
+    .how-step .step-num{
+      width:48px;height:48px;border-radius:50%;background:var(--blue);
+      color:white;display:flex;align-items:center;justify-content:center;
+      margin:0 auto 12px;font-weight:900;font-size:1.2rem;
+    }
+    .how-step h4{color:var(--blue-deep);margin:0 0 6px}
+    .how-step p{font-size:.85rem;color:var(--muted);margin:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <img class="logo" src="assets/logo_ctp.png" alt="CTP">
+      <div class="brand">CTP<span class="brand-sub">Aula Interactiva</span></div>
+      <div class="spacer"></div>
+      <div class="nav-links">
+        <a class="btn btn-outline btn-sm" href="#temas">Temas</a>
+        <a class="btn btn-outline btn-sm" href="#como-usar">Como usar</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero hero-home">
+    <div class="wrap">
+      <div class="chips">
+        <span class="chip">19 temas especializados</span>
+        <span class="chip">47 h 30 min de contenido</span>
+        <span class="chip">Funciona offline</span>
+        <span class="chip">20 preguntas por tema</span>
+      </div>
+      <h1>Redes Informaticas<br>y Videovigilancia CCTV</h1>
+      <p>Material educativo interactivo disenado para dominar la instalacion, configuracion, diagnostico y mantenimiento profesional de redes de datos y sistemas de videovigilancia. Cada tema incluye teoria aplicada, diagramas visuales, casos practicos resueltos, ejercicios guiados y cuestionario autocorregible de 20 preguntas.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-num">19</span><span class="stat-label">Temas especializados</span></div>
+        <div class="hero-stat"><span class="stat-num">380</span><span class="stat-label">Preguntas de evaluacion</span></div>
+        <div class="hero-stat"><span class="stat-num">19</span><span class="stat-label">Casos practicos resueltos</span></div>
+        <div class="hero-stat"><span class="stat-num">57+</span><span class="stat-label">Ejemplos explicados</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+
+      <!-- COMO USAR -->
+      <section class="card" id="como-usar" style="margin-bottom:20px">
+        <h2>Como usar este material educativo</h2>
+        <p style="margin-bottom:16px">Cada tema esta disenado para una sesion de 2 horas y 30 minutos. Sigue este orden para maximizar tu aprendizaje:</p>
+        <div class="how-it-works">
+          <div class="how-step">
+            <div class="step-num">1</div>
+            <h4>Estudia la teoria</h4>
+            <p>Lee los conceptos esenciales y estudia los diagramas visuales de cada tema.</p>
+          </div>
+          <div class="how-step">
+            <div class="step-num">2</div>
+            <h4>Revisa los ejemplos</h4>
+            <p>Analiza los ejemplos explicados y los casos practicos resueltos paso a paso.</p>
+          </div>
+          <div class="how-step">
+            <div class="step-num">3</div>
+            <h4>Resuelve la practica</h4>
+            <p>Ejecuta los ejercicios guiados y propón soluciones a los retos propuestos.</p>
+          </div>
+          <div class="how-step">
+            <div class="step-num">4</div>
+            <h4>Evalua tu aprendizaje</h4>
+            <p>Resuelve el cuestionario de 20 preguntas y verifica tu comprension.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RUTA DE APRENDIZAJE -->
+      <section class="card" style="margin-bottom:20px">
+        <h2>Ruta de aprendizaje progresiva</h2>
+        <p>El curso esta organizado en tres bloques tematicos. Domina cada uno antes de avanzar al siguiente.</p>
+        <div class="path-line" style="margin-top:16px">
+          <div class="path-section">
+            <h3 style="color:var(--blue)">Bloque 1: Fundamentos de Redes (Temas 1-10)</h3>
+            <p style="font-size:.88rem;color:var(--muted)">Desde los conceptos basicos hasta el diagnostico avanzado de redes de datos.</p>
+          </div>
+          <div class="path-section">
+            <h3 style="color:var(--teal)">Bloque 2: Sistemas de Videovigilancia (Temas 11-17)</h3>
+            <p style="font-size:.88rem;color:var(--muted)">Camaras, DVR/NVR, PoE, configuracion y acceso remoto.</p>
+          </div>
+          <div class="path-section">
+            <h3 style="color:var(--purple)">Bloque 3: Proyecto Integrador (Temas 18-19)</h3>
+            <p style="font-size:.88rem;color:var(--muted)">Diseno profesional e instalacion integral de red + videovigilancia.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMAS -->
+      <section id="temas" style="margin-bottom:8px">
+        <h2 style="color:var(--blue-deep);margin-bottom:4px">Todos los temas del curso</h2>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Selecciona un tema para comenzar a aprender. Cada uno es independiente pero sigue una ruta progresiva.</p>
+      </section>
+
+      <div class="course-grid">
+        <!-- BLOQUE 1: REDES -->
+        <a href="tema_01/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">01</div>
+            <h3>Introduccion a las redes informaticas</h3>
+          </div>
+          <p class="card-desc">Que es una red informatica, tipos (PAN, LAN, MAN, WAN), componentes basicos, objetivos y beneficios en entornos reales.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">Fundamentos</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_02/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">02</div>
+            <h3>Dispositivos y equipos de una red</h3>
+          </div>
+          <p class="card-desc">Router, switch, modem, Access Point, repetidor, firewall. Equipos activos vs pasivos y sus funciones.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">Hardware</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_03/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">03</div>
+            <h3>Medios de transmision y cableado</h3>
+          </div>
+          <p class="card-desc">Cable UTP, categorias Cat5e/Cat6/Cat6a, fibra optica, par trenzado, seguridad y rendimiento.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">Cableado</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_04/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">04</div>
+            <h3>Armado de cables de red UTP</h3>
+          </div>
+          <p class="card-desc">Normas T568A y T568B, cable directo vs cruzado, crimpado, herramientas y pruebas de continuidad.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">Practico</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_05/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">05</div>
+            <h3>Direcciones IP y configuracion IPv4</h3>
+          </div>
+          <p class="card-desc">Direccion IP, clase A/B/C/D, mascara de subred, DHCP, DNS, gateway, subnetting basico.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">IP</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_06/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">06</div>
+            <h3>Configuracion basica de una red LAN</h3>
+          </div>
+          <p class="card-desc">Topologia estrella, asignacion de IPs, configuracion de PC, verificacion de conectividad con ping.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">LAN</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_07/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">07</div>
+            <h3>Configuracion de routers y redes WiFi</h3>
+          </div>
+          <p class="card-desc">Acceso al panel del router, SSID, contrasena WPA2/WPA3, canales, cobertura y seguridad.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">WiFi</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_08/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">08</div>
+            <h3>Switches, PoE y organizacion de red</h3>
+          </div>
+          <p class="card-desc">Switch administrable vs no administrable, puertos Ethernet, VLAN, PoE para dispositivos de red.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">Switch</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_09/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">09</div>
+            <h3>Diseno e instalacion de red estructurada</h3>
+          </div>
+          <p class="card-desc">Rack, patch panel, canaletas, faceplates, normas de cableado, documentacion y etiquetado.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">Infraestructura</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_10/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num net">10</div>
+            <h3>Diagnostico y mantenimiento de redes</h3>
+          </div>
+          <p class="card-desc">Metodo de diagnostico por capas, ping, traceroute, ipconfig, problemas fisicos y logicos.</p>
+          <div class="card-tags"><span class="card-tag">Redes</span><span class="card-tag">Diagnostico</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <!-- BLOQUE 2: CCTV -->
+        <a href="tema_11/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num cam">11</div>
+            <h3>Introduccion a sistemas CCTV</h3>
+          </div>
+          <p class="card-desc">Concepto de CCTV, objetivos de seguridad, componentes del sistema, sistema analogico vs IP.</p>
+          <div class="card-tags"><span class="card-tag cctv">CCTV</span><span class="card-tag cctv">Fundamentos</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_12/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num cam">12</div>
+            <h3>Tipos y características de cámaras</h3>
+          </div>
+          <p class="card-desc">Bullet, Dome, Turret, PTZ. Resolucion, nocturno IR, angel de vision,/IP67, uso recomendado.</p>
+          <div class="card-tags"><span class="card-tag cctv">CCTV</span><span class="card-tag cctv">Camaras</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_13/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num cam">13</div>
+            <h3>Sistemas DVR, XVR y camaras analogicas HD</h3>
+          </div>
+          <p class="card-desc">DVR y XVR, formatos TVI/CVI/AHD, resoluciones, grabacion, reproduccion y almacenamiento.</p>
+          <div class="card-tags"><span class="card-tag cctv">CCTV</span><span class="card-tag cctv">DVR</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_14/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num cam">14</div>
+            <h3>Camaras IP y sistemas NVR</h3>
+          </div>
+          <p class="card-desc">Camara IP, NVR, compresion H.265, ancho de banda, almacenamiento y protocolos ONVIF.</p>
+          <div class="card-tags"><span class="card-tag cctv">CCTV</span><span class="card-tag cctv">IP/NVR</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_15/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num cam">15</div>
+            <h3>Instalacion de camaras mediante PoE</h3>
+          </div>
+          <p class="card-desc">Concepto PoE, estandares 802.3af/at/bt, switch PoE, NVR PoE, distancia y potencia.</p>
+          <div class="card-tags"><span class="card-tag cctv">CCTV</span><span class="card-tag cctv">PoE</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_16/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num cam">16</div>
+            <h3>Configuracion de DVR/NVR y almacenamiento</h3>
+          </div>
+          <p class="card-desc">Inicializacion segura, usuarios y permisos, grabacion por evento, espacio en disco, respaldo.</p>
+          <div class="card-tags"><span class="card-tag cctv">CCTV</span><span class="card-tag cctv">Config</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_17/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num cam">17</div>
+            <h3>Acceso remoto y aplicaciones moviles</h3>
+          </div>
+          <p class="card-desc">P2P, QR de vinculacion, puertos, DDNS, VPN, apps moviles y seguridad del acceso remoto.</p>
+          <div class="card-tags"><span class="card-tag cctv">CCTV</span><span class="card-tag cctv">Remoto</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <!-- BLOQUE 3: PROYECTO -->
+        <a href="tema_18/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num proj">18</div>
+            <h3>Diseno profesional de videovigilancia</h3>
+          </div>
+          <p class="card-desc">Levantamiento del lugar, puntos criticos, planos, seleccion de equipos, presupuesto y documentacion.</p>
+          <div class="card-tags"><span class="card-tag proj">Proyecto</span><span class="card-tag proj">Diseno</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+
+        <a href="tema_19/index.html" class="card course-card">
+          <div class="card-top">
+            <div class="card-num proj">19</div>
+            <h3>Proyecto final: red + videovigilancia</h3>
+          </div>
+          <p class="card-desc">Planificacion integral, cableado estructurado, instalacion, configuracion, pruebas y entrega.</p>
+          <div class="card-tags"><span class="card-tag proj">Proyecto</span><span class="card-tag proj">Integrador</span></div>
+          <div class="card-link">Ingresar al tema</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <b>Instructor: Ing. Gunar Castro Inigo</b><br>
+    CTP - Curso de Redes Informaticas y Videovigilancia<br>
+    <small style="opacity:.7;margin-top:8px;display:block">Material educativo interactivo. Funciona sin conexion a Internet.</small>
+  </footer>
+
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="assets/app.js"></script>
+</body>
+</html>

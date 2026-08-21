@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 12 - Tipos y caracteristicas de camaras de seguridad</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 12/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Tipos y caracteristicas de camaras de seguridad</h1>
+    <p>Clasificacion detallada de camaras CCTV por forma, resolucion, capacidad nocturna, proteccion IP, rango dinamico y tipos de lente, con criterios para la seleccion segun el escenario de vigilancia.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra <b>diferenciar y seleccionar</b> tipos de camaras de seguridad (bullet, dome, turret, PTZ) segun sus caracteristicas tecnicas, interpretar especificaciones como resolucion, IR range, IP rating y WDR, y justificar la eleccion de camara para ubicaciones interiores y exteriores.</p>
+      <div class="callout"><b>Meta:</b> seleccionar la camara ideal para 5 ubicaciones distintas (entrada, pasillo, almacen, parking, fachada) justificando cada decision tecnica.</div>
+    </section>
+
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>45 min - tipos y especificaciones<br>75 min - practica de seleccion<br>20 min - caso aplicado<br>10 min - evaluacion</p>
+      <div class="callout callout-success" style="margin-top:14px"><b>Prerrequisitos:</b> Tema 11 (introduccion CCTV) y conceptos basicos de resolucion.</div>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+
+        <div id="tab-concepts" class="tab-content active">
+          <h3>Tipos de camaras por forma</h3>
+
+          <h4>Camara Bullet (Bala)</h4>
+          <p>Forma alargada y cilindrica. Diseñada para vigilancia exterior con alta visibilidad disuasoria. Su forma expuesta genera efecto psicologico de disuasion. La carcasa protege contra vandalismo leve y condiciones climaticas.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">+30m</span><span class="spec-label">Alcance IR tipico<br>Visibilidad a distancia</span></div>
+            <div class="spec-item"><span class="spec-value">IP67</span><span class="spec-label">Proteccion exterior<br>Resistente a lluvia/polvo</span></div>
+            <div class="spec-item"><span class="spec-value">90-120</span><span class="spec-label">Angulo grados<br>Segun lente instalada</span></div>
+          </div>
+          <p><b>Mejores usos:</b> Entradas exteriores, perimetros, estacionamientos, fachadas, zonas donde la camara visible disuade.</p>
+
+          <h4>Camara Dome (Cupula)</h4>
+          <p>Forma semiesferica con carcasa de policarbonato o metal. Excelente resistencia al vandalismo (IK10) por su forma redondeada que dificulta el agarre. Montaje en techo con apariencia discreta.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">IK10</span><span class="spec-label">Proteccion vandalismo<br>Resistencia a impactos</span></div>
+            <div class="spec-item"><span class="spec-value">15-25m</span><span class="spec-label">IR range tipico<br>Uso interior predominante</span></div>
+            <div class="spec-item"><span class="spec-value">90-110</span><span class="spec-label">Angulo grados<br>Campo de vision amplio</span></div>
+          </div>
+          <p><b>Mejores usos:</b> Interiores de oficinas, tiendas, hospitales, escuelas, cualquier zona donde se necesite camara discreta y resistente.</p>
+
+          <h4>Camara Turret (Torreta)</h4>
+          <p>Formato hibrido entre bullet y dome. Montaje en pared o techo con lente articulada. Ofrece lo mejor de ambos mundos: discrecion del dome con la versatilidad de angulo del bullet. Sin burbuja de policarbonato que pueda generar glare IR.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">IK10</span><span class="spec-label">Proteccion vandalismo<br>Igual que dome</span></div>
+            <div class="spec-item"><span class="spec-value">30m</span><span class="spec-label">IR range mejorado<br>Sin reflejo en burbuja</span></div>
+            <div class="spec-item"><span class="spec-value">100</span><span class="spec-label">Angulo grados<br>Equilibrado</span></div>
+          </div>
+          <p><b>Mejores usos:</b> Zonas interiores/exteriores donde se necesita IR eficiente sin glare, pasillos, entradas,Areas con vandalismo moderado.</p>
+
+          <h4>Camara PTZ (Pan-Tilt-Zoom)</h4>
+          <p>Capacidad de movimiento motorizado: paneo horizontal (Pan 360 grados), inclinacion vertical (Tilt 90-180 grados) y zoom optico (20x, 30x). Controlada manualmente o con tour/autotrack preset.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">360</span><span class="spec-label">Pan grados<br>Giro horizontal completo</span></div>
+            <div class="spec-item"><span class="spec-value">30x</span><span class="spec-label">Zoom optico<br>Alcance a 100+ metros</span></div>
+            <div class="spec-item"><span class="spec-value">256</span><span class="spec-label">Posiciones preset<br>Tour automatico</span></div>
+          </div>
+          <p><b>Mejores usos:</b> Grandes areas abiertas, estacionamientos, perimetros industriales, centros de monitoreo con operador dedicado.</p>
+          <div class="callout callout-warning"><b>Nota:</b> Una camara PTZ NO reemplaza multiples fijas. La PTZ solo puede ver un punto a la vez. Se recomienda combinar camaras fijas para cobertura base con PTZ para seguimiento.</div>
+
+          <h3>Tabla comparativa de tipos</h3>
+          <table class="info-table">
+            <thead><tr><th>Caracteristica</th><th>Bullet</th><th>Dome</th><th>Turret</th><th>PTZ</th></tr></thead>
+            <tbody>
+              <tr><td><b>Forma</b></td><td>Cilindrica</td><td>Semiesferica</td><td>Hibrida</td><td>Mecanica</td></tr>
+              <tr><td><b>Vandalismo (IK)</b></td><td>IK08</td><td>IK10</td><td>IK10</td><td>IK08</td></tr>
+              <tr><td><b>IR Range</b></td><td>30-80m</td><td>15-30m</td><td>30-50m</td><td>100-300m</td></tr>
+              <tr><td><b>Costo relativo</b></td><td>Bajo-Medio</td><td>Bajo</td><td>Medio</td><td>Alto</td></tr>
+              <tr><td><b>Uso ideal</b></td><td>Exterior</td><td>Interior</td><td>Ambos</td><td>Areas grandes</td></tr>
+              <tr><td><b>Discrecion</b></td><td>Baja (visible)</td><td>Alta (discreta)</td><td>Media</td><td>Baja (muy visible)</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Resolucion: que significa cada nivel</h3>
+          <table class="info-table">
+            <thead><tr><th>Megapixeles</th><th>Resolucion</th><th>Relacion</th><th>Uso recomendado</th></tr></thead>
+            <tbody>
+              <tr><td>1MP (720p)</td><td>1280x720</td><td>1x</td><td>Vigilancia basica, areas pequenas</td></tr>
+              <tr><td>2MP (1080p)</td><td>1920x1080</td><td>2.25x</td><td>Estandar actual, comercio</td></tr>
+              <tr><td>4MP (2K)</td><td>2560x1440</td><td>5x</td><td>Alto detalle, parqueaderos</td></tr>
+              <tr><td>5MP</td><td>2592x1944</td><td>5.6x</td><td>Areas amplias con zoom digital</td></tr>
+              <tr><td>8MP (4K)</td><td>3840x2160</td><td>10x</td><td>Cobertura amplia, reconocimiento</td></tr>
+            </tbody>
+          </table>
+          <div class="callout callout-info"><b>Regla practica:</b> Mas megapixeles = mas datos por segundo = mas almacenamiento y ancho de banda necesario. No siempre se necesita 4K; 2MP es suficiente para la mayoria de aplicaciones comerciales.</div>
+
+          <h3>Vision nocturna: tecnologias</h3>
+          <div class="compare-grid">
+            <div class="compare-card pro">
+              <h4>IR LED (Infrarrojo)</h4>
+              <ul>
+                <li>LEDs de 850nm (levemente visible rojo)</li>
+                <li>Alcance: 15-80m segun potencia</li>
+                <li>Imagen B/N en oscuridad total</li>
+                <li>Tecnologia madura, bajo costo</li>
+                <li>Problema: reflejo IR en domes con burbuja</li>
+              </ul>
+            </div>
+            <div class="compare-card pro">
+              <h4>Starlight / Low Light</h4>
+              <ul>
+                <li>Sensor de alta sensibilidad (0.002 lux)</li>
+                <li>Mantiene imagen a color en baja iluminacion</li>
+                <li>No necesita LEDs IR</li>
+                <li>Mejor calidad de imagen nocturna</li>
+                <li>Requiere algo de luz ambiental minima</li>
+              </ul>
+            </div>
+            <div class="compare-card pro">
+              <h4>Color Night Vision</h4>
+              <ul>
+                <li>Combinacion de sensor + IR inteligente</li>
+                <li>Mantiene color hasta oscuridad casi total</li>
+                <li>LEDs blancos + IR para iluminacion asistida</li>
+                <li>Ideal para identificacion de colores de ropa/vehiculos</li>
+                <li>Mayor consumo energetico</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>IP Rating: proteccion contra agentes</h3>
+          <table class="info-table">
+            <thead><tr><th>Clasificacion</th><th>Proteccion contra solidos</th><th>Proteccion contra liquidos</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td><b>IP54</b></td><td>Polvo parcial</td><td>Splash de agua</td><td>Interior protegido</td></tr>
+              <tr><td><b>IP65</b></td><td>Polvo total</td><td>Chorro de agua</td><td>Exterior bajo techo</td></tr>
+              <tr><td><b>IP66</b></td><td>Polvo total</td><td>Ola de agua</td><td>Exterior expuesto</td></tr>
+              <tr><td><b>IP67</b></td><td>Polvo total</td><td>Inmersion 30min</td><td>Exterior severo</td></tr>
+            </tbody>
+          </table>
+          <div class="callout callout-warning"><b>Criterio:</b> Para exteriores se recomienda minimo IP66. Para zonas con lluvia intensa o cerca de fuentes de agua, IP67.</div>
+
+          <h3>Wide Dynamic Range (WDR)</h3>
+          <p>WDR permite a la camara capturar detalle tanto en zonas muy iluminadas como en sombras profundas dentro de una misma imagen. Se mide en decibelios (dB).</p>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">60dB</span><span class="spec-label">WDR basico<br>Mejora minima</span></div>
+            <div class="spec-item"><span class="spec-value">100dB</span><span class="spec-label">WDR bueno<br>Uso comercial</span></div>
+            <div class="spec-item"><span class="spec-value">120dB+</span><span class="spec-label">WDR profesional<br>Escenas complejas</span></div>
+          </div>
+          <p><b>Ejemplo:</b> Camara apuntando a una entrada con luz solar directa y sombra interior. Sin WDR, el interior se ve oscuro. Con WDR 120dB, ambos planos tienen detalle visible.</p>
+
+          <h3>Tipos de lente</h3>
+          <table class="info-table">
+            <thead><tr><th>Tipo</th><th>Distancia focal</th><th>Ventaja</th><th>Desventaja</th></tr></thead>
+            <tbody>
+              <tr><td><b>Fija</b></td><td>2.8mm, 3.6mm, 6mm, 8mm, 12mm</td><td>Costo bajo, instalacion simple</td><td>Sin ajuste post-instalacion</td></tr>
+              <tr><td><b>Varifocal</b></td><td>2.8-12mm, 5-50mm</td><td>Ajuste manual del angulo</td><td>Requiere ajuste fisico</td></tr>
+              <tr><td><b>Motorizada</b></td><td>2.8-12mm, 5-50mm</td><td>Ajuste remoto desde NVR</td><td>Mayor costo, componentes mecanicos</td></tr>
+            </tbody>
+          </table>
+          <div class="callout callout-success"><b>Recomendacion:</b> Para instalaciones permanentes donde el angulo ya esta definido, lente fija es la opcion mas economica y confiable. Para situaciones donde el angulo puede cambiar, varifocal o motorizada.</div>
+
+          <h3>Aplicacion: seleccion de camara segun ubicacion</h3>
+          <table class="info-table">
+            <thead><tr><th>Ubicacion</th><th>Tipo sugerido</th><th>Resolucion</th><th>Lente</th><th>Justificacion</th></tr></thead>
+            <tbody>
+              <tr><td>Entrada principal</td><td>Bullet o Turret</td><td>4MP</td><td>2.8-12mm motorizada</td><td>Identificar rostros, ajuste remoto</td></tr>
+              <tr><td>Pasillo interior</td><td>Dome</td><td>2MP</td><td>2.8mm fija</td><td>Vista panoramica, discrecion, bajo costo</td></tr>
+              <tr><td>Almacen</td><td>Bullet</td><td>4MP</td><td>8mm fija</td><td>IR largo para oscuridad, distanc media</td></tr>
+              <tr><td>Parking</td><td>PTZ o Bullet</td><td>4-8MP</td><td>5-50mm varifocal</td><td>Area amplia, zoom para placas</td></tr>
+              <tr><td>Fachada</td><td>Bullet</td><td>2MP</td><td>3.6mm fija</td><td>WDR para contraluz, IR nocturno</td></tr>
+              <tr><td>Caja / Punto de venta</td><td>Dome</td><td>2MP</td><td>2.8mm fija</td><td>Discrecion, IK10 anti-vandalismo</td></tr>
+              <tr><td>Perimetro exterior</td><td>Bullet</td><td>2-4MP</td><td>12mm fija</td><td>IR largo 80m, visibilidad nocturna</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Formas de camaras CCTV</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#66bb6a"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient>
+                <linearGradient id="gG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#42a5f5"/><stop offset="100%" stop-color="#1565c0"/></linearGradient>
+                <linearGradient id="gG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffa726"/><stop offset="100%" stop-color="#ef6c00"/></linearGradient>
+                <linearGradient id="gG4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ab47bc"/><stop offset="100%" stop-color="#6a1b9a"/></linearGradient>
+              </defs>
+
+              <!-- Bullet -->
+              <rect x="20" y="20" width="150" height="260" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="95" y="48" text-anchor="middle" font-weight="800" font-size="13" fill="#1b5e20">BULLET</text>
+              <rect x="65" y="70" width="60" height="80" rx="6" fill="url(#gG1)"/>
+              <rect x="80" y="150" width="30" height="25" rx="3" fill="#1b5e20"/>
+              <circle cx="95" cy="100" r="18" fill="white" opacity="0.3"/>
+              <circle cx="95" cy="100" r="10" fill="white" opacity="0.5"/>
+              <text x="95" y="198" text-anchor="middle" font-size="9" fill="#1b5e20" font-weight="600">Forma alargada</text>
+              <text x="95" y="212" text-anchor="middle" font-size="9" fill="#1b5e20">IR largo 30-80m</text>
+              <text x="95" y="226" text-anchor="middle" font-size="9" fill="#1b5e20">IP66-IP67</text>
+              <text x="95" y="240" text-anchor="middle" font-size="9" fill="#1b5e20">Exterior visible</text>
+              <text x="95" y="254" text-anchor="middle" font-size="8" fill="#2e7d32" font-weight="700">Disuasor + Deterrente</text>
+
+              <!-- Dome -->
+              <rect x="190" y="20" width="150" height="260" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="265" y="48" text-anchor="middle" font-weight="800" font-size="13" fill="#0d1b3e">DOME</text>
+              <ellipse cx="265" cy="105" rx="45" ry="35" fill="url(#gG2)"/>
+              <ellipse cx="265" cy="105" rx="25" ry="18" fill="white" opacity="0.3"/>
+              <circle cx="265" cy="105" r="10" fill="white" opacity="0.5"/>
+              <rect x="255" y="140" width="20" height="10" rx="2" fill="#1565c0"/>
+              <text x="265" y="198" text-anchor="middle" font-size="9" fill="#0d1b3e" font-weight="600">Forma semiesferica</text>
+              <text x="265" y="212" text-anchor="middle" font-size="9" fill="#0d1b3e">IK10 anti-vandalismo</text>
+              <text x="265" y="226" text-anchor="middle" font-size="9" fill="#0d1b3e">IR 15-30m</text>
+              <text x="265" y="240" text-anchor="middle" font-size="9" fill="#0d1b3e">Interior discreto</text>
+              <text x="265" y="254" text-anchor="middle" font-size="8" fill="#1565c0" font-weight="700">Discreto + Resistente</text>
+
+              <!-- Turret -->
+              <rect x="360" y="20" width="150" height="260" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+              <text x="435" y="48" text-anchor="middle" font-weight="800" font-size="13" fill="#e65100">TURRET</text>
+              <circle cx="435" cy="100" r="35" fill="url(#gG3)"/>
+              <circle cx="435" cy="95" r="18" fill="white" opacity="0.3"/>
+              <circle cx="435" cy="95" r="9" fill="white" opacity="0.5"/>
+              <rect x="425" y="135" width="20" height="15" rx="2" fill="#e65100"/>
+              <text x="435" y="198" text-anchor="middle" font-size="9" fill="#e65100" font-weight="600">Formato hibrido</text>
+              <text x="435" y="212" text-anchor="middle" font-size="9" fill="#e65100">IK10 + sin glare IR</text>
+              <text x="435" y="226" text-anchor="middle" font-size="9" fill="#e65100">IR 30-50m eficiente</text>
+              <text x="435" y="240" text-anchor="middle" font-size="9" fill="#e65100">Interior/Exterior</text>
+              <text x="435" y="254" text-anchor="middle" font-size="8" fill="#ef6c00" font-weight="700">Versatil + Eficiente IR</text>
+
+              <!-- PTZ -->
+              <rect x="530" y="20" width="150" height="260" rx="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+              <text x="605" y="48" text-anchor="middle" font-weight="800" font-size="13" fill="#6a1b9a">PTZ</text>
+              <circle cx="605" cy="90" r="30" fill="url(#gG4)"/>
+              <circle cx="605" cy="85" r="15" fill="white" opacity="0.3"/>
+              <circle cx="605" cy="85" r="7" fill="white" opacity="0.5"/>
+              <rect x="590" y="120" width="30" height="35" rx="4" fill="#6a1b9a"/>
+              <text x="605" y="142" text-anchor="middle" font-size="7" fill="white" font-weight="600">ZOOM</text>
+              <!-- Flechas PTZ -->
+              <path d="M580,75 L565,75 M630,75 L645,75 M605,55 L605,40" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrP)"/>
+              <text x="605" y="198" text-anchor="middle" font-size="9" fill="#6a1b9a" font-weight="600">Movimiento motorizado</text>
+              <text x="605" y="212" text-anchor="middle" font-size="9" fill="#6a1b9a">360 Pan / 30x Zoom</text>
+              <text x="605" y="226" text-anchor="middle" font-size="9" fill="#6a1b9a">IR 100-300m</text>
+              <text x="605" y="240" text-anchor="middle" font-size="9" fill="#6a1b9a">Areas grandes</text>
+              <text x="605" y="254" text-anchor="middle" font-size="8" fill="#6a1b9a" font-weight="700">Cobertura total</text>
+
+              <defs><marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker></defs>
+            </svg>
+          </div>
+          <p style="color:var(--muted);margin-top:10px">Las 4 formas principales de camaras CCTV con sus caracteristicas visuales y tecnicas mas relevantes.</p>
+
+          <h3 style="margin-top:20px">Comparacion de tecnologias de vision nocturna</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- Escena IR LED -->
+              <rect x="10" y="10" width="215" height="200" rx="10" fill="#263238" stroke="#455a64" stroke-width="1"/>
+              <text x="117" y="32" text-anchor="middle" font-weight="700" font-size="10" fill="#90a4ae">IR LED - 850nm</text>
+              <rect x="30" y="45" width="175" height="140" rx="4" fill="#1a1a1a"/>
+              <circle cx="80" cy="90" r="15" fill="#555"/>
+              <circle cx="80" cy="90" r="8" fill="#777"/>
+              <rect x="120" y="80" width="60" height="30" rx="3" fill="#444"/>
+              <text x="117" y="195" text-anchor="middle" font-size="8" fill="#78909c">B/N - Alcance: 30-80m</text>
+
+              <!-- Escena Starlight -->
+              <rect x="245" y="10" width="215" height="200" rx="10" fill="#1a237e" stroke="#3949ab" stroke-width="1"/>
+              <text x="352" y="32" text-anchor="middle" font-weight="700" font-size="10" fill="#7986cb">STARLIGHT</text>
+              <rect x="265" y="45" width="175" height="140" rx="4" fill="#283593"/>
+              <circle cx="315" cy="90" r="15" fill="#5c6bc0"/>
+              <circle cx="315" cy="90" r="8" fill="#7986cb"/>
+              <rect x="355" y="80" width="60" height="30" rx="3" fill="#3f51b5"/>
+              <text x="352" y="195" text-anchor="middle" font-size="8" fill="#7986cb">Color - Baja luz: 0.002 lux</text>
+
+              <!-- Escena Color NV -->
+              <rect x="480" y="10" width="215" height="200" rx="10" fill="#1b5e20" stroke="#388e3c" stroke-width="1"/>
+              <text x="587" y="32" text-anchor="middle" font-weight="700" font-size="10" fill="#81c784">COLOR NIGHT VISION</text>
+              <rect x="500" y="45" width="175" height="140" rx="4" fill="#2e7d32"/>
+              <circle cx="550" cy="90" r="15" fill="#4caf50"/>
+              <circle cx="550" cy="90" r="8" fill="#81c784"/>
+              <rect x="590" y="80" width="60" height="30" rx="3" fill="#388e3c"/>
+              <text x="587" y="195" text-anchor="middle" font-size="8" fill="#81c784">Color - Oscuridad total + LED</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Ejemplo 1: Parking subterraneo</h3>
+          <div class="callout callout-info"><b>Escenario:</b> Estacionamiento subterraneo de 50x30m con 60 espacios, iluminacion fluorescente tenue y 2 entradas vehiculares.</div>
+          <p><b>Seleccion:</b> 8 camaras Turret 4MP con lente 2.8mm fija, IR 30m, IP67, IK10. Se ubican en cuadricula cada 12m para cubrir toda el area. El NVR 16 canales con 6TB H.265 retiene 30 dias. Al ser interior, no se necesita WDR extremo pero si IP67 por humedad y polvo.</p>
+          <p><b>Por que Turret y no Dome:</b> En parking hay vandalismo frecuente (golpes de espejos). El Turret con IK10 resiste impactos, y su IR no sufre glare como el Dome en ambientes con luz artificial directa.</p>
+
+          <h3 style="margin-top:20px">Ejemplo 2: Fachada con contraluz</h3>
+          <div class="callout callout-warning"><b>Problema:</b> La camara sobre la entrada de un edificio apunta hacia la calle con sol directo por la tarde. Las personas que entran se ven como siluetas oscuras.</div>
+          <p><b>Solucion:</b> Camara Bullet 4MP con WDR 120dB y lente varifocal 2.8-12mm ajustada a 3.6mm. El WDR equilibra la exposicion entre el sol exterior y la sombra interior. Ademas se instala un parasol (visor) para reducir el contraluz directo sobre el lente.</p>
+
+          <h3 style="margin-top:20px">Ejemplo 3: PTZ en estacionamiento abierto</h3>
+          <p><b>Escenario:</b> Estacionamiento exterior de supermercado, 80x60m, con 2 entradas vehiculares y zona peatonal.</p>
+          <p><b>Diseno:</b> 4 bullet 2MP fijas para cobertura base (entradas, zona peatonal). 1 PTZ 4MP 30x zoom para seguimiento activo. La PTZ ejecuta un tour automatico de 12 posiciones preset cada 30 segundos. Cuando un operador detecta actividad sospechosa, toma control manual de la PTZ.</p>
+          <div class="callout"><b>Leccion:</b> La PTZ complementa a las fijas, nunca las reemplaza. Las fijas aseguran que no hay puntos ciegos, la PTZ agrega la capacidad de seguimiento.</div>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Practica: Seleccion de camaras para 5 ubicaciones</h3>
+          <p>Se presenta un plano de un local comercial de 100 m2 con almacen, oficina, zona de ventas, entrada principal y patio de servicio. Para cada ubicacion, el estudiante debe:</p>
+          <ol class="steps">
+            <li><b>Analizar el escenario:</b> Iluminacion disponible, distancia de vigilancia, riesgo de vandalismo, exposicion a clima, resolucion necesaria.</li>
+            <li><b>Seleccionar tipo de camara:</b> Bullet, dome, turret o PTZ. Justificar la decision basada en las caracteristicas del tema.</li>
+            <li><b>Especificar resolucion:</b> 2MP, 4MP o 8MP. Calcular PPM necesaria segun la funcion (identificacion, deteccion o monitoreo general).</li>
+            <li><b>Elegir lente:</b> Fija, varifocal o motorizada. Angulo adecuado para cubrir el area sin desperdiciar resolucion.</li>
+            <li><b>Definir proteccion:</b> IP rating (IP54 a IP67) e IK rating (IK08 a IK10) segun ambiente y vandalismo.</li>
+            <li><b>Justificar vision nocturna:</b> IR LED, starlight o color night vision segun iluminacion disponible.</li>
+            <li><b>Crear tabla comparativa:</b> Resumir las 5 selecciones en una tabla con todas las especificaciones y justificaciones.</li>
+          </ol>
+
+          <div class="callout callout-success"><b>Criterio de exito:</b> La tabla debe demostrar coherencia tecnica: camaras exteriores con IP66+, zonas oscuras con IR largo, entradas con WDR para contraluz, y zonas de alto vandalismo con IK10.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Una gasolinera 24 horas requiere 6 camaras: 2 para islas de combustible, 1 para tienda de conveniencia, 1 para cajero automatico, 1 para el almacen de lubricantes, y 1 para la entrada peatonal trasera. Presupuesto: $2,500 USD.</p>
+          <h4>Diseno</h4>
+          <table class="info-table">
+            <thead><tr><th>Ubicacion</th><th>Camara</th><th>Res.</th><th>Lente</th><th>Justificacion</th></tr></thead>
+            <tbody>
+              <tr><td>Islas combustible</td><td>Bullet 4MP IP67</td><td>4MP</td><td>3.6mm fija</td><td>Exterior, WDR 120dB para contraluz solar, IR 50m</td></tr>
+              <tr><td>Islas (segunda vista)</td><td>Bullet 4MP IP67</td><td>4MP</td><td>2.8mm fija</td><td>Vista complementaria, cubre area ciega</td></tr>
+              <tr><td>Tienda conveniencia</td><td>Dome 2MP IK10</td><td>2MP</td><td>2.8mm fija</td><td>Interior, discreto, anti-vandalismo, bajo costo</td></tr>
+              <tr><td>Cajero automatico</td><td>Dome 2MP IK10</td><td>2MP</td><td>2.8mm fija</td><td>Cerca del cajero, alto detalle a corta distancia</td></tr>
+              <tr><td>Almacen lubricantes</td><td>Bullet 2MP IP66</td><td>2MP</td><td>6mm fija</td><td>IR 40m para oscuridad, visibilidad media</td></tr>
+              <tr><td>Entrada trasera</td><td>Turret 4MP IP67</td><td>4MP</td><td>2.8mm fija</td><td>Exterior, IK10 anti-vandalismo, IR 30m sin glare</td></tr>
+            </tbody>
+          </table>
+          <h4>Equipo central</h4>
+          <p>NVR 8 canales H.265 con 4TB (retencion 30 dias). Switch PoE 8 puertos. Monitor 22" en oficina de gerencia. Total estimado: $2,180 USD.</p>
+          <div class="callout callout-success"><b>Resultado:</b> Todas las zonas criticas cubiertas con camaras optimizadas. La gasolinera tiene cobertura 24/7 con resolucion suficiente para identificacion en puntos de alto riesgo (cajero, entrada trasera) y monitoreo general en areas de menor riesgo.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Un colegio de 500 estudiantes necesita un sistema CCTV con 12 camaras: 4 para el perimeter exterior, 2 para el parking de profesores, 2 para el comedor, 2 para el pasillo principal, y 2 para el patio de recreo. Para cada ubicacion, justifica: tipo de camara, resolucion, lente, IP rating, vision nocturna y nivel de WDR. Explica por que no todas las camaras pueden ser del mismo tipo.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>1. Que tipo de camara es ideal para un area exterior donde la camara visible disuade a intrusos?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> A) Bullet (bala)</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> B) Dome</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> C) Turret</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> D) Todas funcionan igual</label>
+        <div class="explanation">La camara Bullet tiene forma alargada y visible que genera mayor efecto de disuasion. Su diseno explicito comunica que el area esta vigilada, lo cual es un factor clave de seguridad.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>2. Una camara con clasificacion IK10 ofrece:</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> A) Proteccion contra agua a presion</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> B) Maxima resistencia a impactos (anti-vandalismo)</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> C) Proteccion contra polvo total</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> D) Resistencia a temperaturas extremas</label>
+        <div class="explanation">IK10 es la clasificacion mas alta de proteccion contra impactos mecanicos (vandalismo). Indica resistencia a la energia de un impacto de 20 joules, equivalente a un martillazo.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>3. Para cubrir un pasillo largo de 3 metros de ancho, que lente es mas adecuada?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> A) 12mm (teleobjetivo)</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> B) 8mm (semi-tele)</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> C) 2.8mm (gran angulo)</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> D) 25mm (super tele)</label>
+        <div class="explanation">Una lente de 2.8mm ofrece ~105 grados de angulo, ideal para cubrir pasillos estrechos donde se necesita ver de lado a lado. Lentes mas largas cortarian demasiado el campo de vision.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>4. Que significan los 3 digitos del IP rating (ej: IP67)?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> A) Primera cifra: resistencia al fuego; segunda: al agua</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> B) Primera cifra: voltaje; segunda: amperaje</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> C) Primera cifra: temperatura; segunda: humedad</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> D) Primera cifra: proteccion contra solidos (polvo); segunda: contra liquidos (agua)</label>
+        <div class="explanation">La primera cifra indica proteccion contra solidos (0-6, siendo 6 polvo total). La segunda indica proteccion contra liquidos (0-9K, siendo 7 inmersion temporal). La tercera (opcional) es letra K para ударостойкость.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>5. Una camara PTZ puede cubrir simultaneamente todas las direcciones porque:</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> A) Tiene multiples sensores internos</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> B) Emite multiples rayos laser</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> C) Tiene espejos rotatorios</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> D) Ninguna de las anteriores - solo ve un punto a la vez</label>
+        <div class="explanation">La camara PTZ solo puede apuntar a un punto a la vez. Realiza tours preset o seguimiento manual, pero en cualquier instante solo cubre un angulo. Por eso NO reemplaza multiples camaras fijas.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>6. Que tecnologia permite mantener imagen a color en oscuridad casi total?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> A) IR LED clasico</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> B) Starlight / Low Light</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> C) Sensor CCD comun</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> D) Filtro IR mecanico</label>
+        <div class="explanation">Las camaras Starlight tienen sensores de ultra alta sensibilidad (hasta 0.002 lux) que pueden producir imagen a color con muy poca luz ambiental, sin necesidad de LEDs IR.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>7. Un WDR de 120dB es ideal para:</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> A) Ambientes sin ninguna fuente de luz</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> B) Camaras que solo operan de noche</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> C) Escenas con diferencias extremas de iluminacion (contraluz)</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> D) Camaras submarinas</label>
+        <div class="explanation">WDR (Wide Dynamic Range) permite a la camara均衡ar la exposicion en escenas con zonas muy iluminadas y zonas muy oscuras simultaneamente, como una entrada con sol directo y sombra interior.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>8. La compresion H.265 en camaras CCTV es importante porque:</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> A) Aumenta la resolucion de la imagen</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> B) Reduce la latencia del video</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> C) Elimina el ruido de imagen</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> D) Reduce el espacio de almacenamiento un 50% vs H.264</label>
+        <div class="explanation">H.265 (HEVC) es un estandar de compresion de video que ofrece eficiencia un 50% superior a H.264, reduciendo a la mitad el espacio necesario para almacenar video con la misma calidad visual.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>9. Para una camara que estara expuesta a lluvia directa y viento fuerte, que IP rating es minimo recomendable?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> A) IP54</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> B) IP66</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> C) IP44</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> D) IP20</label>
+        <div class="explanation">IP66 protege contra polvo total (primera cifra 6) y chorros de agua a presion (segunda cifra 6), lo cual es suficiente para exposicion exterior con lluvia y viento.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>10. Que tipo de lente se debe instalar en una camara que necesita ajuste de angulo remoto desde el NVR?</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> A) Varifocal motorizada</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> B) Fija de 3.6mm</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> C) Varifocal manual</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> D) Fisheye 360 grados</label>
+        <div class="explanation">Solo la lente varifocal motorizada permite ajustar la distancia focal (zoom) y el enfoque de forma remota a traves del NVR o interfaz web, sin necesidad de acceso fisico a la camara.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>11. Cuantas camaras fijas se necesitan para cubrir un estacionamiento de 100x50m con lentes de 3.6mm (105 grados)?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> A) 2 camaras</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> B) 4 camaras</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> C) Al menos 8-12 camaras</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> D) 20 camaras</label>
+        <div class="explanation">Aunque la lente de 3.6mm cubre un angulo amplio, la resolucion a larga distancia disminuye. Para un area de 100x50m se necesitan 8-12 camaras distribuidas en cuadricula para mantener resolucion suficiente en toda el area.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>12. La principal ventaja de un sistema IP sobre uno analogico en terminos de instalacion es:</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> A) Mejor calidad de imagen unicamente</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> B) Menor costo del cable</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> C) No necesita cables</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> D) Un solo cable UTP transporta video, datos y energia (PoE)</label>
+        <div class="explanation">Con PoE, un solo cable UTP Cat5e/6 transporta simultaneamente los datos de video y la energia electrica para la camara, eliminando la necesidad de cableado de alimentacion separado.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>13. Una camara Dome montada en el techo de un bar es ideal porque:</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> A) Es resistente a golpes (IK10) y su forma no permite agarre</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> B) Tiene el mejor IR del mercado</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> C) Es la camara mas barata</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> D) Tiene zoom optico 30x</label>
+        <div class="explanation">En ambientes con riesgo de vandalismo como bares, la Dome con clasificacion IK10 es ideal: su forma redondeada dificulta que alguien la agarre o la golpee con fuerza, y el policarbonato resiste impactos.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>14. Para leer placas de vehiculos, la resolucion minima recomendada sobre la placa es:</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> A) 10 pixeles por metro</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> B) 80+ pixeles por metro sobre la placa</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> C) 1000 pixeles por metro</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> D) 5 pixeles por metro</label>
+        <div class="explanation">Para leer texto (placas de vehiculos, letreros), se necesitan al menos 80 pixeles por metro de ancho sobre el objeto. Esto se logra con camaras de 2-4MP y lentes adecuados a la distancia correcta.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>15. Que diferencia hay entre una camara Bullet y una Turret en terminos de vision nocturna IR?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> A) La Bullet siempre tiene mejor IR</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> B) La Turret no tiene IR</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> C) La Turret evita el glare IR porque no tiene burbuja transparente</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> D) No hay diferencia</label>
+        <div class="explanation">La Dome tiene una burbuja de policarbonato que puede reflejar la luz IR de los LEDs hacia el sensor, causando "glare" o "blanqueamiento". La Turret, al no tener burbuja, evita este problema y ofrece IR mas eficiente.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>16. En una zona con oscuridad total y necesidad de identificar colores de ropa, la mejor tecnologia es:</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> A) IR LED clasico</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> B) Sensor CCD comun</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> C) Filtro IR mecanico</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> D) Color Night Vision con LED asistido</label>
+        <div class="explanation">Color Night Vision combina un sensor de alta sensibilidad con LEDs blancos/IR inteligentes que iluminan la escena permitiendo mantener imagen a color incluso en oscuridad casi total, identificando colores de ropa o vehiculos.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>17. Que tipo de camara NO es recomendable como unica camara de seguridad en un area grande?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> A) Bullet fija</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> B) Turret fija</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> C) PTZ como unica camara</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> D) Dome fija</label>
+        <div class="explanation">Una PTZ solo ve un punto a la vez. Si es la unica camara, mientras mira al norte, el sur queda sin cobertura. Se recomienda combinar camaras fijas para cobertura base con PTZ para seguimiento.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>18. Un disco WD Purple en un NVR esta disenado para:</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> A) Escritura continua 24/7 en ciclos intensivos de grabacion</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> B) Juegos de alta velocidad</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> C) Almacenamiento temporal de archivos</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> D) Copias de seguridad una vez al mes</label>
+        <div class="explanation">Los discos WD Purple estan optimizados para escritura continua 24/7/365 con multiples flujos de video simultaneos, un ciclo de trabajo mucho mas intenso que un disco de escritorio normal.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>19. La distancia focal de una lente determina:</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> A) La resolucion del sensor</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> B) El angulo de vision y la distancia de cobertura</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> C) El consumo energetico de la camara</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> D) La velocidad de transmision de datos</label>
+        <div class="explanation">La distancia focal (medida en mm) determina el angulo de vision de la camara: lentes cortas (2.8mm) dan angulos amplios, lentes largas (12mm+) dan angulos estrechos con mayor alcance a distancia.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>20. Al seleccionar camaras CCTV, el factor mas importante a considerar primero es:</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> A) La marca mas conocida del mercado</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> B) La camara con mas megapixeles disponibles</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> C) Los requerimientos especificos del escenario a vigilar</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> D) El color de la carcasa</label>
+        <div class="explanation">La seleccion de camara debe basarse en los requerimientos del escenario: tipo de area (interior/exterior), distancia de vigilancia, iluminacion, vandalismo, presupuesto y funcion (identificacion vs monitoreo general).</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_11/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_13/index.html">Siguiente</a>
+    </div>
+
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

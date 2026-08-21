@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 03 - Medios de Transmision y Cableado de Red</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 03/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Medios de Transmision y Cableado de Red</h1>
+    <p>Domine las caracteristicas tecnicas de los cables de par trenzado, fibra optica y coaxial. Aprenda a seleccionar la categoria correcta, codificar colores, medir distancias y certificar instalaciones de cableado estructurado.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra distinguir entre categorias de cable UTP (Cat5e, Cat6, Cat6a, Cat7), calcular distancias maximas, interpretar el codigo de colores T568A/T568B, diferenciar fibra optica monomodo y multimodo, y realizar pruebas basicas de continuidad y rendimiento.</p>
+      <div class="callout"><b>Meta:</b> Seleccionar y certificar el cableado adecuado para una instalacion de 20 camaras IP en un edificio de 3 pisos, garantizando ancho de banda y distancia maxima por tramo.</div>
+    </section>
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>40 min - conceptos y demostracion<br>80 min - practica guiada<br>20 min - caso aplicado<br>10 min - evaluacion</p>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+        <div id="tab-concepts" class="tab-content active">
+          <h3>Medios de transmision: Tipos y especificaciones</h3>
+          <div class="accordion">
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">1</span>
+                Cable de par trenzado (UTP/STP): estructura y categorias
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>El <b>cable de par trenzado</b> consiste en 4 pares de cables de cobre enrollados entre si para reducir interferencia electromagnetica (EMI). Cada par tiene un color especifico.</p>
+                <h4>UTP (Unshielded Twisted Pair):</h4>
+                <p>Sin blindaje. Mas economico, flexible y comun. Ideal para oficinas y entornos controlados. Rango maximo: 100 metros.</p>
+                <h4>STP (Shielded Twisted Pair):</h4>
+                <p>Incluye una malla de metal o lámina de aluminio alrededor de cada par o del cable completo. Protege contra interferencias electromagneticas. Usado en entornos industriales, cerca de maquinaria pesada o en exteriores.</p>
+                <h4>Categorias populares:</h4>
+                <p><b>Cat5e:</b> 100 MHz, hasta 1 Gbps. Estandar minimo actual. Rango: 100m.<br>
+                <b>Cat6:</b> 250 MHz, hasta 1 Gbps (10 Gbps hasta 55m). Mejor proteccion contra crosstalk (NEXT).<br>
+                <b>Cat6a:</b> 500 MHz, hasta 10 Gbps a 100m. Amplificado. Estándar recomendado para nuevas instalaciones CCTV.<br>
+                <b>Cat7:</b> 600 MHz, hasta 10 Gbps. Cada par individualmente blindada. Requiere conectores GG45 o TERA (compatibles con RJ45).</p>
+                <div class="tip-box tip-blue">
+                  <div class="tip-icon">TIP</div>
+                  <div>Para sistemas CCTV con camaras de 4K o 8MP, use Cat6a minimo. Una camara 4K a 30fps puede necesitar hasta 20 Mbps de ancho de banda constante.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">2</span>
+                Codigo de colores: T568A vs T568B
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Los cables de par trenzado utilizan dos estandares de codificacion de colores en los conectores RJ45:</p>
+                <h4>T568A (estandar del gobierno de EE.UU.):</h4>
+                <p>1-Blanco/Verde | 2-Verde | 3-Blanco/Naranja | 4-Azul | 5-Blanco/Azul | 6-Naranja | 7-Blanco/Marron | 8-Marron</p>
+                <h4>T568B (estandar comercial, mas comun):</h4>
+                <p>1-Blanco/Naranja | 2-Naranja | 3-Blanco/Verde | 4-Azul | 5-Blanco/Azul | 6-Verde | 7-Blanco/Marron | 8-Marron</p>
+                <h4>Tipos de cable:</h4>
+                <p><b>Straight-through (directo):</b> Ambos extremos con el mismo estandar (ambos T568B). Para conectar PC a switch.<br>
+                <b>Crossover (cruzado):</b> Un extremo T568A y otro T568B. Para conectar PC a PC o switch a switch (hoy los switches detectan automaticamente).</p>
+                <div class="callout-warning callout"><b>Nota:</b> En la mayoria de instalaciones se usa T568B en ambos extremos (straight-through). Consistencia es clave: no mezcle T568A y T568B en la misma instalacion.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">3</span>
+                Fibra optica: monomodo vs multimodo
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>La <b>fibra optica</b> transmite datos mediante pulsos de luz a traves de un nucleo de vidrio o plastico. Ofrece mayor distancia, ancho de banda y resistencia a interferencias que el cobre.</p>
+                <h4>Fibra Multimodo (MMF):</h4>
+                <p>Nucleo amplio (50 o 62.5 micrometros). La luz viaja multiples caminos (modos). Distancia maxima: 2km (OM3/OM4 a 10 Gbps). Color de cubierta: <b>naranja</b> (OM1/OM2) o <b>aqua</b> (OM3/OM4). Usada en distancias cortas: dentro de un edificio, entre edificios en un campus.</p>
+                <h4>Fibra Monomodo (SMF):</h4>
+                <p>Nucleo muy fino (9 micrometros). Un solo camino de luz. Distancia: hasta 100km+ con amplificadores. Color de cubierta: <b>amarillo</b>. Usada en telecomunicaciones, enlaces metropolitanos, CCTV entre edificios lejanos.</p>
+                <h4>Conectores de fibra:</h4>
+                <p><b>SC:</b> Push-pull, cuadrado. Comun en paneles de parcheo.<br>
+                <b>LC:</b> Pequeño, con candado. Alto密度 en paneles.<br>
+                <b>ST:</b> Bayoneta, circular. En desuso.</p>
+                <div class="callout-success callout"><b>Para CCTV:</b> Fibra multimodo OM4 es ideal para conectar NVR en sala de servidores con switch en otra sala (hasta 400m a 10G). Fibra monomodo para enlaces entre edificios o ciudades.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">4</span>
+                Cable coaxial
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>El <b>cable coaxial</b> consiste en un conductor central de cobre, un aislante dieléctrico, una malla conductora (blindaje) y una cubierta externa. Se usa en television, CCTV analogico y redes cable.</p>
+                <h4>Tipos en CCTV:</h4>
+                <p><b>RG-59:</b> Conductor central de cobre 20 AWG. Max 200m para video analogico. Usado en camaras CCTV analogicas (CVBS). Impedancia: 75 ohms.<br>
+                <b>RG-6:</b> Conductor central mas grueso 18 AWG. Max 300m. Menor atenuacion. Usado en cable TV y CCTV HD (HD-TVI, AHD, CVI).<br>
+                <b>RG-11:</b> Conductor 14 AWG. Max 500m. Usado en backbone de larga distancia.</p>
+                <div class="callout-info callout"><b>Transicion a IP:</b> Con la migracion a CCTV IP, el coaxial esta siendo reemplazado por UTP Cat6/Cat6a. Sin embargo, muchos sistemas existentes aun usan coaxial para camaras analogicas HD.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">5</span>
+                Prueba y certificacion de cableado
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Tester de continuidad basico:</h4>
+                <p>Verifica que todos los 8 cables estan correctamente conectados y en el orden correcto. Detecta cortos, cables abiertos y pares cruzados. Herramienta minima para cada tecnico.</p>
+                <h4>Certificador de cable (Fluke DTX/DSX):</h4>
+                <p>Mide parametros electricos avanzados: atenuacion, NEXT (crosstalk near-end), PS-NEXT, ACR-F, Return Loss, Propagation Delay. Genera un informe PDF que certifica que el cable cumple el estandar (Cat5e, Cat6, etc.).</p>
+                <h4>Parametros clave:</h4>
+                <p><b>Atenuacion (Insertion Loss):</b> Perdida de senal a lo largo del cable. Max 24.0 dB para Cat6 a 100m.<br>
+                <b>NEXT:</b> Interferencia entre pares adyacentes. Min 54.0 dB para Cat6.<br>
+                <b>Return Loss:</b> Senal reflejada por impedancia no uniforme.<br>
+                <b>Longitud:</b> Maximo 90m de cable permanente + 10m de parcheo = 100m total.</p>
+                <div class="tip-box tip-orange">
+                  <div class="tip-icon">REGLA</div>
+                  <div>En toda instalacion profesional, cada tramo debe ser certificado con un certificador de nivel III o superior (Fluke DSX-5000). Sin certificacion, no hay garantia de rendimiento.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">6</span>
+                Estructura del cableado: backbone y horizontal
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Cableado horizontal:</h4>
+                <p>Conecta cada punto de usuario (tomacorriente de red, camara, PC) con el panel de parcheo en el armario de telecomunicaciones (IDF). Usa cable UTP Cat6/Cat6a. Longitud maxima: 90m de cable permanente + 10m de parcheos.</p>
+                <h4>Cableado backbone (vertical):</h4>
+                <p>Conecta los IDFs de cada piso con el MDF (Main Distribution Frame) en el piso principal. Usa fibra optica o UTP Cat6a/AWG22 para distancias mayores. Longitud variable segun tipo de cable.</p>
+                <h4>Componentes pasivos:</h4>
+                <p><b>Panel de parcheo:</b> Organiza las conexiones entrantes/salientes en un rack.<br>
+                <b>Tomacorriente RJ45:</b> Punto de acceso en la pared.<br>
+                <b>Canaletas:</b> Guian los cables por paredes y techos.<br>
+                <b>Fonton:</b> Manguera protectora para cables.<br>
+                <b>Armario IDF:</b> Rack de 10"-19" que alberga switch, panel de parcheo y organizacion de cables.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Diagrama: Estructura del cable UTP y conectores RJ45</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cable UTP Cross Section -->
+              <rect x="20" y="20" width="260" height="310" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="150" y="45" text-anchor="middle" font-weight="800" font-size="12" fill="#0d1b3e">Cable UTP - Vista frontal</text>
+              <!-- Outer jacket -->
+              <circle cx="150" cy="180" r="80" fill="#f5f5f5" stroke="#90a4ae" stroke-width="2"/>
+              <text x="150" y="280" text-anchor="middle" font-size="9" fill="#607d8b">Cubierta externa (jacket)</text>
+              <!-- Pairs -->
+              <circle cx="120" cy="150" r="22" fill="none" stroke="#ef6c00" stroke-width="3"/>
+              <text x="120" y="154" text-anchor="middle" font-size="8" font-weight="700" fill="#ef6c00">NAR</text>
+              <circle cx="180" cy="150" r="22" fill="none" stroke="#2e7d32" stroke-width="3"/>
+              <text x="180" y="154" text-anchor="middle" font-size="8" font-weight="700" fill="#2e7d32">VER</text>
+              <circle cx="120" cy="210" r="22" fill="none" stroke="#1565c0" stroke-width="3"/>
+              <text x="120" y="214" text-anchor="middle" font-size="8" font-weight="700" fill="#1565c0">AZU</text>
+              <circle cx="180" cy="210" r="22" fill="none" stroke="#795548" stroke-width="3"/>
+              <text x="180" y="214" text-anchor="middle" font-size="8" font-weight="700" fill="#795548">MAR</text>
+              <!-- Labels -->
+              <text x="150" y="110" text-anchor="middle" font-size="9" fill="#37474f">4 pares trenzados</text>
+              <text x="150" y="305" text-anchor="middle" font-size="8" fill="#607d8b">Cada par: 1 solido + 1 rayado</text>
+
+              <!-- RJ45 Connector Pinout -->
+              <rect x="310" y="20" width="370" height="310" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="495" y="45" text-anchor="middle" font-weight="800" font-size="12" fill="#0d1b3e">Pinout T568B - Conector RJ45</text>
+              <!-- RJ45 outline -->
+              <rect x="420" y="65" width="150" height="30" rx="4" fill="#e0e7ee" stroke="#607d8b" stroke-width="1.5"/>
+              <rect x="445" y="55" width="100" height="15" rx="3" fill="#cfd8dc" stroke="#90a4ae" stroke-width="1"/>
+              <!-- Pins -->
+              <text x="427" y="85" font-size="7" fill="#37474f">1</text>
+              <text x="443" y="85" font-size="7" fill="#37474f">2</text>
+              <text x="459" y="85" font-size="7" fill="#37474f">3</text>
+              <text x="475" y="85" font-size="7" fill="#37474f">4</text>
+              <text x="491" y="85" font-size="7" fill="#37474f">5</text>
+              <text x="507" y="85" font-size="7" fill="#37474f">6</text>
+              <text x="523" y="85" font-size="7" fill="#37474f">7</text>
+              <text x="539" y="85" font-size="7" fill="#37474f">8</text>
+
+              <!-- T568B colors -->
+              <rect x="420" y="105" width="150" height="210" rx="6" fill="#fafbfc" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="350" y="125" font-weight="700" font-size="10" fill="#0d1b3e">T568B (Comercial)</text>
+              <text x="350" y="145" font-size="9" fill="#ef6c00">Pin 1: Blanca/Naranja</text>
+              <text x="350" y="165" font-size="9" fill="#ef6c00">Pin 2: Naranja</text>
+              <text x="350" y="185" font-size="9" fill="#2e7d32">Pin 3: Blanca/Verde</text>
+              <text x="350" y="205" font-size="9" fill="#1565c0">Pin 4: Azul</text>
+              <text x="350" y="225" font-size="9" fill="#1565c0">Pin 5: Blanca/Azul</text>
+              <text x="350" y="245" font-size="9" fill="#2e7d32">Pin 6: Verde</text>
+              <text x="350" y="265" font-size="9" fill="#795548">Pin 7: Blanca/Marron</text>
+              <text x="350" y="285" font-size="9" fill="#795548">Pin 8: Marron</text>
+
+              <!-- T568A colors -->
+              <text x="555" y="125" font-weight="700" font-size="10" fill="#0d1b3e">T568A (Gobierno)</text>
+              <text x="555" y="145" font-size="9" fill="#2e7d32">Pin 1: Blanca/Verde</text>
+              <text x="555" y="165" font-size="9" fill="#2e7d32">Pin 2: Verde</text>
+              <text x="555" y="185" font-size="9" fill="#ef6c00">Pin 3: Blanca/Naranja</text>
+              <text x="555" y="205" font-size="9" fill="#1565c0">Pin 4: Azul</text>
+              <text x="555" y="225" font-size="9" fill="#1565c0">Pin 5: Blanca/Azul</text>
+              <text x="555" y="245" font-size="9" fill="#ef6c00">Pin 6: Naranja</text>
+              <text x="555" y="265" font-size="9" fill="#795548">Pin 7: Blanca/Marron</text>
+              <text x="555" y="285" font-size="9" fill="#795548">Pin 8: Marron</text>
+
+              <text x="495" y="320" text-anchor="middle" font-size="9" font-weight="700" fill="#c62828">Diferencia: pines 1/2 y 3/6 se intercambian entre A y B</text>
+            </svg>
+          </div>
+
+          <h3 style="margin-top:24px">Diagrama: Fibra optica - monomodo vs multimodo</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- Multimode -->
+              <rect x="20" y="15" width="310" height="190" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="175" y="40" text-anchor="middle" font-weight="800" font-size="12" fill="#ef6c00">Fibra Multimodo (MMF)</text>
+              <!-- Fiber cross section -->
+              <circle cx="100" cy="120" r="40" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <circle cx="100" cy="120" r="18" fill="#ef6c00" stroke="#e65100" stroke-width="1.5"/>
+              <text x="100" y="124" text-anchor="middle" font-size="8" fill="white" font-weight="700">50um</text>
+              <text x="100" y="170" text-anchor="middle" font-size="9" fill="#607d8b">Nucleo: 50/62.5 um</text>
+              <text x="100" y="185" text-anchor="middle" font-size="9" fill="#607d8b">Cubierta: naranja/aqua</text>
+              <!-- Light path -->
+              <path d="M155 120 Q180 100 205 120 Q230 140 255 120 Q280 100 295 120" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="4,2"/>
+              <text x="225" y="105" text-anchor="middle" font-size="8" fill="#ef6c00">Multiples caminos</text>
+              <!-- Specs -->
+              <text x="225" y="155" text-anchor="middle" font-size="9" fill="#37474f">OM3/OM4: hasta 400m a 10G</text>
+              <text x="225" y="172" text-anchor="middle" font-size="9" fill="#37474f">Costo menor, ideal campus</text>
+
+              <!-- Singlemode -->
+              <rect x="370" y="15" width="310" height="190" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="525" y="40" text-anchor="middle" font-weight="800" font-size="12" fill="#1565c0">Fibra Monomodo (SMF)</text>
+              <!-- Fiber cross section -->
+              <circle cx="450" cy="120" r="40" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <circle cx="450" cy="120" r="6" fill="#1565c0" stroke="#0d1b3e" stroke-width="1"/>
+              <text x="450" y="124" text-anchor="middle" font-size="6" fill="white" font-weight="700">9um</text>
+              <text x="450" y="170" text-anchor="middle" font-size="9" fill="#607d8b">Nucleo: 9 um</text>
+              <text x="450" y="185" text-anchor="middle" font-size="9" fill="#607d8b">Cubierta: amarilla</text>
+              <!-- Light path -->
+              <path d="M505 120 L575 120" fill="none" stroke="#1565c0" stroke-width="2"/>
+              <text x="540" y="105" text-anchor="middle" font-size="8" fill="#1565c0">Un solo camino</text>
+              <!-- Specs -->
+              <text x="575" y="155" text-anchor="middle" font-size="9" fill="#37474f">Hasta 100km+ con amplificadores</text>
+              <text x="575" y="172" text-anchor="middle" font-size="9" fill="#37474f">Larga distancia, alta velocidad</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Tabla comparativa: Categorias de cable UTP</h3>
+          <table class="info-table">
+            <thead>
+              <tr><th>Categoria</th><th>Frecuencia</th><th>Velocidad max</th><th>Distancia max</th><th>Crosstalk (NEXT)</th><th>Uso recomendado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Cat5</b></td><td>100 MHz</td><td>100 Mbps</td><td>100m</td><td>64.0 dB</td><td>Obsoleto</td></tr>
+              <tr class="highlight"><td><b>Cat5e</b></td><td>100 MHz</td><td>1 Gbps</td><td>100m</td><td>67.0 dB</td><td>Minimo aceptable</td></tr>
+              <tr><td><b>Cat6</b></td><td>250 MHz</td><td>1 Gbps (10G a 55m)</td><td>100m (55m a 10G)</td><td>72.0 dB</td><td>Oficinas, CCTV HD</td></tr>
+              <tr class="highlight"><td><b>Cat6a</b></td><td>500 MHz</td><td>10 Gbps</td><td>100m</td><td>74.0 dB</td><td>CCTV IP 4K recomendado</td></tr>
+              <tr><td><b>Cat7</b></td><td>600 MHz</td><td>10 Gbps</td><td>100m</td><td>78.0 dB</td><td>Data centers</td></tr>
+              <tr><td><b>Cat8</b></td><td>2000 MHz</td><td>25/40 Gbps</td><td>30m</td><td>85.0 dB</td><td>Backbone corto DC</td></tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin-top:24px">Tabla: Cables coaxiales para CCTV</h3>
+          <table class="info-table">
+            <thead>
+              <tr><th>Tipo</th><th>Conductor</th><th>Impedancia</th><th>Max distancia</th><th>Uso en CCTV</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>RG-59</b></td><td>20 AWG (0.81mm)</td><td>75 ohms</td><td>~200m</td><td>CCTV analogico CVBS</td></tr>
+              <tr class="highlight"><td><b>RG-6</b></td><td>18 AWG (1.02mm)</td><td>75 ohms</td><td>~300m</td><td>HD-TVI, AHD, CVI</td></tr>
+              <tr><td><b>RG-11</b></td><td>14 AWG (1.63mm)</td><td>75 ohms</td><td>~500m</td><td>Backbone larga distancia</td></tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin-top:24px">Comparativa: Fibra multimodo vs monomodo</h3>
+          <div class="compare-grid">
+            <div class="compare-card pro">
+              <h4>Fibra Multimodo (MMF)</h4>
+              <ul>
+                <li>Nucleo: 50 o 62.5 um</li>
+                <li>Distancia: hasta 2km</li>
+                <li>Costo menor</li>
+                <li>Equipos LED/VCSEL mas baratos</li>
+                <li>Color: naranja o aqua</li>
+                <li>Ideal: dentro de edificio o campus</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>Fibra Monomodo (SMF)</h4>
+              <ul>
+                <li>Nucleo: 9 um</li>
+                <li>Distancia: hasta 100km+</li>
+                <li>Costo mayor</li>
+                <li>Equipos laser mas costosos</li>
+                <li>Color: amarilla</li>
+                <li>Ideal: enlaces metropolitanos, WAN</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-info callout" style="margin-top:16px">
+            <b>Regla de oro CCTV:</b> Para distancias menores a 100m entre switch y camara IP, use UTP Cat6a. Para distancias de 100m a 400m, use fibra multimodo OM4. Para distancias mayores a 400m, use fibra monomodo.
+          </div>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Guia paso a paso: Crimpado y prueba de cable UTP Cat6</h3>
+          <ol class="steps">
+            <li><b>Preparar el cable:</b> Cortar el cable UTP Cat6 a la longitud deseada (maximo 90m de tramo permanente). Desprender la cubierta externa aproximadamente 3cm usando pelacables, cuidando de no danar los pares internos.</li>
+            <li><b>Separar y ordenar pares:</b> Desenrollar los 4 pares y alinear los 8 hilos segun el estandar T568B: Blanca/Naranja, Naranja, Blanca/Verde, Azul, Blanca/Azul, Verde, Blanca/Marron, Marron. Alinear los hilos en orden y paralelos.</li>
+            <li><b>Cortar y alinear:</b> Cortar los hilos todos a la misma longitud usando cortador de cable. La longitud del cable expuesto debe ser maximo 12mm desde el final de la cubierta hasta la punta de los hilos.</li>
+            <li><b>Insertar en el conector RJ45:</b> Introducir los 8 hilos en el conector RJ45 respetando el orden. Verificar que cada hilo llega al fondo del conector y que la cubierta del cable entra en la zona de prensacables.</li>
+            <li><b>Crimpar:</b> Insertar el conector en la herramienta crimadora y presionar firmemente una vez. La herramienta presiona los contactos de cobre sobre cada hilo y asegura la cubierta con la pestaana de prensacables.</li>
+            <li><b>Crimpar el otro extremo:</b> Repetir los pasos 2-5 en el otro extremo del cable, manteniendo el mismo estandar (T568B en ambos extremos para cable directo).</li>
+            <li><b>Probar continuidad:</b> Conectar ambos extremos al tester de cable. Verificar que los 8 LEDs se encienden en orden numerico (1-1, 2-2, ..., 8-8). Si algun LED no se enciende o parpadea, el cable tiene un error.</li>
+            <li><b>Certificar (opcional pero recomendado):</b> Usar un certificador Fluke para medir atenuacion, NEXT y otros parametros. Generar informe de certificacion que demuestre cumplimiento Cat6.</li>
+          </ol>
+
+          <div class="tip-box tip-red">
+            <div class="tip-icon">ERROR</div>
+            <div>El error mas comun es no insertar la cubierta del cable dentro del conector RJ45. Si la cubierta no entra en la zona de prensacables, el cable se desconectara facilmente con el uso.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Un hospital de 4 pisos necesita instalar 32 camaras IP (8 por piso) mas puntos de red para 40 PCs (10 por piso). El rack principal (MDF) esta en el piso 1. Cada piso tiene un armario de telecomunicaciones (IDF). Se requiere cableado estructurado que soporte 10 Gbps en el backbone y 1 Gbps en los puntos de usuario.</p>
+          <h4>Analisis</h4>
+          <p><b>Cableado horizontal:</b> Distancia maxima de 90m del IDF al punto mas lejano del piso (punto de usuario o camara). <b>Backbone:</b> Conectar IDFs al MDF a traves de escalera tecnica (vertical).</p>
+          <h4>Solucion de cableado</h4>
+          <p><b>Horizontal (por piso):</b> Cable UTP Cat6a para los 10 puntos de datos y las 8 camaras. Total: 18 puntos x 4 pisos = 72 tramos horizontales. Cada tramo certificado a 1Gbps (10Gbps para tramos menores a 55m). Paneles de parcheo de 24 puertos en cada IDF.</p>
+          <p><b>Backbone:</b> Fibra multimodo OM4 duplex (2 fibras) de cada IDF al MDF. 4 cables de fibra OM4 con conectores LC. Cada backbone soporta 10 Gbps por par de fibras. Los 4 backbone en tuberia independiente para redundancia.</p>
+          <p><b>En cada IDF:</b> Panel de parcheo de 24 puertos Cat6a + switch PoE de 24 puertos + switch de 8 puertos para PCs. Backbone de fibra conectado al switch principal via modulo SFP+ 10G.</p>
+          <h4>Materiales</h4>
+          <p>3200m de UTP Cat6a (72 tramos x ~45m promedio) + 200m de fibra OM4 (4 backbones x ~50m) + 4 paneles de parcheo + 8 switches + 72 conectores RJ45 + 8 conectores LC duplex.</p>
+          <div class="callout-success callout"><b>Resultado:</b> Toda la infraestructura certificada. Backbone a 10Gbps soporta el trafico combinado de 32 camaras (128Mbps) mas 40 PCs sin congestión. Certificacion Fluke DSX-5000 para cada tramo con informe PDF por piso.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Crimpa 10 cables UTP Cat6 de diferentes longitudes (1m, 3m, 5m, 10m, 20m, 30m, 50m, 70m, 90m, 100m) usando T568B en ambos extremos. Prueba cada uno con un tester de continuidad y verifica que todos funcionan. Si tienes un certificador Fluke, mide la atenuacion en cada uno y compara los resultados. Documenta en una tabla las longitudes, resultados de prueba y observaciones.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>1. ¿Cual es la longitud maxima de un tramo de cable UTP en una instalacion de red?</strong>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) 50 metros</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) 100 metros</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) 150 metros</label>
+        <label class="opt"><input type="radio" name="q1" value="D"> D) 200 metros</label>
+        <div class="explanation">El estandar IEEE 802.3 establece un maximo de 100 metros para cable de par trenzado: 90m de cable permanente en la pared + 10m de parcheos (cordones).</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>2. ¿Cuantos pares de cables tiene un cable UTP estandar?</strong>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) 4 pares (8 hilos)</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) 2 pares (4 hilos)</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) 6 pares (12 hilos)</label>
+        <label class="opt"><input type="radio" name="q2" value="D"> D) 8 pares (16 hilos)</label>
+        <div class="explanation">El cable UTP estandar tiene 4 pares de hilos trenzados (8 hilos en total). Cada par esta codificado por colores: naranja, verde, azul y marron.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>3. ¿Que categoria de cable UTP soporta 10 Gbps a una distancia completa de 100 metros?</strong>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) Cat5e</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) Cat6</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) Cat6a</label>
+        <label class="opt"><input type="radio" name="q3" value="D"> D) Cat7</label>
+        <div class="explanation">Cat6a (Augmented) soporta 10GBASE-T a 100 metros con 500 MHz de ancho de banda. Cat6 solo soporta 10G hasta 55 metros. Cat7 tambien soporta 10G pero es mas costosa.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>4. ¿Que herramienta se usa para verificar la correcta conexion de los 8 hilos en un cable UTP?</strong>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) Multimetro</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) Osciloscopio</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) Cable tester basico</label>
+        <label class="opt"><input type="radio" name="q4" value="D"> D) Tester de continuidad de cable</label>
+        <div class="explanation">El tester de continuidad verifica que los 8 cables estan conectados en el orden correcto (1-1, 2-2, ..., 8-8). Detecta cortos, cables abiertos, pares cruzados y conectores mal crimados.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>5. ¿Cual es la diferencia principal entre fibra multimodo y monomodo?</strong>
+        <label class="opt"><input type="radio" name="q5" value="A"> A) La multimodo es mas rapida</label>
+        <label class="opt"><input type="radio" name="q5" value="B"> B) La multimodo tiene nucleo mas grande y menor distancia; la monomodo tiene nucleo de 9um y mayor distancia</label>
+        <label class="opt"><input type="radio" name="q5" value="C"> C) La monomodo es mas barata</label>
+        <label class="opt"><input type="radio" name="q5" value="D"> D) No hay diferencia tecnica</label>
+        <div class="explanation">La fibra multimodo tiene un nucleo de 50-62.5um que permite multiples caminos de luz (modos) con menor distancia (hasta 2km). La monomodo tiene nucleo de 9um, un solo camino, y alcanza hasta 100km+.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>6. ¿Que estandar de codificacion de colores es el mas utilizado comercialmente en instalaciones de red?</strong>
+        <label class="opt"><input type="radio" name="q6" value="A"> A) T568B</label>
+        <label class="opt"><input type="radio" name="q6" value="B"> B) T568A</label>
+        <label class="opt"><input type="radio" name="q6" value="C"> C) USOC</label>
+        <label class="opt"><input type="radio" name="q6" value="D"> D) ISO 9001</label>
+        <div class="explanation">T568B es el estandar comercial mas utilizado en todo el mundo. T568A es el estandar del gobierno de EE.UU. La diferencia esta en la posicion de los pares naranja y verde.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>7. ¿Que tipo de cable coaxial se recomienda para camaras HD-TVI/AHD en CCTV?</strong>
+        <label class="opt"><input type="radio" name="q7" value="A"> A) RG-59</label>
+        <label class="opt"><input type="radio" name="q7" value="B"> B) RG-11</label>
+        <label class="opt"><input type="radio" name="q7" value="C"> C) RG-6</label>
+        <label class="opt"><input type="radio" name="q7" value="D"> D) Coaxial de 50 ohms</label>
+        <div class="explanation">RG-6 con impedancia de 75 ohms es el estándar para CCTV HD (HD-TVI, AHD, CVI). Tiene mejor conductor (18 AWG) que RG-59, permitiendo distancias de hasta 300m con menor atenuacion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>8. ¿Que es el NEXT en la certificacion de cableado?</strong>
+        <label class="opt"><input type="radio" name="q8" value="A"> A) El tipo de conector usado</label>
+        <label class="opt"><input type="radio" name="q8" value="B"> B) Near-End Crosstalk: interferencia entre pares en el extremo cercano al transmisor</label>
+        <label class="opt"><input type="radio" name="q8" value="C"> C) La velocidad de transferencia</label>
+        <label class="opt"><input type="radio" name="q8" value="D"> D) La longitud del cable</label>
+        <div class="explanation">NEXT (Near-End Crosstalk) mide la interferencia electromagnetic entre pares adyacentes en el extremo mas cercano al emisor. Un valor alto de NEXT (en dB) indica mejor proteccion contra interferencia.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>9. ¿Que color tiene la cubierta de la fibra optica monomodo?</strong>
+        <label class="opt"><input type="radio" name="q9" value="A"> A) Naranja</label>
+        <label class="opt"><input type="radio" name="q9" value="B"> B) Aqua</label>
+        <label class="opt"><input type="radio" name="q9" value="C"> C) Verde</label>
+        <label class="opt"><input type="radio" name="q9" value="D"> D) Amarillo</label>
+        <div class="explanation">La fibra monomodo tiene cubierta amarilla. La multimodo OM1/OM2 es naranja, y la OM3/OM4 es aqua (azul claro). Colores estandarizados para facil identificacion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>10. ¿Que diferencia hay entre un cable straight-through y un cable crossover?</strong>
+        <label class="opt"><input type="radio" name="q10" value="A"> A) El straight-through tiene ambos extremos iguales; el crossover tiene T568A en un extremo y T568B en el otro</label>
+        <label class="opt"><input type="radio" name="q10" value="B"> B) El crossover es mas rapido</label>
+        <label class="opt"><input type="radio" name="q10" value="C"> C) No hay diferencia</label>
+        <label class="opt"><input type="radio" name="q10" value="D"> D) El straight-through usa fibra</label>
+        <div class="explanation">El cable directo (straight-through) usa el mismo estandar en ambos extremos (T568B-T568B). El cruzado (crossover) usa T568A en un extremo y T568B en el otro, intercambiando los pares TX/RX.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>11. Para una camara IP 4K a 30fps, que categoria de cable UTP es la minima recomendada?</strong>
+        <label class="opt"><input type="radio" name="q11" value="A"> A) Cat5</label>
+        <label class="opt"><input type="radio" name="q11" value="B"> B) Cat5e</label>
+        <label class="opt"><input type="radio" name="q11" value="C"> C) Cat6</label>
+        <label class="opt"><input type="radio" name="q11" value="D"> D) Cat8</label>
+        <div class="explanation">Para camaras IP de alta resolucion como 4K (8MP), Cat6 es la minima recomendada por su soporte de 1Gbps estable y menor interferencia que Cat5e. Cat6a es ideal para futuras expansiones.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>12. ¿Que componente pasivo se utiliza para organizar las conexiones de cable en un rack?</strong>
+        <label class="opt"><input type="radio" name="q12" value="A"> A) Router</label>
+        <label class="opt"><input type="radio" name="q12" value="B"> B) Panel de parcheo (patch panel)</label>
+        <label class="opt"><input type="radio" name="q12" value="C"> C) Switch</label>
+        <label class="opt"><input type="radio" name="q12" value="D"> D) Modem</label>
+        <div class="explanation">El panel de parcheo es un dispositivo pasivo que organiza todas las conexiones de cable en un rack. Los cables permanentes (de la pared) se conectan al panel, y con cordones de parcheo se conectan al switch.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>13. ¿Que significan las siglas UTP?</strong>
+        <label class="opt"><input type="radio" name="q13" value="A"> A) Unshielded Twisted Pair (Par trenzado sin blindaje)</label>
+        <label class="opt"><input type="radio" name="q13" value="B"> B) Universal Telecommunication Protocol</label>
+        <label class="opt"><input type="radio" name="q13" value="C"> C) Unified Twisted Pair</label>
+        <label class="opt"><input type="radio" name="q13" value="D"> D) Ultra Transfer Protocol</label>
+        <div class="explanation">UTP significa Unshielded Twisted Pair: par trenzado sin blindaje. A diferencia del STP (Shielded Twisted Pair) que incluye malla metalica protectora contra interferencias electromagneticas.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>14. ¿Cuando se debe usar un cable crossover en lugar de uno directo?</strong>
+        <label class="opt"><input type="radio" name="q14" value="A"> A) Para conectar una PC a un switch</label>
+        <label class="opt"><input type="radio" name="q14" value="B"> B) Para conectar un switch a un router</label>
+        <label class="opt"><input type="radio" name="q14" value="C"> C) Para conectar un modem a un router</label>
+        <label class="opt"><input type="radio" name="q14" value="D"> D) Para conectar directamente dos PCs sin switch (hoy Auto-MDIX lo detecta)</label>
+        <div class="explanation">El cable crossover se usa para conectar dispositivos del mismo tipo directamente (PC-PC, switch-switch). Hoy, Auto-MDIX en la mayoria de dispositivos detecta automaticamente y ajusta los pines.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>15. ¿Que tipo de fibra optica se recomienda para conectar dos edificios separados por 300 metros?</strong>
+        <label class="opt"><input type="radio" name="q15" value="A"> A) UTP Cat6a</label>
+        <label class="opt"><input type="radio" name="q15" value="B"> B) Fibra monomodo</label>
+        <label class="opt"><input type="radio" name="q15" value="C"> C) Fibra multimodo OM4</label>
+        <label class="opt"><input type="radio" name="q15" value="D"> D) Coaxial RG-6</label>
+        <div class="explanation">Fibra multimodo OM4 soporta 10 Gbps hasta 400 metros, lo cual cubre perfectamente los 300m. La fibra monomodo es innecesariamente costosa para esta distancia. UTP no alcanza esta distancia.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>16. ¿Que es la atenuacion (Insertion Loss) en un cable de red?</strong>
+        <label class="opt"><input type="radio" name="q16" value="A"> A) La ganancia de senal a lo largo del cable</label>
+        <label class="opt"><input type="radio" name="q16" value="B"> B) La perdida de intensidad de la senal a medida que viaja por el cable</label>
+        <label class="opt"><input type="radio" name="q16" value="C"> C) La velocidad de propagacion</label>
+        <label class="opt"><input type="radio" name="q16" value="D"> D) El numero de pares activos</label>
+        <div class="explanation">La atenuacion (Insertion Loss) mide cuanta senal se pierde a lo largo del cable. Se mide en dB. Un valor menor es mejor. Maximo permitido para Cat6 a 100m: 24.0 dB a 250 MHz.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>17. ¿Que estandar IEEE define el Power over Ethernet basico (PoE)?</strong>
+        <label class="opt"><input type="radio" name="q17" value="A"> A) IEEE 802.3af</label>
+        <label class="opt"><input type="radio" name="q17" value="B"> B) IEEE 802.11n</label>
+        <label class="opt"><input type="radio" name="q17" value="C"> C) IEEE 802.1Q</label>
+        <label class="opt"><input type="radio" name="q17" value="D"> D) IEEE 802.3u</label>
+        <div class="explanation">IEEE 802.3af es el estandar original de PoE que entrega hasta 15.4W por puerto sobre pares de datos. 802.3at (PoE+) entrega hasta 30W. 802.3bt (4PPoE) hasta 90W.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>18. ¿Que longitud de cable permanente se recomienda como limite en una instalacion estructurada?</strong>
+        <label class="opt"><input type="radio" name="q18" value="A"> A) 50 metros</label>
+        <label class="opt"><input type="radio" name="q18" value="B"> B) 75 metros</label>
+        <label class="opt"><input type="radio" name="q18" value="C"> C) 100 metros</label>
+        <label class="opt"><input type="radio" name="q18" value="D"> D) 90 metros (con 10m de parcheos = 100m total)</label>
+        <div class="explanation">El estándar TIA/EIA-568 establece un maximo de 90 metros para el cable permanente (instalado en la pared) mas 10 metros de cordones de parcheo en los extremos, totalizando 100 metros.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>19. ¿Que tipo de conector de fibra optica es el mas comun en paneles de parcheo actuales?</strong>
+        <label class="opt"><input type="radio" name="q19" value="A"> A) Conector ST (bayoneta)</label>
+        <label class="opt"><input type="radio" name="q19" value="B"> B) Conector LC (small form factor con candado)</label>
+        <label class="opt"><input type="radio" name="q19" value="C"> C) Conector SC (push-pull cuadrado)</label>
+        <label class="opt"><input type="radio" name="q19" value="D"> D) Conector MTRJ</label>
+        <div class="explanation">El conector LC (Lucent Connector) es el mas utilizado en instalaciones actuales por su tamano compacto que permite mayor densidad en paneles de parcheo (el doble que SC). Tiene un mecanismo de candado que previene desconexiones accidentales.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>20. En un sistema CCTV IP con 8 camaras de 2MP cada una a 15fps, cual es el ancho de banda total de video en la red?</strong>
+        <label class="opt"><input type="radio" name="q20" value="A"> A) 8 Mbps</label>
+        <label class="opt"><input type="radio" name="q20" value="B"> B) 16 Mbps</label>
+        <label class="opt"><input type="radio" name="q20" value="C"> C) Aproximadamente 32-40 Mbps (con compresion H.264/H.265)</label>
+        <label class="opt"><input type="radio" name="q20" value="D"> D) 100 Mbps</label>
+        <div class="explanation">Una camara de 2MP (1080p) a 15fps con H.264 genera ~4-5 Mbps. 8 camaras x 5Mbps = ~40 Mbps. Con H.265 se reduce a ~2-2.5Mbps por camara = ~20Mbps total. Cat5e soporta 1 Gbps, suficiente para este escenario.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_02/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_04/index.html">Siguiente</a>
+    </div>
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

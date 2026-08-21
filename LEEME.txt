@@ -1,0 +1,16 @@
+CTP - Redes Informáticas y Videovigilancia
+=========================================
+Contenido:
+- Portal principal index.html
+- 19 aplicaciones/temas independientes
+- Diseño responsive y offline
+- Logo CTP incluido
+- Casos prácticos resueltos
+- Cuestionarios autocorregibles
+
+USO:
+1. Descomprima el archivo ZIP.
+2. Abra index.html en Chrome, Edge o Firefox.
+3. Navegue por los 19 temas.
+
+Instructor: Ing. Gunar Castro Iñigo

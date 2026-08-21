@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 19 - Proyecto final: instalacion de red y videovigilancia</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header><div class="nav">
+  <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+  <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+  <div class="spacer"></div>
+  <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="chips"><span class="chip">Tema 19/19</span><span class="chip">3 h 00 min</span><span class="chip">Integrador</span></div>
+  <h1>Proyecto final: instalacion de red y videovigilancia</h1>
+  <p>Proyecto capstone que integra los 18 temas anteriores. Planifica, ejecuta y documenta una instalacion completa de red informatica y videovigilancia para un edificio real.</p>
+</div></section>
+
+<main><div class="wrap"><div class="grid">
+
+<section class="card span-8">
+  <h2>Proposito de aprendizaje</h2>
+  <p>Al finalizar, el estudiante podra <b>integrar todos los conocimientos adquiridos en 18 temas</b> para planificar, ejecutar, probar y documentar una instalacion completa de red y videovigilancia, presentando el proyecto al cliente con todos los respaldos tecnicos.</p>
+  <div class="callout"><b>Meta:</b> entregar un sistema de red y CCTV funcionando, documentado y listo para operar, con plan de mantenimiento y capacitacion al cliente.</div>
+</section>
+
+<aside class="card span-4">
+  <h3>Distribucion sugerida</h3>
+  <p>60 min planificacion<br>90 min ejecucion<br>30 min pruebas<br>30 min documentacion<br>30 min presentacion</p>
+</aside>
+
+<section class="card span-12">
+  <h2>Contenido del tema</h2>
+  <div class="tabs" data-tabs="tab-container">
+    <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+    <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+    <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+    <button class="tab-btn" data-tab="tab-practice">Practica</button>
+  </div>
+  <div id="tab-container">
+
+    <div id="tab-concepts" class="tab-content active">
+      <h3>Integracion de los 18 temas</h3>
+      <p>Este proyecto capstone demuestra la competencia integral del estudiante. Cada fase del proyecto corresponde a los temas previos del curso:</p>
+
+      <table class="info-table">
+        <thead><tr><th>Fase</th><th>Temas integrados</th><th>Actividad clave</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Planificacion</b></td><td>Tema 18 (Diseno)</td><td>Levantamiento, plano, presupuesto, cronograma</td></tr>
+          <tr><td><b>2. Red base</b></td><td>Temas 1-5 (Redes)</td><td>IPs, subredes, cableado, switch, router</td></tr>
+          <tr><td><b>3. Red CCTV</b></td><td>Temas 6-10 (CCTV + Red)</td><td>Topologia, VLAN, PoE, protocolos</td></tr>
+          <tr><td><b>4. Infraestructura</b></td><td>Temas 11-15 (Instalacion)</td><td>Cableado, canaletas, conexiones, PoE</td></tr>
+          <tr><td><b>5. Configuracion</b></td><td>Temas 16-17 (NVR + Remoto)</td><td>NVR, grabacion, usuarios, acceso remoto</td></tr>
+          <tr><td><b>6. Pruebas</b></td><td>Todos los temas</td><td>Verificacion de cada componente</td></tr>
+          <tr><td><b>7. Documentacion</b></td><td>Tema 18</td><td>As-built, manual, capacitacion</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Fase 1: Planificacion del proyecto</h3>
+      <ol class="steps">
+        <li><b>Alcance:</b> definir que cubre el proyecto (red de datos, CCTV, accesos, alarming). Dejar por escrito que NO cubre.</li>
+        <li><b>Cronograma:</b> dividir en fases con fechas: diseo (2 dias), adquisicion (1 semana), instalacion (3 dias), pruebas (1 dia), capacitacion (medio dia).</li>
+        <li><b>Recursos:</b> listar personal, herramientas, materiales y equipos necesarios con cantidades.</li>
+        <li><b>Presupuesto:</b> desglose de costos por rubro (material, mano de obra, imprevistos 10%).</li>
+        <li><b>Riesgos:</b> identificar posibles problemas (retraso de materiales, accesso restringido, fallas de equipo) y planes de mitigacion.</li>
+      </ol>
+
+      <h3>Fase 2: Red base (Temas 1-5)</h3>
+      <div class="compare-grid">
+        <div class="compare-card pro"><h4>Infraestructura de red</h4><ul><li>Cableado estructurado Cat6 TIA-568</li><li>Switch gestionable con VLAN</li><li>Router con DHCP, DNS, firewall</li><li>IPs fijas para servidores y NVR</li><li>Direccionamiento: 192.168.1.0/24</li></ul></div>
+        <div class="compare-card"><h4>Configuracion logica</h4><ul><li>VLAN 10: Datos corporativos</li><li>VLAN 100: CCTV (aislada)</li><li>VLAN 20: Invitados</li><li>DHCP reservas para equipos criticos</li><li>DNS local o Google (8.8.8.8)</li></ul></div>
+      </div>
+
+      <h3>Fase 3: Infraestructura CCTV (Temas 6-15)</h3>
+      <ul class="steps">
+        <li><b>Diseno (Tema 18):</b> plano con ubicacion de camaras, NVR, switch PoE. Verificar cobertura sin espacios ciegos.</li>
+        <li><b>Tipos de camara (Tema 6-7):</b> bullet para exterior/entrada, dome para interior, PTZ para perimeter.</li>
+        <li><b>Red CCTV (Tema 8-10):</b> VLAN 100 dedicada, IP range 192.168.100.0/24, IPs fijas para cada camara.</li>
+        <li><b>PoE (Tema 15):</b> switch PoE con suficiente budget watt (802.3af: 15.4W, 802.3at: 30W por puerto).</li>
+        <li><b>Cableado (Tema 11-12):</b> Cat6 UTP max 100m, canaletas, etiquetado, pruebas de continuidad.</li>
+        <li><b>Protocolos (Tema 9):</b> ONVIF para compatibilidad, RTSP para streaming, H.265+ para compresion.</li>
+      </ul>
+
+      <h3>Fase 4: Configuracion y puesta en marcha</h3>
+      <div class="callout callout-info"><b>Integracion de Temas 16-17:</b> configuracion del NVR y acceso remoto.</div>
+      <ol class="steps">
+        <li><b>NVR (Tema 16):</b> configurar idioma, zona UTC-5, NTP, contrasena admin, discos, RAID.</li>
+        <li><b>Camaras:</b> asignar IPs, verificar stream en vivo, configurar compresion H.265+.</li>
+        <li><b>Motion detection:</b> zonas de deteccion, sensibilidad, pre/post grabacion, alarmas.</li>
+        <li><b>Modo de grabacion:</b> continua 24/7 en accesos; por evento en oficinas; mixto en pasillos.</li>
+        <li><b>Almacenamiento:</b> calcular retencion 30 dias, verificar capacidad del RAID.</li>
+        <li><b>Usuarios (Tema 16):</b> crear admin, operador, visualizador. Probar permisos.</li>
+        <li><b>Acceso remoto (Tema 17):</b> configurar P2P + port forwarding + DDNS. Verificar desde movil.</li>
+        <li><b>Seguridad:</b> puertos no estandar, 2FA, firmware actualizado, contrasenas fuertes.</li>
+      </ol>
+
+      <h3>Fase 5: Pruebas y validacion</h3>
+      <table class="info-table">
+        <thead><tr><th>Prueba</th><th>Criterio de exito</th><th>Responsable</th></tr></thead>
+        <tbody>
+          <tr><td>Continuidad de cableado</td><td>Todos los cables pasan prueba de certificacion</td><td>Tecnico de cableado</td></tr>
+          <tr><td>Connectividad de red</td><td>Ping 0% perdida a todos los dispositivos</td><td>Tecnico de redes</td></tr>
+          <tr><td>Camaras en vivo</td><td>Todas las camaras muestran imagen clara</td><td>Tecnico CCTV</td></tr>
+          <tr><td>Grabacion</td><td>NVR grabando todas las camaras con timestamp</td><td>Tecnico CCTV</td></tr>
+          <tr><td>Motion detection</td><td>Alarmas se activan correctamente</td><td>Tecnico CCTV</td></tr>
+          <tr><td>Acceso remoto</td><td>Conexion desde movil y navegador</td><td>Tecnico de redes</td></tr>
+          <tr><td>Respaldo</td><td>Exportar clip de prueba a USB exitosamente</td><td>Tecnico CCTV</td></tr>
+          <tr><td>Almacenamiento</td><td>Retencion de 30 dias verificada</td><td>Tecnico CCTV</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Fase 6: Documentacion y entrega</h3>
+      <ol class="steps">
+        <li><b>Plano as-built:</b> plano final con ubicacion real de todos los componentes y rutas de cable.</li>
+        <li><b>Tabla de IP:</b> lista completa de IPs asignadas: camaras, NVR, switch, router, servidores.</li>
+        <li><b>Mapa de camaras:</b> tabla con ID, ubicacion, modelo, resolucion, IP, modo de grabacion.</li>
+        <li><b>Manual de operacion:</b> guia para el operador: como ver en vivo, reproducir, exportar, gestionar usuarios.</li>
+        <li><b>Plan de mantenimiento:</b> tareas mensuales (limpiar lentes, verificar discos), trimestrales (actualizar firmware), anuales (revisar cableado).</li>
+        <li><b>Garantia:</b> documentar plazos, cobertura y proceso de soporte.</li>
+      </ol>
+
+      <h3>Fase 7: Capacitacion al cliente</h3>
+      <div class="callout callout-success"><b>Contenido de capacitacion:</b></div>
+      <ul>
+        <li>Operacion basica: encender monitor, cambiar vista, reproducir grabaciones.</li>
+        <li>Gestion de usuarios: crear, modificar, eliminar cuentas.</li>
+        <li>Exportacion de evidencia: como guardar clips para investigaciones.</li>
+        <li>Acceso remoto: usar la app movil en el celular.</li>
+        <li>Solucion de problemas basicos: camara sin imagen, NVR no graba, acceso remoto falla.</li>
+        <li>Protocolo de reporte: a quien llamar cuando hay un problema mayor.</li>
+      </ul>
+    </div>
+
+    <div id="tab-diagram" class="tab-content">
+      <h3>Arquitectura integrada: Red + CCTV</h3>
+      <div class="diagram-box">
+        <svg class="svg-diagram" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g19" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6a1b9a;stop-opacity:0.08"/><stop offset="100%" style="stop-color:#2e7d32;stop-opacity:0.06"/></linearGradient>
+            <marker id="aB19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+            <marker id="aG19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker>
+            <marker id="aP19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a1b9a"/></marker>
+          </defs>
+          <rect width="700" height="440" fill="url(#g19)" rx="14"/>
+          <!-- Internet -->
+          <g transform="translate(280,10)"><rect width="140" height="40" rx="20" fill="#e3f2fd" stroke="#42a5f5" stroke-width="2"/><text x="70" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#1565c0">Internet / ISP</text></g>
+          <!-- Router -->
+          <g transform="translate(280,70)"><rect width="140" height="55" rx="10" fill="#fff" stroke="#ef6c00" stroke-width="2.5"/><text x="70" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="#e65100">Router Principal</text><text x="70" y="32" text-anchor="middle" font-size="8" fill="#607d8b">NAT / DHCP / Firewall</text><text x="70" y="44" text-anchor="middle" font-size="8" fill="#607d8b">VPN / DDNS</text></g>
+          <line x1="350" y1="50" x2="350" y2="70" stroke="#42a5f5" stroke-width="2"/>
+          <!-- Switch principal -->
+          <g transform="translate(280,145)"><rect width="140" height="50" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="70" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="#1b5e20">Switch Gestionable</text><text x="70" y="33" text-anchor="middle" font-size="8" fill="#607d8b">24 puertos / VLANs</text><text x="70" y="44" text-anchor="middle" font-size="8" fill="#2e7d32">VLAN 10 + VLAN 100</text></g>
+          <line x1="350" y1="125" x2="350" y2="145" stroke="#2e7d32" stroke-width="2"/>
+          <!-- VLAN labels -->
+          <text x="130" y="175" text-anchor="middle" font-size="9" font-weight="bold" fill="#1565c0">VLAN 10: Datos</text>
+          <text x="570" y="175" text-anchor="middle" font-size="9" font-weight="bold" fill="#6a1b9a">VLAN 100: CCTV</text>
+          <!-- VLAN Datos left -->
+          <g transform="translate(20,210)"><rect width="120" height="45" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" font-size="9" font-weight="bold" fill="#0d1b3e">PC oficina 1</text><text x="60" y="33" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.10</text></g>
+          <g transform="translate(160,210)"><rect width="120" height="45" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" font-size="9" font-weight="bold" fill="#0d1b3e">PC oficina 2</text><text x="60" y="33" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.11</text></g>
+          <g transform="translate(90,270)"><rect width="120" height="45" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" font-size="9" font-weight="bold" fill="#0d1b3e">Impresora</text><text x="60" y="33" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.20</text></g>
+          <line x1="250" y1="195" x2="80" y2="210" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="320" y1="195" x2="220" y2="210" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="320" y1="195" x2="150" y2="270" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- VLAN CCTV right -->
+          <g transform="translate(420,210)"><rect width="120" height="45" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" font-size="9" font-weight="bold" fill="#6a1b9a">NVR 16CH</text><text x="60" y="33" text-anchor="middle" font-size="8" fill="#607d8b">192.168.100.10</text></g>
+          <g transform="translate(560,210)"><rect width="120" height="45" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" font-size="9" font-weight="bold" fill="#6a1b9a">Switch PoE</text><text x="60" y="33" text-anchor="middle" font-size="8" fill="#607d8b">192.168.100.1</text></g>
+          <line x1="400" y1="195" x2="480" y2="210" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="420" y1="195" x2="620" y2="210" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Camaras -->
+          <g transform="translate(420,280)"><rect width="80" height="35" rx="6" fill="#fce4ec" stroke="#c62828" stroke-width="1"/><text x="40" y="15" text-anchor="middle" font-size="8" font-weight="bold" fill="#c62828">CAM-001</text><text x="40" y="28" text-anchor="middle" font-size="7" fill="#607d8b">.100.101</text></g>
+          <g transform="translate(510,280)"><rect width="80" height="35" rx="6" fill="#fce4ec" stroke="#c62828" stroke-width="1"/><text x="40" y="15" text-anchor="middle" font-size="8" font-weight="bold" fill="#c62828">CAM-002</text><text x="40" y="28" text-anchor="middle" font-size="7" fill="#607d8b">.100.102</text></g>
+          <g transform="translate(600,280)"><rect width="80" height="35" rx="6" fill="#fce4ec" stroke="#c62828" stroke-width="1"/><text x="40" y="15" text-anchor="middle" font-size="8" font-weight="bold" fill="#c62828">CAM-003</text><text x="40" y="28" text-anchor="middle" font-size="7" fill="#607d8b">.100.103</text></g>
+          <line x1="460" y1="255" x2="460" y2="280" stroke="#c62828" stroke-width="1"/>
+          <line x1="560" y1="255" x2="550" y2="280" stroke="#c62828" stroke-width="1"/>
+          <line x1="620" y1="255" x2="640" y2="280" stroke="#c62828" stroke-width="1"/>
+          <!-- Monitor -->
+          <g transform="translate(420,340)"><rect width="100" height="35" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/><text x="50" y="15" text-anchor="middle" font-size="8" font-weight="bold" fill="#00695c">Monitor CCTV</text><text x="50" y="28" text-anchor="middle" font-size="7" fill="#607d8b">HDMI desde NVR</text></g>
+          <line x1="480" y1="255" x2="470" y2="340" stroke="#00695c" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <!-- App movil -->
+          <g transform="translate(560,340)"><rect width="120" height="35" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/><text x="60" y="15" text-anchor="middle" font-size="8" font-weight="bold" fill="#e65100">App Movil Remota</text><text x="60" y="28" text-anchor="middle" font-size="7" fill="#607d8b">P2P / DDNS</text></g>
+          <line x1="640" y1="50" x2="640" y2="340" stroke="#ef6c00" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.5"/>
+          <!-- Legend -->
+          <g transform="translate(20,395)">
+            <rect x="0" y="0" width="660" height="35" rx="8" fill="#f0f4f8" stroke="#e0e7ee"/>
+            <line x1="20" y1="17" x2="50" y2="17" stroke="#1565c0" stroke-width="2"/><text x="55" y="21" font-size="8" fill="#37474f">VLAN Datos</text>
+            <line x1="140" y1="17" x2="170" y2="17" stroke="#6a1b9a" stroke-width="2"/><text x="175" y="21" font-size="8" fill="#37474f">VLAN CCTV</text>
+            <line x1="270" y1="17" x2="300" y2="17" stroke="#c62828" stroke-width="2"/><text x="305" y="21" font-size="8" fill="#37474f">Camaras</text>
+            <line x1="380" y1="17" x2="410" y2="17" stroke="#ef6c00" stroke-width="1.5" stroke-dasharray="5,3"/><text x="415" y="21" font-size="8" fill="#37474f">Acceso remoto</text>
+            <rect x="530" y="10" width="12" height="12" rx="3" fill="#e3f2fd" stroke="#1565c0"/><text x="548" y="21" font-size="8" fill="#37474f">PC</text>
+            <rect x="590" y="10" width="12" height="12" rx="3" fill="#f3e5f5" stroke="#6a1b9a"/><text x="608" y="21" font-size="8" fill="#37474f">CCTV</text>
+          </g>
+        </svg>
+      </div>
+      <p style="color:var(--muted);margin-top:12px;text-align:center">Arquitectura integrada: red corporativa (VLAN 10) y CCTV (VLAN 100) con acceso remoto.</p>
+    </div>
+
+    <div id="tab-examples" class="tab-content">
+      <h3>Ejemplo 1: Cronograma de proyecto (5 dias)</h3>
+      <table class="info-table">
+        <thead><tr><th>Dia</th><th>Fase</th><th>Actividades</th><th>Entregable</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dia 1</b></td><td>Planificacion</td><td>Levantamiento, plano, presupuesto, compra de materiales</td><td>Documento de diseno</td></tr>
+          <tr><td><b>Dia 2</b></td><td>Cableado</td><td>Instalar canaletas, tirar cable Cat6, certificar</td><td>Cableado certificado</td></tr>
+          <tr><td><b>Dia 3</b></td><td>Equipos</td><td>Montar camaras, switch PoE, NVR, monitor</td><td>Equipos instalados</td></tr>
+          <tr><td><b>Dia 4</b></td><td>Configuracion</td><td>IPs, VLANs, NVR, motion, grabacion, usuarios</td><td>Sistema funcionando</td></tr>
+          <tr><td><b>Dia 5</b></td><td>Pruebas y entrega</td><td>Pruebas completas, documentacion, capacitacion</td><td>Proyecto entregado</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Ejemplo 2: Tabla de asignacion IP CCTV</h3>
+      <table class="info-table">
+        <thead><tr><th>Equipo</th><th>IP Asignada</th><th>Mascara</th><th>Gateway</th><th>Notas</th></tr></thead>
+        <tbody>
+          <tr><td>Switch CCTV</td><td>192.168.100.1</td><td>/24</td><td>-</td><td>VLAN 100管理</td></tr>
+          <tr><td>NVR</td><td>192.168.100.10</td><td>/24</td><td>192.168.100.1</td><td>DHCP reserva</td></tr>
+          <tr><td>CAM-001 Entrada</td><td>192.168.100.101</td><td>/24</td><td>192.168.100.1</td><td>Bullet 4MP</td></tr>
+          <tr><td>CAM-002 Parking</td><td>192.168.100.102</td><td>/24</td><td>192.168.100.1</td><td>Bullet 4MP IR</td></tr>
+          <tr><td>CAM-003 Almacen</td><td>192.168.100.103</td><td>/24</td><td>192.168.100.1</td><td>Dome IK10</td></tr>
+          <tr><td>CAM-004 Pasillo</td><td>192.168.100.104</td><td>/24</td><td>192.168.100.1</td><td>Dome 2MP</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Ejemplo 3: Lista de verificacion (checklist)</h3>
+      <div class="callout"><b>Antes de entregar al cliente, verificar:</b></div>
+      <ul class="steps">
+        <li>Todas las camaras muestran imagen en vivo (sin puntos muertos).</li>
+        <li>NVR graba 24/7 con timestamp correcto (sincronizado NTP).</li>
+        <li>Motion detection activo y generando alarmas.</li>
+        <li>Almacenamiento suficiente para 30 dias verificado.</li>
+        <li>Usuarios creados con permisos correctos (admin, operador, visualizador).</li>
+        <li>Acceso remoto funciona via app movil (P2P) y navegador (DDNS).</li>
+        <li>Respaldo de configuracion exportado a USB.</li>
+        <li>Firmware del NVR actualizado a la ultima version estable.</li>
+        <li>Plano as-built impreso y copia digital entregada.</li>
+        <li>Capacitacion al operador completada (firmar acta).</li>
+      </ul>
+    </div>
+
+    <div id="tab-practice" class="tab-content">
+      <h3>Practica: Proyecto integrador completo</h3>
+      <div class="callout callout-info"><b>Objetivo final:</b> entregar un sistema de red y CCTV funcionando para un edificio de 2 pisos con 12 camaras, documentado y con capacitacion al cliente.</div>
+      <h4>Requisitos del proyecto</h4>
+      <ul>
+        <li>Edificio de 2 pisos: recepcion, 4 oficinas, almacen, sala servidores, estacionamiento 10 autos.</li>
+        <li>12 camaras: 4 bullet (entradas + parking), 6 dome (interior), 1 dome IK10 (almacen), 1 PTZ (perimeter).</li>
+        <li>Red: 1 router, 1 switch gestionable 24 puertos, 1 switch PoE 16 puertos.</li>
+        <li>NVR: 16 canales, 2 discos 4TB RAID 1. Retencion 30 dias.</li>
+        <li>Acceso remoto: P2P + port forwarding + DDNS.</li>
+        <li>Documentacion completa: plano, tabla IP, manual, plan de mantenimiento.</li>
+      </ul>
+      <h4>Fases de ejecucion</h4>
+      <ol class="steps">
+        <li><b>Diseno (Temas 18):</b> crear plano con 12 camaras, verificar cobertura, calcular presupuesto.</li>
+        <li><b>Red (Temas 1-5):</b> cablear Cat6, configurar router (DHCP, DNS, firewall), switch (VLANs).</li>
+        <li><b>CCTV (Temas 6-15):</b> montar camaras, cablear a sala servidores, conectar PoE.</li>
+        <li><b>NVR (Tema 16):</b> configurar, formatear discos RAID 1, asignar IPs a camaras.</li>
+        <li><b>Grabacion (Tema 16):</b> H.265+, motion detection, modo mixto, usuarios.</li>
+        <li><b>Remoto (Tema 17):</b> P2P, port forwarding, DDNS, app movil.</li>
+        <li><b>Pruebas:</b> verificar cada item del checklist anterior.</li>
+        <li><b>Documentacion:</b> plano as-built, tabla IP, manual de operacion.</li>
+        <li><b>Capacitacion:</b> entrenar al operador y firmar acta de entrega.</li>
+      </ol>
+      <div class="callout callout-success"><b>Criterio de exito:</b> sistema funcionando con 12 camaras grabando, acceso remoto operativo, documentacion completa y cliente capacitado.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="card span-12">
+  <div class="case-box">
+    <div class="case-header">Caso Practico Resuelto: Proyecto Completo</div>
+    <div class="case-body">
+      <h4>Proyecto: Seguridad integral para clinica medica</h4>
+      <p><b>Cliente:</b> clinica de 3 pisos con recepcion, 12 consultorios, sala de emergencias, farmacia, estacionamiento.</p>
+      <h4>Alcance entregado</h4>
+      <ol>
+        <li><b>Red:</b> red corporativa (VLAN 10) + red CCTV (VLAN 100) segregadas. 2 switches gestionables.</li>
+        <li><b>CCTV:</b> 24 camaras (10 dome 4MP interior, 8 bullet 4MP IR exterior, 4 dome IK10 farmacia/emergencia, 2 PTZ perimeter).</li>
+        <li><b>NVR:</b> 2 unidades de 16CH con RAID 5. Total 32TB utiles. Retencion 45 dias.</li>
+        <li><b>Acceso:</b> P2P para gerencia, port forwarding con VPN para oficina central.</li>
+        <li><b>Seguridad:</b> puertos custom, 2FA en Hik-Connect, firmware actualizado, logs de acceso.</li>
+        <li><b>Documentacion:</b> plano as-built, tabla IP (48 dispositivos), manual 20 paginas, plan de mantenimiento.</li>
+        <li><b>Capacitacion:</b> 4 horas con equipo de seguridad. Acta firmada.</li>
+      </ol>
+      <h4>Presupuesto final: USD 14.200</h4>
+      <div class="callout"><b>Leccion:</b> la integracion exitosa de red y CCTV requiere planificacion rigurosa, ejecucion metodica, pruebas exhaustivas y documentacion completa. El proyecto no termina cuando la ultima camara funciona, sino cuando el cliente puede operar el sistema de forma independiente.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card span-12">
+  <h2>Reto del estudiante</h2>
+  <p>Completa el proyecto integrador para un edificio asignado por el instructor. Documenta todas las fases (diseno, instalacion, configuracion, pruebas, entrega) y presenta los resultados finales incluyendo el plano as-built, la tabla de IP, el manual de operacion y el plan de mantenimiento. Este proyecto representa tu competencia profesional como tecnico en redes y videovigilancia.</p>
+</section>
+
+<section class="card span-12 quiz-section" id="quiz">
+  <h2>Cuestionario de aprendizaje (20 preguntas - Revision integral)</h2>
+  <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+  <div class="progress-bar"><span></span></div>
+
+  <div class="quiz-q" data-answer="b"><strong>1. Cual es la diferencia principal entre un DVR y un NVR?</strong><label class="opt"><input type="radio" name="q1" value="a"> A) El DVR graba audio y el NVR no</label><label class="opt"><input type="radio" name="q1" value="b"> B) El DVR procesa video analogico; el NVR recibe video digital via red IP</label><label class="opt"><input type="radio" name="q1" value="c"> C) El NVR es mas pequeno que el DVR</label><label class="opt"><input type="radio" name="q1" value="d"> D) No hay diferencia</label><div class="explanation">El DVR decodifica senales analogicas (BNC) mientras el NVR recibe streams digitales IP via red. El NVR ofrece mayor resolucion y flexibilidad.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>2. Que protocolo se usa para asignar IPs automaticamente en una red local?</strong><label class="opt"><input type="radio" name="q2" value="a"> A) DNS</label><label class="opt"><input type="radio" name="q2" value="b"> B) FTP</label><label class="opt"><input type="radio" name="q2" value="c"> C) DHCP</label><label class="opt"><input type="radio" name="q2" value="d"> D) SMTP</label><div class="explanation">DHCP asigna automaticamente IPs, mascaras, gateways y DNS a dispositivos en la red. DNS resuelve nombres, FTP transfiere archivos.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>3. Que tipo de cable se recomienda para CCTV IP moderno?</strong><label class="opt"><input type="radio" name="q3" value="a"> A) UTP Cat6</label><label class="opt"><input type="radio" name="q3" value="b"> B) Coaxial RG-59</label><label class="opt"><input type="radio" name="q3" value="c"> C) Fibra optica multimodo</label><label class="opt"><input type="radio" name="q3" value="d"> D) Cable telefónico par 2</label><div class="explanation">Cat6 soporta 1Gbps hasta 100m, suficiente para camaras IP 4MP+. Coaxial es para CCTV analogico.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>4. Que es PoE y por que es fundamental en CCTV?</strong><label class="opt"><input type="radio" name="q4" value="a"> A) Protocolo de Encriptacion</label><label class="opt"><input type="radio" name="q4" value="b"> B) Power over Ethernet es un tipo de cable</label><label class="opt"><input type="radio" name="q4" value="c"> C) Un sistema de grabacion</label><label class="opt"><input type="radio" name="q4" value="d"> D) Suministra electricidad y datos por el mismo cable, eliminando fuentes de poder</label><div class="explanation">PoE permite alimentar camaras IP por el mismo cable de red, simplificando la instalacion y reduciendo costos de cableado electrico.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>5. Que mascara de subred corresponde a 192.168.100.0/24?</strong><label class="opt"><input type="radio" name="q5" value="a"> A) 255.0.0.0</label><label class="opt"><input type="radio" name="q5" value="b"> B) 255.255.255.0</label><label class="opt"><input type="radio" name="q5" value="c"> C) 255.255.0.0</label><label class="opt"><input type="radio" name="q5" value="d"> D) 255.255.255.128</label><div class="explanation">/24 significa 24 bits de red = 255.255.255.0. Permite 254 IPs host en la subred (de .1 a .254).</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>6. Que estandar PoE entrega hasta 25.5W por puerto?</strong><label class="opt"><input type="radio" name="q6" value="a"> A) 802.3af</label><label class="opt"><input type="radio" name="q6" value="b"> B) 802.3at (PoE+)</label><label class="opt"><input type="radio" name="q6" value="c"> C) 802.3bt (PoE++)</label><label class="opt"><input type="radio" name="q6" value="d"> D) 802.3az</label><div class="explanation">802.3af entrega hasta 15.4W (12.95W en el dispositivo). 802.3at (PoE+) hasta 25.5W, y 802.3bt hasta 71W.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>7. Que compresion se recomienda para minimizar almacenamiento en CCTV IP?</strong><label class="opt"><input type="radio" name="q7" value="a"> A) MJPEG</label><label class="opt"><input type="radio" name="q7" value="b"> B) MPEG-4</label><label class="opt"><input type="radio" name="q7" value="c"> C) H.265+</label><label class="opt"><input type="radio" name="q7" value="d"> D) VP8</label><div class="explanation">H.265+ es la mas eficiente: reduce bitrate hasta 75% vs H.264 con calidad comparable. MJPEG consume 10x mas espacio.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>8. Para grabar 8 camaras a 2 Mbps por 30 dias continuos, se necesitan:</strong><label class="opt"><input type="radio" name="q8" value="a"> A) 1 TB</label><label class="opt"><input type="radio" name="q8" value="b"> B) 2 TB</label><label class="opt"><input type="radio" name="q8" value="c"> C) 10 TB</label><label class="opt"><input type="radio" name="q8" value="d"> D) 5.2 TB</label><div class="explanation">2x3600x24x30/8000x8 = 5.184 GB = 5.2 TB. Formula: bitrate x segundos_dia x dias / 8000 x canales.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>9. Que es una VLAN y por que se usa en CCTV?</strong><label class="opt"><input type="radio" name="q9" value="a"> A) Un tipo de disco</label><label class="opt"><input type="radio" name="q9" value="b"> B) Un protocolo de compresion</label><label class="opt"><input type="radio" name="q9" value="c"> C) Red logica aislada que separa trafico CCTV del corporativo por seguridad y rendimiento</label><label class="opt"><input type="radio" name="q9" value="d"> D) Un sistema operativo del NVR</label><div class="explanation">VLAN segmenta la red fisica en redes logicas separadas. La VLAN CCTV aislada evita que el trafico de video afecte la red de datos.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>10. Cual es el primer paso de seguridad al instalar un NVR nuevo?</strong><label class="opt"><input type="radio" name="q10" value="a"> A) Conectar a internet</label><label class="opt"><input type="radio" name="q10" value="b"> B) Cambiar la contrasena predeterminada del administrador</label><label class="opt"><input type="radio" name="q10" value="c"> C) Actualizar el firmware</label><label class="opt"><input type="radio" name="q10" value="d"> D) Formatear los discos</label><div class="explanation">Las credenciales por defecto son la vulnerabilidad #1. El cambio inmediato protege contra acceso no autorizado.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>11. Que tipo de camara es mas adecuada para una entrada con vandalismo?</strong><label class="opt"><input type="radio" name="q11" value="a"> A) Dome IK10 vandal-proof</label><label class="opt"><input type="radio" name="q11" value="b"> B) Dome de plastico</label><label class="opt"><input type="radio" name="q11" value="c"> C) Bullet sin proteccion</label><label class="opt"><input type="radio" name="q11" value="d"> D) Camara USB</label><div class="explanation">IK10 indica resistencia a 20 julios de impacto. La carcasa metalica resiste intentos de sabotaje.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>12. Que significa ONVIF en la seleccion de equipos CCTV?</strong><label class="opt"><input type="radio" name="q12" value="a"> A) Nombre de un fabricante chino</label><label class="opt"><input type="radio" name="q12" value="b"> B) Un tipo de compresion</label><label class="opt"><input type="radio" name="q12" value="c"> C) Estandar abierto que permite interoperabilidad entre marcas</label><label class="opt"><input type="radio" name="q12" value="d"> D) Un protocolo de internet</label><div class="explanation">ONVIF asegura que camaras de un fabricante funcionen con NVR de otro, dando flexibilidad en la seleccion de equipos.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>13. Para acceso remoto seguro, cual es la combinacion recomendada?</strong><label class="opt"><input type="radio" name="q13" value="a"> A) Solo port forwarding en puerto 80</label><label class="opt"><input type="radio" name="q13" value="b"> B) P2P sin contrasena</label><label class="opt"><input type="radio" name="q13" value="c"> C) Solo acceso local</label><label class="opt"><input type="radio" name="q13" value="d"> D) VPN + puertos no estandar + contrasena fuerte + 2FA</label><div class="explanation">La combinacion de VPN cifrada, puertos custom, contrasena robusta y autenticacion de dos factores ofrece maxima seguridad.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>14. Que es un espacio ciego en el diseno de videovigilancia?</strong><label class="opt"><input type="radio" name="q14" value="a"> A) Area sin cobertura de camaras que representa vulnerabilidad</label><label class="opt"><input type="radio" name="q14" value="b"> B) Una camara apagada temporalmente</label><label class="opt"><input type="radio" name="q14" value="c"> C) Un disco duro sin capacidad</label><label class="opt"><input type="radio" name="q14" value="d"> D) Un monitor con pantalla negra</label><div class="explanation">Los espacios ciegos son areas no cubiertas que deben eliminarse en la fase de diseno para garantizar seguridad total.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>15. Que documento describe los criterios de diseno y estandares de un proyecto CCTV?</strong><label class="opt"><input type="radio" name="q15" value="a"> A) La factura de compra</label><label class="opt"><input type="radio" name="q15" value="b"> B) La memoria tecnica</label><label class="opt"><input type="radio" name="q15" value="c"> C) El manual del NVR</label><label class="opt"><input type="radio" name="q15" value="d"> D) La garantia</label><div class="explanation">La memoria tecnica documenta el alcance, criterios tecnicos, estandares aplicados y justificacion de decisiones de diseno.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>16. Que protocolo permite que un NVR y camaras de diferentes marcas se comuniquen?</strong><label class="opt"><input type="radio" name="q16" value="a"> A) HTTP</label><label class="opt"><input type="radio" name="q16" value="b"> B) FTP</label><label class="opt"><input type="radio" name="q16" value="c"> C) SMTP</label><label class="opt"><input type="radio" name="q16" value="d"> D) ONVIF Profile S/T</label><div class="explanation">ONVIF Profile S maneja streaming y configuracion basica; Profile T agrega soporte H.265 y analitica avanzada.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>17. En RAID 1, si un disco falla:</strong><label class="opt"><input type="radio" name="q17" value="a"> A) Se pierden todas las grabaciones</label><label class="opt"><input type="radio" name="q17" value="b"> B) La grabacion se detiene</label><label class="opt"><input type="radio" name="q17" value="c"> C) La grabacion continua porque los datos estan duplicados en el segundo disco</label><label class="opt"><input type="radio" name="q17" value="d"> D) Se activa modo degradado con paridad</label><div class="explanation">RAID 1 es espejo: ambos discos tienen datos identicos. Si uno falla, el otro tiene toda la informacion.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>18. Que paso es esencial despues de instalar todas las camaras?</strong><label class="opt"><input type="radio" name="q18" value="a"> A) Verificar imagen en vivo en cada camara y ajustar angulo/enfoque</label><label class="opt"><input type="radio" name="q18" value="b"> B) Apagar el sistema</label><label class="opt"><input type="radio" name="q18" value="c"> C) Cambiar todas las IP a 192.168.1.1</label><label class="opt"><input type="radio" name="q18" value="d"> D) Formatear los discos</label><div class="explanation">Despues del montaje, se debe verificar visualmente cada camara, ajustar angulos, enfoque y verificar cobertura.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>19. Que es lo ultimo que se entrega al cliente en un proyecto CCTV?</strong><label class="opt"><input type="radio" name="q19" value="a"> A) Las camaras</label><label class="opt"><input type="radio" name="q19" value="b"> B) Documentacion completa y capacitacion firmada</label><label class="opt"><input type="radio" name="q19" value="c"> C) El NVR</label><label class="opt"><input type="radio" name="q19" value="d"> D) Los cables</label><div class="explanation">La entrega final incluye documentacion (plano as-built, tabla IP, manual) y capacitacion con acta firmada.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>20. Cual es el objetivo del proyecto capstone en este curso?</strong><label class="opt"><input type="radio" name="q20" value="a"> A) Aprender a usar un solo equipo</label><label class="opt"><input type="radio" name="q20" value="b"> B) Memorizar marcas comerciales</label><label class="opt"><input type="radio" name="q20" value="c"> C) Integrar todos los conocimientos de redes y CCTV en una instalacion profesional completa</label><label class="opt"><input type="radio" name="q20" value="d"> D) Solo hacer un examen teorico</label><div class="explanation">El capstone valida la competencia integral: desde el diseno de red hasta la entrega documentada de un sistema CCTV.</div></div>
+
+  <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+  <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+  <div id="result" class="quiz-score"></div>
+</section>
+
+<div class="card span-12 nav-bottom">
+  <a class="btn btn-outline" href="../tema_18/index.html">Anterior</a>
+  <a class="btn btn-primary" href="../index.html">Inicio</a>
+</div>
+
+</div></div></main>
+<footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+<button class="back-top" aria-label="Volver arriba">&#8593;</button>
+<script src="../assets/app.js"></script>
+</body></html>

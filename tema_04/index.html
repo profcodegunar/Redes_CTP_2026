@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 04 - Armado de Cables de Red UTP</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 04/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Armado de Cables de Red UTP</h1>
+    <p>Aprende a construir cables de red twisted pair siguiendo los estandares T568A y T568B, dominando el proceso de ponchado con herramientas especializadas y verificando la continuidad electrical con testers de red.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra identificar los estandares de cableado estructurado, seleccionar las herramientas adecuadas, ejecutar el proceso de ponchado de un conector RJ45 siguiendo la normativa T568B, y verificar la integridad del cable con un tester de continuidad.</p>
+      <div class="callout"><b>Meta:</b> Construir un cable de red UTP Cat5e funcional, patch cable recto de 1 metro, que pase las pruebas de continuidad y cruce en un tester de red.</div>
+    </section>
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>45 min - conceptos y demostracion<br>75 min - practica guiada<br>20 min - caso aplicado<br>10 min - evaluacion</p>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container-04">
+        <button class="tab-btn active" data-tab="tab-concepts-04">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram-04">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples-04">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice-04">Practica</button>
+      </div>
+      <div id="tab-container-04">
+
+        <div id="tab-concepts-04" class="tab-content active">
+          <div class="accordion">
+            <div class="accordion-item open">
+              <button class="accordion-header">
+                <span class="acc-icon">01</span>Cable UTP - Estructura y categorias
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Un cable UTP (Unshielded Twisted Pair) consta de 8 hilos de cobre aislados, organizados en 4 pares retorcidos. El retorcido reduce la interferencia electromagnetic par (crosstalk) y la interferencia externa.</p>
+                <table class="info-table">
+                  <thead><tr><th>Categoria</th><th>Ancho de banda</th><th>Distancia max</th><th>Uso comun</th></tr></thead>
+                  <tbody>
+                    <tr><td>Cat 5</td><td>100 MHz</td><td>100 m</td><td>Fast Ethernet (100 Mbps)</td></tr>
+                    <tr class="highlight"><td>Cat 5e</td><td>100 MHz</td><td>100 m</td><td>Gigabit Ethernet (1 Gbps) - estandar actual</td></tr>
+                    <tr><td>Cat 6</td><td>250 MHz</td><td>100 m (55 m Gigabit)</td><td>10 Gbps a corta distancia</td></tr>
+                    <tr><td>Cat 6a</td><td>500 MHz</td><td>100 m</td><td>10 Gbps completo</td></tr>
+                  </tbody>
+                </table>
+                <div class="tip-box tip-blue">
+                  <span class="tip-icon">TIP</span>
+                  <div>Para CCTV y redes basicas, Cat5e es suficiente. Para instalaciones nuevas con camaras IP de alta resolucion (4K), Cat6 ofrece mejor rendimiento futuro.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">02</span>Estndar T568A y T568B
+                <span class="arrow">&#9660;</span>
+              </button>
+              <button class="accordion-header">
+                <span class="acc-icon">02</span>Estándar T568A y T568B
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Los estandares T568A y T568B definen el orden de los colores de los 8 hilos en el conector RJ45. La diferencia es la posicion de los pares verde y naranja.</p>
+                <div class="compare-grid">
+                  <div class="compare-card">
+                    <h4>T568A (EIA/TIA-568-A)</h4>
+                    <ul>
+                      <li>Pin 1: Blanco-Verde</li>
+                      <li>Pin 2: Verde</li>
+                      <li>Pin 3: Blanco-Naranja</li>
+                      <li>Pin 4: Azul</li>
+                      <li>Pin 5: Blanco-Azul</li>
+                      <li>Pin 6: Naranja</li>
+                      <li>Pin 7: Blanco-Marron</li>
+                      <li>Pin 8: Marron</li>
+                    </ul>
+                  </div>
+                  <div class="compare-card pro">
+                    <h4>T568B (EIA/TIA-568-B) - MAS USADO</h4>
+                    <ul>
+                      <li>Pin 1: Blanco-Naranja</li>
+                      <li>Pin 2: Naranja</li>
+                      <li>Pin 3: Blanco-Verde</li>
+                      <li>Pin 4: Azul</li>
+                      <li>Pin 5: Blanco-Azul</li>
+                      <li>Pin 6: Verde</li>
+                      <li>Pin 7: Blanco-Marron</li>
+                      <li>Pin 8: Marron</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="callout-warning callout"><b>Importante:</b> T568B es el estandar mas utilizado en Americas y en la mayoria de instalaciones comerciales. Siempre use el mismo estandar en ambos extremos del cable para un cable recto (straight-through).</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">03</span>Cable recto vs cruzado
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p><b>Cable recto (straight-through):</b> Ambos extremos usan el mismo estandar (T568B-T568B). Se usa para conectar dispositivos diferentes: PC a switch, switch a router, camara IP a switch de red.</p>
+                <p><b>Cable cruzado (crossover):</b> Un extremo usa T568A y el otro T568B. Se usa para conectar dispositivos iguales: PC a PC, switch a switch (sin uplink), router a router.</p>
+                <div class="callout-info callout"><b>Nota moderna:</b> Los dispositivos actuales con auto-MDIX detectan automaticamente el tipo de cable y ajustan la transmision. Sin embargo, entender la diferencia es fundamental para la certificacion y el diagnostico de red.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">04</span>Herramientas necesarias
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <table class="info-table">
+                  <thead><tr><th>Herramienta</th><th>Funcion</th><th>Detalle</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Alicates ponchadores</b></td><td>Insertar el conector RJ45</td><td>Prensa el conector sobre los hilos y los contactos de cobre penetran el aislante</td></tr>
+                    <tr><td><b>Pelacables</b></td><td>Retirar la cubierta externa</td><td>Corta la chaqueta sin danar los hilos internos</td></tr>
+                    <tr><td><b>Tester de red</b></td><td>Verificar continuidad</td><td>Indica si cada pin esta conectado correctamente en ambos extremos</td></tr>
+                    <tr><td><b>Recortador</b></td><td>Cortar hilos al largo uniforme</td><td>Asegura que todos los hilos lleguen al fondo del conector</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">05</span>Errores comunes al ponchar
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <ul>
+                  <li><b>Orden de colores incorrecto:</b> El error mas frecuente. Siempre verifique el orden antes de insertar en el conector.</li>
+                  <li><b>Hilos no llegan al fondo:</b> Los hilos deben llegar hasta el frente del conector RJ45 para que los contactos los alcancen.</li>
+                  <li><b>Cubierta externa muy recortada:</b> La chaqueta debe entrar dentro del conector para que la pestaña la sujet.</li>
+                  <li><b>Hilos torcidos o cruzados:</b> Los hilos deben quedar paralelos y sin cruzarse al entrar al conector.</li>
+                  <li><b>Conector no bien prensado:</b> Si el alicate no cierra completamente, los contactos no haran buena conexion.</li>
+                  <li><b>Mas de 12 mm de hilos pelados:</b> Demasiado cable expuesto causa interferencia y perdida de par.</li>
+                </ul>
+                <div class="tip-box tip-red">
+                  <span class="tip-icon">!</span>
+                  <div>Un solo hilo mal conectado puede hacer que el cable no funcione. Siempre pruebe el cable con un tester despues de ponchar ambos extremos.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">06</span>Limitaciones de longitud
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>El estandar TIA/EIA-568 establece una distancia maxima de <b>100 metros</b> para cables UTP en redes Ethernet (100BASE-TX y 1000BASE-T). Esto incluye:</p>
+                <ul>
+                  <li><b>90 metros</b>: segmento horizontal (del patch panel al outlet)</li>
+                  <li><b>10 metros</b>: cables de parche (del equipo al outlet o del patch panel al switch)</li>
+                </ul>
+                <div class="callout-warning callout"><b>En CCTV:</b> Las camaras IP PoE distan mas de 100 m requieren repetidores, switches intermedios o el uso de fibra optica.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-diagram-04" class="tab-content">
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+              <!-- T568B Color Diagram -->
+              <text x="350" y="30" text-anchor="middle" font-size="18" font-weight="800" fill="#0d1b3e">Estandar T568B - Orden de Colores RJ45</text>
+
+              <!-- Connector outline -->
+              <rect x="120" y="55" width="200" height="120" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <rect x="170" y="45" width="100" height="15" rx="4" fill="#90a4ae" stroke="#607d8b" stroke-width="1"/>
+              <text x="220" y="57" text-anchor="middle" font-size="8" fill="white" font-weight="700">RJ45 - vista frontal</text>
+
+              <!-- Pin slots with colors -->
+              <!-- T568B order -->
+              <rect x="132" y="70" width="16" height="30" rx="3" fill="#ffffff" stroke="#e65100" stroke-width="1.5"/>
+              <rect x="132" y="70" width="16" height="15" rx="3" fill="#e65100"/>
+              <text x="140" y="116" text-anchor="middle" font-size="7" fill="#37474f">1</text>
+
+              <rect x="154" y="70" width="16" height="30" rx="3" fill="#e65100"/>
+              <text x="162" y="116" text-anchor="middle" font-size="7" fill="#37474f">2</text>
+
+              <rect x="176" y="70" width="16" height="30" rx="3" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+              <rect x="176" y="70" width="16" height="15" rx="3" fill="#2e7d32"/>
+              <text x="184" y="116" text-anchor="middle" font-size="7" fill="#37474f">3</text>
+
+              <rect x="198" y="70" width="16" height="30" rx="3" fill="#1565c0"/>
+              <text x="206" y="116" text-anchor="middle" font-size="7" fill="#37474f">4</text>
+
+              <rect x="220" y="70" width="16" height="30" rx="3" fill="#ffffff" stroke="#1565c0" stroke-width="1.5"/>
+              <rect x="220" y="70" width="16" height="15" rx="3" fill="#1565c0"/>
+              <text x="228" y="116" text-anchor="middle" font-size="7" fill="#37474f">5</text>
+
+              <rect x="242" y="70" width="16" height="30" rx="3" fill="#2e7d32"/>
+              <text x="250" y="116" text-anchor="middle" font-size="7" fill="#37474f">6</text>
+
+              <rect x="264" y="70" width="16" height="30" rx="3" fill="#ffffff" stroke="#795548" stroke-width="1.5"/>
+              <rect x="264" y="70" width="16" height="15" rx="3" fill="#795548"/>
+              <text x="272" y="116" text-anchor="middle" font-size="7" fill="#37474f">7</text>
+
+              <rect x="286" y="70" width="16" height="30" rx="3" fill="#795548"/>
+              <text x="294" y="116" text-anchor="middle" font-size="7" fill="#37474f">8</text>
+
+              <!-- Pin number label -->
+              <text x="220" y="145" text-anchor="middle" font-size="9" fill="#607d8b">Pines 1 - 8 (vista con pestana arriba)</text>
+
+              <!-- Color legend -->
+              <text x="380" y="70" font-size="12" font-weight="700" fill="#0d1b3e">Leyenda de colores:</text>
+              <rect x="380" y="80" width="14" height="14" rx="2" fill="#e65100"/>
+              <text x="400" y="92" font-size="10" fill="#37474f">Naranja</text>
+              <rect x="490" y="80" width="14" height="14" rx="2" fill="#ffffff" stroke="#e65100" stroke-width="1.5"/>
+              <text x="510" y="92" font-size="10" fill="#37474f">Blanco-Naranja</text>
+
+              <rect x="380" y="100" width="14" height="14" rx="2" fill="#2e7d32"/>
+              <text x="400" y="112" font-size="10" fill="#37474f">Verde</text>
+              <rect x="490" y="100" width="14" height="14" rx="2" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="510" y="112" font-size="10" fill="#37474f">Blanco-Verde</text>
+
+              <rect x="380" y="120" width="14" height="14" rx="2" fill="#1565c0"/>
+              <text x="400" y="132" font-size="10" fill="#37474f">Azul</text>
+              <rect x="490" y="120" width="14" height="14" rx="2" fill="#ffffff" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="510" y="132" font-size="10" fill="#37474f">Blanco-Azul</text>
+
+              <rect x="380" y="140" width="14" height="14" rx="2" fill="#795548"/>
+              <text x="400" y="152" font-size="10" fill="#37474f">Marron</text>
+              <rect x="490" y="140" width="14" height="14" rx="2" fill="#ffffff" stroke="#795548" stroke-width="1.5"/>
+              <text x="510" y="152" font-size="10" fill="#37474f">Blanco-Marron</text>
+
+              <!-- Comparison T568A vs T568B -->
+              <rect x="50" y="190" width="600" height="1" fill="#e0e7ee"/>
+              <text x="350" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#0d1b3e">Comparacion de Estndares</text>
+
+              <!-- T568A box -->
+              <rect x="80" y="240" width="250" height="160" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="205" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="#6a1b9a">T568A</text>
+              <text x="95" y="288" font-size="9" fill="#37474f">1 - Blanco-Verde</text>
+              <text x="95" y="302" font-size="9" fill="#37474f">2 - Verde</text>
+              <text x="95" y="316" font-size="9" fill="#37474f">3 - Blanco-Naranja</text>
+              <text x="95" y="330" font-size="9" fill="#37474f">4 - Azul</text>
+              <text x="95" y="344" font-size="9" fill="#37474f">5 - Blanco-Azul</text>
+              <text x="95" y="358" font-size="9" fill="#37474f">6 - Naranja</text>
+              <text x="95" y="372" font-size="9" fill="#37474f">7 - Blanco-Marron</text>
+              <text x="95" y="386" font-size="9" fill="#37474f">8 - Marron</text>
+
+              <!-- T568B box -->
+              <rect x="370" y="240" width="250" height="160" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="495" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">T568B (Estandar recomendado)</text>
+              <text x="385" y="288" font-size="9" fill="#37474f">1 - Blanco-Naranja</text>
+              <text x="385" y="302" font-size="9" fill="#37474f">2 - Naranja</text>
+              <text x="385" y="316" font-size="9" fill="#37474f">3 - Blanco-Verde</text>
+              <text x="385" y="330" font-size="9" fill="#37474f">4 - Azul</text>
+              <text x="385" y="344" font-size="9" fill="#37474f">5 - Blanco-Azul</text>
+              <text x="385" y="358" font-size="9" fill="#37474f">6 - Verde</text>
+              <text x="385" y="372" font-size="9" fill="#37474f">7 - Blanco-Marron</text>
+              <text x="385" y="386" font-size="9" fill="#37474f">8 - Marron</text>
+
+              <!-- Arrow showing difference -->
+              <text x="335" y="310" font-size="18" fill="#ef6c00" font-weight="800">&lt;=&gt;</text>
+              <text x="335" y="330" text-anchor="middle" font-size="8" fill="#ef6c00">Pines 1,2,3,6</text>
+            </svg>
+          </div>
+
+          <div style="margin-top:20px">
+            <div class="diagram-box">
+              <svg class="svg-diagram" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+                <text x="350" y="25" text-anchor="middle" font-size="16" font-weight="800" fill="#0d1b3e">Cable Recto vs Cruzado</text>
+
+                <!-- Straight-through -->
+                <rect x="30" y="45" width="300" height="130" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+                <text x="180" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#2e7d32">Cable Recto (Straight-through)</text>
+                <rect x="50" y="82" width="80" height="40" rx="6" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+                <text x="90" y="106" text-anchor="middle" font-size="9" fill="#0d1b3e">T568B</text>
+                <line x1="130" y1="102" x2="200" y2="102" stroke="#2e7d32" stroke-width="3"/>
+                <text x="165" y="96" text-anchor="middle" font-size="8" fill="#607d8b">8 hilos</text>
+                <rect x="200" y="82" width="80" height="40" rx="6" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+                <text x="240" y="106" text-anchor="middle" font-size="9" fill="#0d1b3e">T568B</text>
+                <text x="180" y="142" text-anchor="middle" font-size="9" fill="#37474f">PC &lt;-&gt; Switch</text>
+                <text x="180" y="158" text-anchor="middle" font-size="9" fill="#37474f">Router &lt;-&gt; Switch</text>
+
+                <!-- Crossover -->
+                <rect x="370" y="45" width="300" height="130" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+                <text x="520" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">Cable Cruzado (Crossover)</text>
+                <rect x="390" y="82" width="80" height="40" rx="6" fill="white" stroke="#6a1b9a" stroke-width="1.5"/>
+                <text x="430" y="106" text-anchor="middle" font-size="9" fill="#0d1b3e">T568A</text>
+                <line x1="470" y1="102" x2="540" y2="102" stroke="#c62828" stroke-width="3"/>
+                <text x="505" y="96" text-anchor="middle" font-size="8" fill="#607d8b">cruzado</text>
+                <rect x="540" y="82" width="80" height="40" rx="6" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+                <text x="580" y="106" text-anchor="middle" font-size="9" fill="#0d1b3e">T568B</text>
+                <text x="520" y="142" text-anchor="middle" font-size="9" fill="#37474f">PC &lt;-&gt; PC</text>
+                <text x="520" y="158" text-anchor="middle" font-size="9" fill="#37474f">Switch &lt;-&gt; Switch</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-examples-04" class="tab-content">
+          <h3>Tabla completa de pines y funciones</h3>
+          <table class="info-table">
+            <thead><tr><th>Pin</th><th>T568B Color</th><th>Par</th><th>Funcion (10/100 Mbps)</th><th>Funcion (1 Gbps)</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Blanco-Naranja</td><td>2</td><td>TX+</td><td>BI_DB+</td></tr>
+              <tr><td>2</td><td>Naranja</td><td>2</td><td>TX-</td><td>BI_DB-</td></tr>
+              <tr><td>3</td><td>Blanco-Verde</td><td>3</td><td>RX+</td><td>BI_DA+</td></tr>
+              <tr><td>4</td><td>Azul</td><td>1</td><td>No usado</td><td>BI_DC+</td></tr>
+              <tr><td>5</td><td>Blanco-Azul</td><td>1</td><td>No usado</td><td>BI_DC-</td></tr>
+              <tr><td>6</td><td>Verde</td><td>3</td><td>RX-</td><td>BI_DA-</td></tr>
+              <tr><td>7</td><td>Blanco-Marron</td><td>4</td><td>No usado</td><td>BI_DD+</td></tr>
+              <tr><td>8</td><td>Marron</td><td>4</td><td>No usado</td><td>BI_DD-</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout"><b>Dato importante:</b> En Ethernet 10/100 Mbps solo se usan los pines 1, 2, 3 y 6 (2 pares). En Gigabit Ethernet se usan los 8 pares (4 pares). Esto explica por que un cable mal ponchado en los pines 4,5,7,8 puede funcionar a 100 Mbps pero fallar a 1 Gbps.</div>
+
+          <h3>Ejemplo: Verificacion con tester de red</h3>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">8</span><span class="spec-label">Pines a verificar</span></div>
+            <div class="spec-item"><span class="spec-value">1-1</span><span class="spec-label">Conexion correcta</span></div>
+            <div class="spec-item"><span class="spec-value">GND</span><span class="spec-label">Masa compartida</span></div>
+            <div class="spec-item"><span class="spec-value">PASS</span><span class="spec-label">Resultado deseado</span></div>
+          </div>
+
+          <div class="tip-box tip-green">
+            <span class="tip-icon">OK</span>
+            <div>Un tester basico muestra LEDs del 1 al 8 encendidos en orden secuencial en ambos extremos. Si algun LED parpadea o se enciende fuera de orden, hay un error de ponchado.</div>
+          </div>
+        </div>
+
+        <div id="tab-practice-04" class="tab-content">
+          <h3>Procedimiento paso a paso: Armado de cable UTP Cat5e</h3>
+          <ol class="steps">
+            <li class="step"><b>Cortar el cable</b> al largo deseado (medir + 5 cm por cada extremo para holgura).</li>
+            <li class="step"><b>Pelar la cubierta</b> aproximadamente 2.5 cm en cada extremo usando el pelacables. Tener cuidado de no cortar los hilos internos.</li>
+            <li class="step"><b>Separar y ordenar los pares</b> retorcidos. Desenrollar cada par y alinear los 8 hilos en el orden correcto segun T568B: BN, N, BV, A, BA, V, BM, M.</li>
+            <li class="step"><b>Alinear y cortar recto</b> los hilos con el recortador. Todos deben quedar al mismo largo (aproximadamente 12 mm desde la punta).</li>
+            <li class="step"><b>Insertar en el conector RJ45</b> con la pestana hacia abajo. Los hilos deben entrar en los canales correspondientes hasta llegar al fondo del conector. Verificar que la cubierta del cable entre dentro del conector.</li>
+            <li class="step"><b>Verificar el orden de colores</b> mirando la punta transparente del conector antes de ponchar. El orden visible debe ser: Blanco-Naranja, Naranja, Blanco-Verde, Azul, Blanco-Azul, Verde, Blanco-Marron, Marron.</li>
+            <li class="step"><b>Ponchar el conector</b> insertandolo en la ranura del alicate ponchador y presionando firmemente hasta que haga tope. El conector queda bloqueado permanentemente.</li>
+            <li class="step"><b>Repetir el proceso</b> en el otro extremo del cable, manteniendo el mismo estandar (T568B).</li>
+            <li class="step"><b>Probar el cable</b> con el tester de red. Conectar un extremo en la unidad principal y el otro en el módulo remoto. Los LEDs del 1 al 8 deben encenderse en orden secuencial.</li>
+          </ol>
+          <div class="callout-success callout"><b>Exito:</b> Si los 8 LEDs se encienden en orden y sin parpadeos, el cable esta correctamente armado y listo para usar.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Un cliente necesita conectar 4 camaras IP PoE a un switch en un pasillo de 85 metros. El technico solo tiene bobina de cable UTP Cat5e, conectores RJ45 y herramientas basicas.</p>
+          <h4>Problema identificado</h4>
+          <p>Las camaras no encienden despues de instalar el cableado. El tester muestra que los pines 1 y 2 fallan intermitentemente.</p>
+          <h4>Solucion paso a paso</h4>
+          <ol class="steps">
+            <li class="step"><b>Inspeccion visual:</b> Se detecta que en 2 conectores los hilos no llegaban al fondo del RJ45. La cubierta del cable no entraba al conector.</li>
+            <li class="step"><b>Reponchado:</b> Se recortaron los conectores defectuosos, se pelo cable nuevamente (2.5 cm), se ordenaron los colores segun T568B y se verifico antes de ponchar.</li>
+            <li class="step"><b>Verificacion:</b> Cada cable paso la prueba de continuidad con todos los 8 pines encendidos en orden.</li>
+            <li class="step"><b>Prueba funcional:</b> Las 4 camaras encendieron correctamente y el switch reconocio los enlaces a 1 Gbps.</li>
+          </ol>
+          <div class="tip-box tip-orange">
+            <span class="tip-icon">!</span>
+            <div><b>Leccion aprendida:</b> La causa raiz fue una mala tecnica de ponchado. El cable debia cruzar 85 m (dentro del limite de 100 m). El problema no era la longitud sino la calidad del conector.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Armado de cable recto y cruzado: Conecta dos PCs directamente con un cable cruzado (T568A a T568B) y verifica la comunicacion con un ping. Luego cambia a un cable recto (T568B a T568B) y conecta cada PC a un switch. Documenta los resultados con capturas de pantalla.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q">
+        <strong>1. Cual es el color del pin 1 en el estandar T568B?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> Blanco-Verde</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> Blanco-Naranja</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> Naranja</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> Azul</label>
+        <div class="explanation"><b>Explicacion:</b> En T568B, el pin 1 es Blanco-Naranja y el pin 2 es Naranja. Blanco-Verde corresponde al pin 3.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>2. Cuantos pines tiene un conector RJ45?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> 4</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> 6</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> 8</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> 12</label>
+        <div class="explanation"><b>Explicacion:</b> El conector RJ45 (8P8C) tiene 8 pines de contacto, correspondientes a los 8 hilos del cable UTP.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>3. Que tipo de cable se usa para conectar un PC directamente a un switch?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> Cable cruzado</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> Cable recto (straight-through)</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> Cable coaxial</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> Cable de fibra optica</label>
+        <div class="explanation"><b>Explicacion:</b> Para conectar dispositivos diferentes (PC a switch) se usa un cable recto con el mismo estandar en ambos extremos.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>4. Cual es la distancia maxima recomendada para un cable UTP en Ethernet?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> 50 metros</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> 100 metros</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> 150 metros</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> 300 metros</label>
+        <div class="explanation"><b>Explicacion:</b> El estandar TIA/EIA-568 establece 100 metros como distancia maxima (90 m horizontal + 10 m de parches).</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>5. Que herramienta se utiliza para insertar el conector RJ45 en el cable?</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> Destornillador</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> Pelacables</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> Alicates ponchadores</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> Alicate de corte</label>
+        <div class="explanation"><b>Explicacion:</b> Los alicates ponchadores presionan el conector RJ45 sobre los hilos, haciendo que los contactos de cobre penetren el aislante.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>6. Que verifica un tester de continuidad de red?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> La velocidad de transmision</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> El ancho de banda del cable</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> Que cada pin esta conectado correctamente en ambos extremos</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> La potencia PoE del cable</label>
+        <div class="explanation"><b>Explicacion:</b> Un tester de continuidad verifica que cada uno de los 8 pines este conectado correctamente de un extremo al otro del cable.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>7. En que estandar los pares 1 y 3 (pines 1,2,3,6) estan invertidos?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> T568B usa T568A en un extremo</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> Ambos usan T568B</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> Ambos usan T568A</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> Ninguno, los pines son iguales</label>
+        <div class="explanation"><b>Explicacion:</b> La diferencia entre T568A y T568B esta en los pines 1,2 (par verde vs naranja) y 3,6 (par naranja vs verde).</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>8. Cada categoria de cable UTP soporta Gigabit Ethernet (1 Gbps)?</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> Solo Cat6</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> Cat5e y superiores</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> Solo Cat6a</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> Solo Cat5</label>
+        <div class="explanation"><b>Explicacion:</b> Cat5e (enhanced) fue disenado especificamente para soportar Gigabit Ethernet. Cat5 original no esta garantizado para 1 Gbps.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>9. Cuantos pares de hilos tiene un cable UTP?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> 2 pares</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> 3 pares</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> 4 pares</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> 6 pares</label>
+        <div class="explanation"><b>Explicacion:</b> Un cable UTP tiene 8 hilos organizados en 4 pares retorcidos: naranja, verde, azul y marron.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>10. Que color es el par 4 en el cable UTP?</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> Azul</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> Verde</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> Naranja</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> Marron</label>
+        <div class="explanation"><b>Explicacion:</b> El par 4 es el par marron (Blanco-Marron y Marron), que corresponde a los pines 7 y 8.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>11. Que longitud de cubierta del cable debe entrar dentro del conector RJ45?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> Ninguna, los hilos pelados entran solos</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> Aproximadamente 1 cm para que la pestana la sujete</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> 5 mm exactos</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> Todo el conector debe ser cubierto</label>
+        <div class="explanation"><b>Explicacion:</b> La cubierta externa del cable debe entrar dentro del conector (al menos 8-10 mm) para que la pestaña de sujecion la sujet y proteja los hilos.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>12. Que sucede si los hilos no llegan al fondo del conector RJ45?</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> No pasa nada, funciona igual</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> Los contactos de cobre no haran buena conexion con los hilos</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> El cable sera mas largo</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> Se reduce la velocidad a 10 Mbps</label>
+        <div class="explanation"><b>Explicacion:</b> Si los hilos no llegan al fondo, los contactos de cobre del conector no penetraran correctamente, causando mala conexion o circuito abierto.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>13. Que estandar es el mas utilizado en Americas para cableado de red?</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> T568A</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> T568B</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> ISO 11801</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> IEEE 802.3</label>
+        <div class="explanation"><b>Explicacion:</b> T568B es el estandar mas utilizado en Americas y en la mayoria de instalaciones comerciales de cableado estructurado.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>14. Que es un cable crossover y cuando se usa?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> Un cable que conecta switches entre si sin usar uplink</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> Un cable con diferentes estandares en cada extremo para conectar dispositivos iguales</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> Un cable de fibra optica</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> Un cable de fibra optica</label>
+        <div class="explanation"><b>Explicacion:</b> Un crossover usa T568A en un extremo y T568B en el otro. Se usa para conectar dispositivos del mismo tipo: PC a PC, switch a switch.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>15. En Ethernet 10/100 Mbps, que pares se utilizan para transmitir y recibir?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> Pares 1 y 2 (pines 1,2,3,6)</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> Pares 3 y 4 (pines 4,5,7,8)</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> Los 4 pares</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> Solo el par 1</label>
+        <div class="explanation"><b>Explicacion:</b> 10/100 Mbps usa solo los pines 1,2 (par naranja TX) y 3,6 (par verde RX). Los pares azul y marron no se usan.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>16. Que longitud maxima debe tener los hilos pelados al insertar en el conector?</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> 2.5 cm para que queden rectos</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> Aproximadamente 1.2 cm, suficiente para llegar al fondo del conector</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> 5 cm para mayor flexibilidad</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> No importa la longitud</label>
+        <div class="explanation"><b>Explicacion:</b> Los hilos pelados deben tener entre 10-12 mm. Si son mas largos, se pierde el par retorcido y se genera interferencia (crosstalk).</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>17. Que indica un LED parpadeante en el tester de red?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a">Conexion correcta</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> Error de conexion en ese pin oConexion intermitente</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> El cable es de buena calidad</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> El tester necesita bateria</label>
+        <div class="explanation"><b>Explicacion:</b> Un LED parpadeante indica una conexion intermitente o defectuosa en ese pin especifico, generalmente por un hilo mal ponchado.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>18. Que diferencia hay entre Cat5 y Cat5e?</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> Cat5e tiene mayor cantidad de pares</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> Cat5e tiene mejor proteccion contra crosstalk y soporta Gigabit</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> Son exactamente iguales</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> Cat5e usa conectores diferentes</label>
+        <div class="explanation"><b>Explicacion:</b> Cat5e (enhanced) tiene mejores especificaciones de crosstalk y return loss, permitiendo soportar Gigabit Ethernet de forma confiable.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>19. Que es PoE y que relacion tiene con el cable UTP?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> Protocolo de Encriptacion que protege los datos</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> Power over Ethernet: transmite energia electrica por los mismos pares del cable UTP</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> Un tipo de conector especial</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> Un software de monitoreo</label>
+        <div class="explanation"><b>Explicacion:</b> PoE (Power over Ethernet) permite enviar energia electrica junto con los datos por el cable UTP, util para camaras IP que no necesitan fuente de poder separada.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>20. Que longitud total tiene el segmento horizontal + parches en una instalacion?</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> 80 metros (70 horizontal + 10 parches)</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> 100 metros (90 horizontal + 10 parches)</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> 120 metros (100 horizontal + 20 parches)</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> 150 metros (130 horizontal + 20 parches)</label>
+        <div class="explanation"><b>Explicacion:</b> El estandar TIA/EIA-568 establece 90 m para el cableado horizontal (patch panel al outlet) y 10 m para cables de parche, totalizando 100 m.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_03/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_05/index.html">Siguiente</a>
+    </div>
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

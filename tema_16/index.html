@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 16 - Configuracion de DVR/NVR y almacenamiento</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header><div class="nav">
+  <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+  <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+  <div class="spacer"></div>
+  <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="chips"><span class="chip">Tema 16/19</span><span class="chip">2 h 30 min</span><span class="chip">Teorico-practico</span></div>
+  <h1>Configuracion de DVR/NVR y almacenamiento</h1>
+  <p>Aprende a configurar un registrador de video, administrar usuarios, definir modos de grabacion, calcular almacenamiento y garantizar la disponibilidad de imagenes con redundancia RAID y respaldo.</p>
+</div></section>
+
+<main><div class="wrap"><div class="grid">
+
+<section class="card span-8">
+  <h2>Proposito de aprendizaje</h2>
+  <p>Al finalizar, el estudiante podra <b>configurar un DVR o NVR de forma completa</b>: desde la instalacion inicial hasta la administracion de usuarios, modos de grabacion, calculo de almacenamiento y estrategias de respaldo.</p>
+  <div class="callout"><b>Meta:</b> configurar un NVR con 8 camaras IP, deteccion de movimiento y retencion de 30 dias.</div>
+</section>
+
+<aside class="card span-4">
+  <h3>Distribucion sugerida</h3>
+  <p>45 min conceptos<br>75 min practica<br>20 min caso<br>10 min evaluacion</p>
+</aside>
+
+<section class="card span-12">
+  <h2>Contenido del tema</h2>
+  <div class="tabs" data-tabs="tab-container">
+    <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+    <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+    <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+    <button class="tab-btn" data-tab="tab-practice">Practica</button>
+  </div>
+  <div id="tab-container">
+
+    <div id="tab-concepts" class="tab-content active">
+      <h3>Configuracion inicial del registrador</h3>
+      <p>Al encender un DVR/NVR por primera vez, el asistente solicita parametros fundamentales:</p>
+      <table class="info-table">
+        <thead><tr><th>Parametro</th><th>Descripcion</th><th>Recomendacion</th></tr></thead>
+        <tbody>
+          <tr><td><b>Idioma</b></td><td>Interfaz del sistema</td><td>Seleccionar idioma del operador</td></tr>
+          <tr><td><b>Zona horaria</b></td><td>Referencia temporal</td><td>UTC-5 (hora Peru); sincronizar con NTP</td></tr>
+          <tr><td><b>Fecha y hora</b></td><td>Sello temporal</td><td>Usar servidor NTP para precision</td></tr>
+          <tr><td><b>Contrasena admin</b></td><td>Credencial principal</td><td>Minimo 8 caracteres con complejidad</td></tr>
+          <tr><td><b>Formato disco</b></td><td>Preparacion HDD</td><td>NTFS o EXT4; formatear antes de grabar</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-warning"><b>Importante:</b> cambiar la contrasena predeterminada es el paso mas critico de seguridad. El 80% de las intrusiones explotan credenciales por defecto.</div>
+
+      <h3>Gestion de usuarios</h3>
+      <div class="compare-grid">
+        <div class="compare-card pro"><h4>Administrador</h4><ul><li>Acceso total al sistema</li><li>Configuracion de camaras</li><li>Gestion de usuarios</li><li>Formato de discos y firmware</li></ul></div>
+        <div class="compare-card"><h4>Operador</h4><ul><li>Visualizacion en vivo</li><li>Reproduccion de grabaciones</li><li>Control PTZ y captura</li><li>Sin modificar configuracion</li></ul></div>
+        <div class="compare-card con"><h4>Visualizador</h4><ul><li>Solo visualizacion en vivo</li><li>Reproduccion limitada</li><li>Sin PTZ ni exportacion</li><li>Nivel minimo de privilegios</li></ul></div>
+      </div>
+
+      <h3>Parametros de grabacion</h3>
+      <table class="info-table">
+        <thead><tr><th>Parametro</th><th>Opciones</th><th>Impacto</th></tr></thead>
+        <tbody>
+          <tr><td><b>Resolucion</b></td><td>720p, 1080p, 4MP, 5MP</td><td>Mayor resolucion = mas almacenamiento</td></tr>
+          <tr><td><b>FPS</b></td><td>15, 20, 25, 30</td><td>15-20 FPS es suficiente para vigilancia</td></tr>
+          <tr><td><b>Compresion</b></td><td>H.264, H.265, H.265+</td><td>H.265 reduce almacenamiento hasta 75%</td></tr>
+          <tr><td><b>Bitrate</b></td><td>1024-8192 Kbps</td><td>Controla la tasa de datos por segundo</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Deteccion de movimiento</h3>
+      <ul class="steps">
+        <li><b>Zonas:</b> se divide la imagen en cuadricula (16x12). Se seleccionan celdas de interes, ignorando cielos o vias publicas.</li>
+        <li><b>Sensibilidad:</b> ajusta el umbral. Alta genera falsos positivos; baja solo detecta movimientos grandes.</li>
+        <li><b>Pre/Post grabacion:</b> segundos antes (5-10s) y despues (10-30s) del evento.</li>
+        <li><b>Alarmas:</b> notificaciones push, email, alarma sonora o segundo flujo de grabacion.</li>
+      </ul>
+
+      <h3>Modos de grabacion</h3>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-value">24/7</span><span class="spec-label">Continua: maximo consumo de almacenamiento</span></div>
+        <div class="spec-item"><span class="spec-value">EVENTO</span><span class="spec-label">Por movimiento: ahorra 60-80% de espacio</span></div>
+        <div class="spec-item"><span class="spec-value">HORARIO</span><span class="spec-label">Programada: franjas definidas por admin</span></div>
+        <div class="spec-item"><span class="spec-value">MIXTO</span><span class="spec-label">Continua de dia + evento de noche</span></div>
+      </div>
+
+      <h3>Calculo de almacenamiento</h3>
+      <div class="callout callout-success"><b>Formula:</b> Almacenamiento (GB) = Bitrate (Mbps) x 3600 x 24 x Dias / 8000 x Num. Canales</div>
+      <div class="callout"><b>Ejemplo:</b> 8 camaras a 4 Mbps x 3600 x 24 x 30 / 8000 x 8 = 7.465 GB. Disco recomendado: <b>8 TB</b> con margen 20%.</div>
+
+      <h3>Tipos de disco duro</h3>
+      <div class="compare-grid">
+        <div class="compare-card pro"><h4>Disco vigilancia</h4><ul><li>Disenado 24/7 continua</li><li>Multiple flujo de escritura</li><li>AllFrame reduce fragmentacion</li><li>MTBF: 1.000.000 h</li><li>WD Purple, Seagate SkyHawk</li></ul></div>
+        <div class="compare-card con"><h4>Disco escritorio</h4><ul><li>Uso intermitente</li><li>Se degrada rapido en CCTV</li><li>MTBF: 300.000 h</li><li>No recomendado para CCTV</li></ul></div>
+      </div>
+
+      <h3>RAID para redundancia</h3>
+      <table class="info-table">
+        <thead><tr><th>Nivel</th><th>Requisito</th><th>Tolerancia</th><th>Uso CCTV</th></tr></thead>
+        <tbody>
+          <tr><td><b>RAID 0</b></td><td>2 discos</td><td>Ninguno</td><td>No recomendado</td></tr>
+          <tr><td><b>RAID 1</b></td><td>2 discos</td><td>1 disco</td><td>Espejo, alta proteccion</td></tr>
+          <tr><td><b>RAID 5</b></td><td>3 discos</td><td>1 disco</td><td>Equilibrio capacidad/proteccion</td></tr>
+          <tr><td><b>RAID 6</b></td><td>4 discos</td><td>2 discos</td><td>Maxima proteccion</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Respaldo y firmware</h3>
+      <ul class="steps">
+        <li><b>USB:</b> exportar rango de fechas con reproductor incluido.</li>
+        <li><b>FTP/Red:</b> respaldo automatico programado.</li>
+        <li><b>Firmware:</b> descargar del sitio oficial, respaldar config, verificar modelo exacto.</li>
+      </ul>
+    </div>
+
+    <div id="tab-diagram" class="tab-content">
+      <h3>Arquitectura DVR/NVR con almacenamiento</h3>
+      <div class="diagram-box">
+        <svg class="svg-diagram" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g16" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d1b3e;stop-opacity:0.08"/><stop offset="100%" style="stop-color:#42a5f5;stop-opacity:0.08"/></linearGradient>
+            <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker>
+            <marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a1b9a"/></marker>
+          </defs>
+          <rect width="700" height="380" fill="url(#g16)" rx="14"/>
+          <g transform="translate(20,30)"><rect width="110" height="48" rx="10" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="55" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#0d1b3e">Camaras 1-4</text><text x="55" y="35" text-anchor="middle" font-size="9" fill="#607d8b">1080p / H.265</text></g>
+          <g transform="translate(20,100)"><rect width="110" height="48" rx="10" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="55" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#0d1b3e">Camaras 5-8</text><text x="55" y="35" text-anchor="middle" font-size="9" fill="#607d8b">1080p / H.265</text></g>
+          <line x1="130" y1="54" x2="200" y2="120" stroke="#42a5f5" stroke-width="2" stroke-dasharray="6,3"/>
+          <line x1="130" y1="124" x2="200" y2="120" stroke="#42a5f5" stroke-width="2" stroke-dasharray="6,3"/>
+          <g transform="translate(205,95)"><rect width="120" height="55" rx="12" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#1b5e20">Switch PoE</text><text x="60" y="34" text-anchor="middle" font-size="9" fill="#607d8b">8 puertos / 120W</text><text x="60" y="48" text-anchor="middle" font-size="9" fill="#2e7d32">802.3af/at</text></g>
+          <line x1="325" y1="122" x2="390" y2="122" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#aG)"/>
+          <g transform="translate(395,65)"><rect width="150" height="125" rx="14" fill="#fff" stroke="#6a1b9a" stroke-width="2.5"/><text x="75" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#6a1b9a">NVR 8CH</text><text x="75" y="38" text-anchor="middle" font-size="9" fill="#607d8b">H.265+ / Motion Det.</text><text x="75" y="52" text-anchor="middle" font-size="9" fill="#607d8b">RAID 1</text><rect x="15" y="62" width="55" height="22" rx="4" fill="#e8f5e9" stroke="#2e7d32"/><text x="42" y="78" text-anchor="middle" font-size="9" font-weight="bold" fill="#2e7d32">HDD 4TB</text><rect x="80" y="62" width="55" height="22" rx="4" fill="#e8f5e9" stroke="#2e7d32"/><text x="107" y="78" text-anchor="middle" font-size="9" font-weight="bold" fill="#2e7d32">HDD 4TB</text><text x="75" y="105" text-anchor="middle" font-size="9" fill="#607d8b">Util: 3.6 TB</text><text x="75" y="118" text-anchor="middle" font-size="9" fill="#607d8b">Retencion: 30 dias</text></g>
+          <line x1="545" y1="127" x2="580" y2="127" stroke="#6a1b9a" stroke-width="2.5" marker-end="url(#aP)"/>
+          <g transform="translate(585,100)"><rect width="100" height="55" rx="10" fill="#fff" stroke="#ef6c00" stroke-width="2"/><text x="50" y="20" text-anchor="middle" font-size="10" font-weight="bold" fill="#e65100">Router</text><text x="50" y="36" text-anchor="middle" font-size="9" fill="#607d8b">NAT / VPN</text><text x="50" y="48" text-anchor="middle" font-size="9" fill="#607d8b">DDNS</text></g>
+          <g transform="translate(585,175)"><rect width="100" height="40" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/><text x="50" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="#0d1b3e">App Movil</text><text x="50" y="32" text-anchor="middle" font-size="8" fill="#607d8b">P2P / DDNS</text></g>
+          <line x1="635" y1="155" x2="635" y2="175" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <g transform="translate(395,220)"><rect width="150" height="40" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/><text x="75" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="#00695c">Monitor HDMI/VGA</text><text x="75" y="32" text-anchor="middle" font-size="8" fill="#607d8b">Vista 4x4 en vivo</text></g>
+          <line x1="470" y1="190" x2="470" y2="220" stroke="#00695c" stroke-width="1.5"/>
+          <g transform="translate(395,280)"><rect width="150" height="40" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/><text x="75" y="16" text-anchor="middle" font-size="9" font-weight="bold" fill="#e65100">Modo de grabacion</text><text x="75" y="32" text-anchor="middle" font-size="9" fill="#37474f">Continua / Evento / Mixto</text></g>
+        </svg>
+      </div>
+      <p style="color:var(--muted);margin-top:12px;text-align:center">Diagrama: camaras - switch PoE - NVR con RAID 1 - router - acceso remoto.</p>
+    </div>
+
+    <div id="tab-examples" class="tab-content">
+      <h3>Ejemplo 1: NVR Hikvision DS-7608NI</h3>
+      <ul class="steps">
+        <li>Conectar NVR a red y monitor HDMI. Seguir asistente de instalacion.</li>
+        <li>Configurar idioma, zona UTC-5, fecha/hora con NTP (pool.ntp.org).</li>
+        <li>Establecer contrasena admin robusta. Crear usuario operador y visualizador.</li>
+        <li>Auto-detectar 8 camaras en red PoE. Asignar IPs fijas (192.168.1.101-108).</li>
+        <li>Configurar 1080p, H.265+, 20 FPS, bitrate variable 1024-4096 Kbps.</li>
+        <li>Deteccion motion: sensibilidad 6/10, pre 5s, post 15s.</li>
+        <li>Modo mixto: continua 24h pasillos; evento 18:00-06:00 almacenes.</li>
+        <li>Verificar: 8 cam x 2.5 Mbps promedio x 24h x 30d = 1.944 GB. Disco 4TB suficiente.</li>
+      </ul>
+      <h3>Ejemplo 2: Gestion de usuarios corporativa</h3>
+      <table class="info-table">
+        <thead><tr><th>Usuario</th><th>Rol</th><th>Acceso</th><th>Restriccion</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>admin_seg</td><td>Admin</td><td>Total</td><td>Unico para discos y firmware</td></tr>
+          <tr><td>vigilante1</td><td>Operador</td><td>Cam 1-8, reproduccion</td><td>Sin PTZ en cam 3-4</td></tr>
+          <tr><td>gerente</td><td>Visualizador</td><td>Cam 1,2,5,6</td><td>Solo en vivo, sin exportar</td></tr>
+        </tbody>
+      </table>
+      <h3>Ejemplo 3: Calculo practico</h3>
+      <div class="callout"><b>Escenario:</b> 16 camaras. 12 internas a 2 Mbps + 4 externas a 6 Mbps. Continuo 30 dias.<br><b>Interno:</b> 12x2x3600x24x30/8000 = 7.776 GB<br><b>Externo:</b> 4x6x3600x24x30/8000 = 7.776 GB<br><b>Total:</b> 15.552 GB. Con margen: <b>18 TB</b>. Solucion: 3 discos 8TB RAID 5.</div>
+    </div>
+
+    <div id="tab-practice" class="tab-content">
+      <h3>Practica: NVR con 8 camaras y 30 dias retencion</h3>
+      <div class="callout callout-info"><b>Objetivo:</b> configurar NVR completo con deteccion de movimiento y retencion de 30 dias.</div>
+      <h4>Materiales</h4>
+      <ul><li>NVR 8 canales (2 bahias HDD)</li><li>8 camaras IP PoE 1080p</li><li>Switch PoE 8 puertos</li><li>2 discos surveillance 4 TB</li><li>Cable Cat6, monitor HDMI, mouse</li></ul>
+      <h4>Pasos</h4>
+      <ol class="steps">
+        <li><b>Montaje:</b> instalar HDDs, conectar NVR a switch y monitor. Encender.</li>
+        <li><b>Asistente:</b> idioma, UTC-5, fecha/hora, contrasena admin robusta.</li>
+        <li><b>Discos:</b> formatear, configurar RAID 1. Capacidad util: 3.6 TB.</li>
+        <li><b>Camaras:</b> auto-detectar 8 camaras, asignar IP fija 192.168.1.101-108.</li>
+        <li><b>Grabacion:</b> interior 1080p/15FPS/2048Kbps; exterior 4MP/20FPS/4096Kbps.</li>
+        <li><b>Motion:</b> zona completa, sensibilidad 6, pre 5s, post 20s.</li>
+        <li><b>Modo:</b> mixto. Interior 24h; exterior continua 06-22, evento 22-06.</li>
+        <li><b>Usuarios:</b> crear operador y visualizador. Probar permisos.</li>
+        <li><b>Pruebas:</b> reproducir 48h, exportar a USB, verificar timestamp.</li>
+      </ol>
+      <div class="callout callout-success"><b>Exito:</b> 8 camaras grabando, alarmas funcionando, permisos correctos, evidencia exportable con timestamp.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="card span-12">
+  <div class="case-box">
+    <div class="case-header">Caso Practico Resuelto</div>
+    <div class="case-body">
+      <h4>Situacion</h4>
+      <p>Empresa logistica con 12 camaras dejo de grabar hace 3 dias. Gerente necesita imagenes de un robo hace 2 dias. NVR con 2 discos 4TB RAID 5.</p>
+      <h4>Analisis</h4>
+      <ol>
+        <li>Disco con sectores defectuosos (SMART: reallocado 2.400).</li>
+        <li>RAID 5 degradado: funciona pero sin proteccion contra segundo fallo.</li>
+        <li>Configuracion en H.264 continuo 24/7 generaba alta demanda de disco.</li>
+        <li>Sin respaldo automatico: USB manual una vez al mes.</li>
+      </ol>
+      <h4>Solucion</h4>
+      <ol>
+        <li>Reemplazar disco defectuoso. Dejar reconstruccion RAID (4-8h).</li>
+        <li>Verificar grabaciones 7 dias en RAID degradado.</li>
+        <li>Exportar clip del incidente a USB con metadatos.</li>
+        <li>Actualizar firmware. Cambiar H.264 a H.265+ (-70% consumo).</li>
+        <li>Configurar respaldo automatico FTP cada 24h.</li>
+      </ol>
+      <div class="callout"><b>Leccion:</b> discos surveillance, RAID operativo, H.265+ y respaldo automatico previenen emergencias.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card span-12">
+  <h2>Reto del estudiante</h2>
+  <p>Investiga un registrador real y documenta: niveles de usuario, modos de grabacion, compresion, bahias de disco, niveles de RAID y opciones de respaldo. Prepara una tabla comparativa con otro modelo.</p>
+</section>
+
+<section class="card span-12 quiz-section" id="quiz">
+  <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+  <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+  <div class="progress-bar"><span></span></div>
+
+  <div class="quiz-q" data-answer="c"><strong>1. Primer paso critico al configurar un DVR/NVR nuevo?</strong><label class="opt"><input type="radio" name="q1" value="a"> A) Conectar todas las camaras</label><label class="opt"><input type="radio" name="q1" value="b"> B) Instalar discos duros</label><label class="opt"><input type="radio" name="q1" value="c"> C) Cambiar contrasena predeterminada</label><label class="opt"><input type="radio" name="q1" value="d"> D) Actualizar firmware</label><div class="explanation">La contrasena por defecto es la vulnerabilidad mas comun. El cambio inmediato protege contra acceso no autorizado desde el primer momento.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>2. Que compresion reduce mas el almacenamiento en CCTV?</strong><label class="opt"><input type="radio" name="q2" value="a"> A) MPEG-4</label><label class="opt"><input type="radio" name="q2" value="b"> B) H.265+</label><label class="opt"><input type="radio" name="q2" value="c"> C) H.264</label><label class="opt"><input type="radio" name="q2" value="d"> D) MJPEG</label><div class="explanation">H.265+ es la mas eficiente, reduciendo bitrate hasta 75% vs H.264 manteniendo calidad similar.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>3. Nivel de usuario con solo visualizacion en vivo sin exportar?</strong><label class="opt"><input type="radio" name="q3" value="a"> A) Visualizador</label><label class="opt"><input type="radio" name="q3" value="b"> B) Operador</label><label class="opt"><input type="radio" name="q3" value="c"> C) Administrador</label><label class="opt"><input type="radio" name="q3" value="d"> D) Tecnico</label><div class="explanation">El Visualizador tiene el nivel mas restrictivo: solo ve camaras en vivo, sin reproduccion, exportacion ni configuracion.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>4. RAID 5 con 3 discos de 4 TB, capacidad util?</strong><label class="opt"><input type="radio" name="q4" value="a"> A) 12 TB</label><label class="opt"><input type="radio" name="q4" value="b"> B) 10 TB</label><label class="opt"><input type="radio" name="q4" value="c"> C) 6 TB</label><label class="opt"><input type="radio" name="q4" value="d"> D) 8 TB</label><div class="explanation">RAID 5 con 3 discos: 3x4=12 TB, menos 1 disco para paridad = 8 TB utiles.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>5. Que significa el modo de grabacion mixto?</strong><label class="opt"><input type="radio" name="q5" value="a"> A) Formato hibrido analogico/digital</label><label class="opt"><input type="radio" name="q5" value="b"> B) Combina diferentes modos por canal o franja horaria</label><label class="opt"><input type="radio" name="q5" value="c"> C) Duplicado en dos discos</label><label class="opt"><input type="radio" name="q5" value="d"> D) Mezcla audio y video</label><div class="explanation">El modo mixto permite configurar diferentes estrategias: continua de dia y por evento de noche, segun las necesidades.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>6. Formula correcta para calcular almacenamiento en GB?</strong><label class="opt"><input type="radio" name="q6" value="a"> A) Bitrate x FPS x Dias / 1000</label><label class="opt"><input type="radio" name="q6" value="b"> B) Resolucion x Canales x Dias</label><label class="opt"><input type="radio" name="q6" value="c"> C) Bitrate(Mbps) x 3600 x 24 x Dias x Canales / 8000</label><label class="opt"><input type="radio" name="q6" value="d"> D) FPS x Tiempo x 24 / Bitrate</label><div class="explanation">Convierte bitrate a MB/s (div 8), multiplica por segundos/dia, luego por dias y canales. El 8000 convierte MB a GB.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>7. Por que los discos surveillance superan a los de escritorio?</strong><label class="opt"><input type="radio" name="q7" value="a"> A) Disenados para escritura continua 24/7 con multiples flujos</label><label class="opt"><input type="radio" name="q7" value="b"> B) Mayor velocidad de lectura</label><label class="opt"><input type="radio" name="q7" value="c"> C) Mayor capacidad por dolar</label><label class="opt"><input type="radio" name="q7" value="d"> D) Menor consumo que SSD</label><div class="explanation">Soportan escritura continua 24/7, multiples flujos simultaneos y temperaturas hasta 70 C vs 60 C de escritorio.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>8. Que servidor NTP usar para sincronizar el NVR?</strong><label class="opt"><input type="radio" name="q8" value="a"> A) Solo ntp.windows.com</label><label class="opt"><input type="radio" name="q8" value="b"> B) Solo time.google.com</label><label class="opt"><input type="radio" name="q8" value="c"> C) Solo reloj local</label><label class="opt"><input type="radio" name="q8" value="d"> D) Cualquier servidor NTP accesible desde la red</label><div class="explanation">Se puede usar pool.ntp.org, time.google.com o un servidor local. Lo critico es que el NVR sincronice para sello temporal correcto.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>9. 8 camaras a 3 Mbps continua 24/7, 30 dias necesita:</strong><label class="opt"><input type="radio" name="q9" value="a"> A) 1.5 TB</label><label class="opt"><input type="radio" name="q9" value="b"> B) 7.8 TB</label><label class="opt"><input type="radio" name="q9" value="c"> C) 15 TB</label><label class="opt"><input type="radio" name="q9" value="d"> D) 3 TB</label><div class="explanation">3x3600x24x30/8000x8 = 7.776 GB, aproximadamente 7.8 TB.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>10. Que ocurre si falla 1 disco en RAID 5 grabando?</strong><label class="opt"><input type="radio" name="q10" value="a"> A) Se detiene la grabacion</label><label class="opt"><input type="radio" name="q10" value="b"> B) Se pierden todas las grabaciones</label><label class="opt"><input type="radio" name="q10" value="c"> C) Continua pero RAID degradado, sin proteccion contra otro fallo</label><label class="opt"><input type="radio" name="q10" value="d"> D) El sistema se apaga</label><div class="explanation">RAID 5 tolera 1 disco: continua grabando reconstruyendo desde paridad, pero queda vulnerable a un segundo fallo.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>11. Zona horaria para un NVR en Peru?</strong><label class="opt"><input type="radio" name="q11" value="a"> A) UTC-5</label><label class="opt"><input type="radio" name="q11" value="b"> B) UTC-6</label><label class="opt"><input type="radio" name="q11" value="c"> C) UTC+0</label><label class="opt"><input type="radio" name="q11" value="d"> D) UTC-3</label><div class="explanation">Peru usa UTC-5 estandar sin horario de verano. Error en zona horaria desordena reportes y evidencia.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>12. Mejor combinacion para ahorrar almacenamiento con calidad?</strong><label class="opt"><input type="radio" name="q12" value="a"> A) H.264 a 8192 Kbps</label><label class="opt"><input type="radio" name="q12" value="b"> B) H.265+ a 4096 Kbps VBR</label><label class="opt"><input type="radio" name="q12" value="c"> C) MJPEG a 1024 Kbps</label><label class="opt"><input type="radio" name="q12" value="d"> D) MPEG-2 a 2048 Kbps</label><div class="explanation">H.265+ con VBR reduce datos en escenas estaticas y mantiene calidad en movimiento.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>13. Que significa que un disco es de "vigilancia"?</strong><label class="opt"><input type="radio" name="q13" value="a"> A) Mayor velocidad de lectura</label><label class="opt"><input type="radio" name="q13" value="b"> B) Compatible solo con marcas especificas</label><label class="opt"><input type="radio" name="q13" value="c"> C) Firmware pre-cargado</label><label class="opt"><input type="radio" name="q13" value="d"> D) AllFrame, escritura 24/7, tolerancia a temperatura</label><div class="explanation">Incluye tecnologia AllFrame, soporte 24/7, multiples flujos y tolerancia hasta 70 C.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>14. Funcion del campo pre-grabacion en motion detection?</strong><label class="opt"><input type="radio" name="q14" value="a"> A) Captura segundos anteriores al evento</label><label class="opt"><input type="radio" name="q14" value="b"> B) Determina sensibilidad</label><label class="opt"><input type="radio" name="q14" value="c"> C) Define resolucion</label><label class="opt"><input type="radio" name="q14" value="d"> D) Configura camaras antes de detectar</label><div class="explanation">Almacena en buffer los segundos previos al evento, critico para ver que ocurrio justo antes del movimiento.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>15. Para evidencia judicial, que es lo mas importante?</strong><label class="opt"><input type="radio" name="q15" value="a"> A) Formato MP4</label><label class="opt"><input type="radio" name="q15" value="b"> B) USB de 1 TB</label><label class="opt"><input type="radio" name="q15" value="c"> C) Sello fecha/hora exacto sincronizado con NTP</label><label class="opt"><input type="radio" name="q15" value="d"> D) Exportar todas las camaras</label><div class="explanation">La integridad temporal es critica para evidencia judicial. Un timestamp incorrecto puede invalidar la evidencia.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>16. Que hacer ANTES de actualizar firmware del NVR?</strong><label class="opt"><input type="radio" name="q16" value="a"> A) Desinstalar todas las camaras</label><label class="opt"><input type="radio" name="q16" value="b"> B) Respaldar configuracion actual y verificar modelo exacto</label><label class="opt"><input type="radio" name="q16" value="c"> C) Formatear los discos</label><label class="opt"><input type="radio" name="q16" value="d"> D) Cambiar todos los cables</label><div class="explanation">Un firmware incorrecto puede dejar el equipo inoperativo. Siempre respaldar config y verificar revision exacta.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>17. Ventaja principal de RAID 1 sobre RAID 5?</strong><label class="opt"><input type="radio" name="q17" value="a"> A) Reconstruccion mas rapida y simple</label><label class="opt"><input type="radio" name="q17" value="b"> B) Mayor capacidad util</label><label class="opt"><input type="radio" name="q17" value="c"> C) Soporta mas discos</label><label class="opt"><input type="radio" name="q17" value="d"> D) Mejor rendimiento de escritura</label><div class="explanation">RAID 1 (espejo) reconstruye mas rapido que RAID 5 porque solo copia un disco completo, sin calculos de paridad.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>18. Que significa NTFS o EXT4 en formato de disco del NVR?</strong><label class="opt"><input type="radio" name="q18" value="a"> A) Tipos de cable de red</label><label class="opt"><input type="radio" name="q18" value="b"> B) Protocolos de compresion</label><label class="opt"><input type="radio" name="q18" value="c"> C) Sistemas de archivos para organizar datos en el disco</label><label class="opt"><input type="radio" name="q18" value="d"> D) Niveles de permisos de usuario</label><div class="explanation">Son sistemas de archivos: NTFS (Windows) y EXT4 (Linux). El NVR los usa para organizar y almacenar grabaciones en el disco.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>19. Cual es el riesgo de usar un disco de escritorio en un NVR?</strong><label class="opt"><input type="radio" name="q19" value="a"> A) Menor capacidad de almacenamiento</label><label class="opt"><input type="radio" name="q19" value="b"> B) Incompatibilidad fisica</label><label class="opt"><input type="radio" name="q19" value="c"> C) Mayor ruido</label><label class="opt"><input type="radio" name="q19" value="d"> D) Se degrada rapidamente con escritura continua 24/7</label><div class="explanation">Los discos de escritorio no estan disenados para escritura continua. Se calientan, pierden sectores y fallan prematuramente en CCTV.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>20. Que hacer despues de reemplazar un disco defectuoso en RAID?</strong><label class="opt"><input type="radio" name="q20" value="a"> A) Esperar la reconstruccion completa antes de otro cambio</label><label class="opt"><input type="radio" name="q20" value="b"> B) Apagar inmediatamente el NVR</label><label class="opt"><input type="radio" name="q20" value="c"> C) Formatear todos los discos</label><label class="opt"><input type="radio" name="q20" value="d"> D) Desactivar la grabacion</label><div class="explanation">La reconstruccion puede tardar horas. Interrumpirla o hacer otros cambios durante el proceso puede causar perdida total de datos.</div></div>
+
+  <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+  <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+  <div id="result" class="quiz-score"></div>
+</section>
+
+<div class="card span-12 nav-bottom">
+  <a class="btn btn-outline" href="../tema_15/index.html">Anterior</a>
+  <a class="btn btn-primary" href="../tema_17/index.html">Siguiente</a>
+</div>
+
+</div></div></main>
+<footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+<button class="back-top" aria-label="Volver arriba">&#8593;</button>
+<script src="../assets/app.js"></script>
+</body></html>

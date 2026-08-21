@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 02 - Dispositivos y Equipos de una Red</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 02/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Dispositivos y Equipos de una Red</h1>
+    <p>Aprenda a identificar, configurar y seleccionar los dispositivos activos y pasivos de una red: routers, switches, modems, access points, firewalls y tarjetas de interfaz de red.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra distinguir entre dispositivos activos y pasivos, configurar un switch gestionado con VLANs, seleccionar el tipo de router adecuado para un escenario CCTV y comprender la funcion de cada componente en una infraestructura de red.</p>
+      <div class="callout"><b>Meta:</b> Diseñar un esquema de red para un centro de monitoreo CCTV que incluya router, switch PoE, access point y firewall, definiendo la funcion de cada equipo.</div>
+    </section>
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>50 min - conceptos y demostracion<br>70 min - practica guiada<br>25 min - caso aplicado<br>15 min - evaluacion</p>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+        <div id="tab-concepts" class="tab-content active">
+          <h3>Dispositivos de red: activos y pasivos</h3>
+          <div class="accordion">
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">1</span>
+                Router: funcion y tipos
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>El <b>router</b> es un dispositivo que opera en la capa 3 del modelo OSI (capa de Red). Su funcion principal es <b>enrutar paquetes</b> entre redes diferentes tomando decisiones basadas en direcciones IP de destino.</p>
+                <h4>Tipos de router:</h4>
+                <p><b>Router de hogar (SOHO):</b> Combina router, switch, access point y firewall en un solo equipo. Adecuado para redes domesticas con pocos dispositivos. Ejemplo: TP-Link Archer, Cisco RV.</p>
+                <p><b>Router empresarial:</b> Equipos de alto rendimiento con multiples interfaces, soporte VPN, QoS avanzado y redundancia. Ejemplo: Cisco ISR, MikroTik CCR.</p>
+                <p><b>Router de borde (edge):</b> Ubicado en la entrada de la red al ISP. Maneja trafico de miles de usuarios. Ejemplo: Juniper MX, Cisco ASR.</p>
+                <p><b>Router inalambrico:</b> Integra capacidades WiFi. En CCTV se usa para acceso remoto via VPN a las camaras.</p>
+                <div class="tip-box tip-blue">
+                  <div class="tip-icon">TIP</div>
+                  <div>En CCTV, el router debe soportar QoS (Quality of Service) para priorizar el trafico de video sobre el trafico de datos regular.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">2</span>
+                Switch: gestionado vs no gestionado
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>El <b>switch</b> opera en la capa 2 del modelo OSI (capa de Enlace). Conecta dispositivos dentro de la misma red local usando direcciones MAC para dirigir el trafico solo al puerto de destino.</p>
+                <h4>Switch no gestionado:</h4>
+                <p>Funcion plug-and-play. No permite configuracion. Ideal para redes simples de hogar. Todos los dispositivos estan en el mismo segmento.</p>
+                <h4>Switch gestionado:</h4>
+                <p>Permite configuracion avanzada: <b>VLANs</b> (separacion logica de redes), <b>QoS</b> (priorizacion de trafico), <b>port mirroring</b> (para monitoreo), <b>link aggregation</b> (agregar ancho de banda). Esencial en CCTV.</p>
+                <h4>Switch PoE (Power over Ethernet):</h4>
+                <p>Suministra energia electrica a traves del cable Ethernet a dispositivos como camaras IP, telefones VoIP y access points. Estandar IEEE 802.3af (hasta 15.4W) y 802.3at (hasta 30W, PoE+). Elimina la necesidad de cableado de energia separado.</p>
+                <div class="callout-success callout"><b>Recomendacion CCTV:</b> Para 8-16 camaras IP, use un switch PoE gestionado de 24 puertos con capacidad de switching de al menos 120 Gbps y tabla MAC de 8K entradas.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">3</span>
+                Modem: DSL, cable y fibra
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>El <b>modem</b> (Modulador-Demodulador) convierte las señales digitales de la red en señales analogicas transmisibles por el medio del ISP y viceversa.</p>
+                <h4>Modem DSL:</h4>
+                <p>Utiliza pares de cobre telefonico. Velocidades de hasta 100 Mbps descarga / 20 Mbps carga. Distancia maxima: 3km desde la central telefonica.</p>
+                <h4>Modem de cable:</h4>
+                <p>Utiliza la red coaxial de television por cable. Velocidades de hasta 1 Gbps descarga. Comparte ancho de banda con vecinos en el mismo nodo.</p>
+                <h4>Modem de fibra (ONT):</h4>
+                <p>Terminal de red optica que convierte señal optica a electrica. Velocidades simetricas de hasta 10 Gbps. Menor latencia. Es el preferido para CCTV profesional por su estabilidad.</p>
+                <div class="callout-warning callout"><b>Importante:</b> El modem NO es un router. Solo realiza conversion de señales. Para NAT, firewall y enrutamiento se necesita un router adicional.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">4</span>
+                Access Point vs Repeater
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Access Point (AP):</h4>
+                <p>Dispositivo que conecta dispositivos inalambricos a una red cableada. Funciona como puente entre la red WiFi y la red Ethernet. No amplifica la senal; la genera desde cero conectada al switch/router por cable. Rango: 30-100m en interiores.</p>
+                <h4>Repeater (repetidor):</h4>
+                <p>Recibe la senal WiFi existente y la retransmite para ampliar el rango. No tiene conexion cableada. <b>Desventaja:</b> reduce la velocidad a la mitad porque usa el mismo canal para recepcion y transmision.</p>
+                <h4>En CCTV:</h4>
+                <p>Las camaras WiFi profesionales se conectan a un <b>Access Point dedicado</b> con conexion cableada al switch PoE. Los repetidores NO son recomendados para video por la perdida de ancho de banda.</p>
+                <div class="tip-box tip-green">
+                  <div class="tip-icon">NOTA</div>
+                  <div>Para camaras WiFi en CCTV, siempre use Access Points con alimentacion PoE conectados por cable al switch. Los repetidores introducen latencia inaceptable para video en tiempo real.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">5</span>
+                Firewall: hardware vs software
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>El <b>firewall</b> filtra el trafico de red segun reglas de seguridad predefinidas, bloqueando accesos no autorizados y permitiendo conexiones legitimas.</p>
+                <h4>Firewall de hardware:</h4>
+                <p>Dispositivo fisico dedicado. Alto rendimiento, maneja miles de conexiones simultaneas. Ideal para empresas. Ejemplo: Cisco ASA, FortiGate, MikroTik.</p>
+                <h4>Firewall de software:</h4>
+                <p>Programa instalado en una computadora. Windows Firewall, iptables en Linux, ufw. Adecuado para proteger un solo equipo.</p>
+                <h4>Firewall de next-generation (NGFW):</h4>
+                <p>Incluye inspeccion profunda de paquetes (DPI), prevencion de intrusiones (IPS), filtrado de aplicaciones y antidatos. Recomendado para redes CCTV con acceso remoto.</p>
+                <div class="callout-danger callout"><b>Seguridad CCTV:</b> Sin firewall, las camaras IP son vulnerables a accesos no autorizados. Se estima que el 70% de camaras IP expuestas a Internet sin firewall han sido comprometidas.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">6</span>
+                Dispositivos activos vs pasivos
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Dispositivos activos:</h4>
+                <p>Requieren energia electrica para funcionar. Procesan, filtran, amplifican o transforman la senal de red. Ejemplos: router, switch, modem, access point, firewall, repetidor, NVR.</p>
+                <h4>Dispositivos pasivos:</h4>
+                <p>No requieren energia electrica. Simplemente permiten o guian la transmision de la senal. Ejemplos: cables UTP, fibra optica, conectores RJ45, panels de parcheo, regletas, canaletas.</p>
+                <h4>Dispositivos de transicion:</h4>
+                <p>Algunos dispositivos pueden ser activos o pasivos segun su funcion: un cable coaxial es pasivo, pero un amplificador coaxial es activo. Un panel de parcheo es pasivo, pero un patch panel con jitter es activo.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">7</span>
+                Tarjeta de interfaz de red (NIC)
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>La <b>NIC</b> (Network Interface Card) es el componente que permite a un dispositivo conectarse a una red. Puede ser integrada (embebida en la placa madre) o externa (USB, PCIe).</p>
+                <h4>Tipos:</h4>
+                <p><b>NIC cableada Ethernet:</b> Puertos RJ45. Velocidades de 10/100/1000 Mbps (Gigabit) hasta 10 Gbps. La mayoria de PCs modernas traen Gigabit integrado.</p>
+                <p><b>NIC inalambrica Wi-Fi:</b> Adaptadores 802.11ac (Wi-Fi 5) o 802.11ax (Wi-Fi 6). Velocidades teoricas de hasta 9.6 Gbps.</p>
+                <p><b>NIC Fibra Optica:</b> Tarjetas con puerto SFP/SFP+ para conexiones de alta velocidad. Usadas en servidores y NVRs.</p>
+                <div class="tip-box tip-orange">
+                  <div class="tip-icon">TIP</div>
+                  <div>Para servidores de grabacion CCTV, se recomienda NIC de doble puerto Gigabit para redundancia (failover) y separar el trafico de camaras del trafico de red general.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Diagrama: Dispositivos en una red CCTV</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">
+              <!-- ISP Cloud -->
+              <ellipse cx="350" cy="40" rx="100" ry="25" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="350" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#1565c0">ISP / Internet</text>
+
+              <!-- Modem -->
+              <rect x="305" y="80" width="90" height="45" rx="8" fill="white" stroke="#ef6c00" stroke-width="2"/>
+              <text x="350" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#ef6c00">Modem</text>
+              <text x="350" y="115" text-anchor="middle" font-size="8" fill="#607d8b">Fibra/DSL/Cable</text>
+              <line x1="350" y1="65" x2="350" y2="80" stroke="#1565c0" stroke-width="2"/>
+
+              <!-- Router -->
+              <rect x="305" y="145" width="90" height="45" rx="8" fill="white" stroke="#1565c0" stroke-width="2"/>
+              <text x="350" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1565c0">Router</text>
+              <text x="350" y="180" text-anchor="middle" font-size="8" fill="#607d8b">NAT / DHCP / VPN</text>
+              <line x1="350" y1="125" x2="350" y2="145" stroke="#1565c0" stroke-width="2"/>
+
+              <!-- Firewall -->
+              <rect x="440" y="145" width="80" height="45" rx="8" fill="white" stroke="#c62828" stroke-width="2"/>
+              <text x="480" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#c62828">Firewall</text>
+              <text x="480" y="180" text-anchor="middle" font-size="8" fill="#607d8b">NGFW/IPS</text>
+              <line x1="395" y1="167" x2="440" y2="167" stroke="#c62828" stroke-width="2" stroke-dasharray="4,2"/>
+
+              <!-- Switch Datos -->
+              <rect x="180" y="220" width="110" height="45" rx="8" fill="white" stroke="#2e7d32" stroke-width="2"/>
+              <text x="235" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d32">Switch Datos</text>
+              <text x="235" y="255" text-anchor="middle" font-size="8" fill="#607d8b">VLAN 10 - 8 puertos</text>
+              <line x1="320" y1="190" x2="260" y2="220" stroke="#2e7d32" stroke-width="2"/>
+
+              <!-- Switch PoE -->
+              <rect x="400" y="220" width="120" height="45" rx="8" fill="white" stroke="#00695c" stroke-width="2"/>
+              <text x="460" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">Switch PoE</text>
+              <text x="460" y="255" text-anchor="middle" font-size="8" fill="#607d8b">VLAN 20 - 24 puertos</text>
+              <line x1="375" y1="190" x2="430" y2="220" stroke="#00695c" stroke-width="2"/>
+
+              <!-- PCs -->
+              <rect x="110" y="295" width="50" height="35" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="135" y="315" text-anchor="middle" font-size="8" fill="#2e7d32">PC1</text>
+              <line x1="210" y1="265" x2="150" y2="295" stroke="#66bb6a" stroke-width="1.5"/>
+
+              <rect x="185" y="295" width="50" height="35" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="210" y="315" text-anchor="middle" font-size="8" fill="#2e7d32">PC2</text>
+              <line x1="235" y1="265" x2="210" y2="295" stroke="#66bb6a" stroke-width="1.5"/>
+
+              <rect x="260" y="295" width="50" height="35" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="285" y="315" text-anchor="middle" font-size="8" fill="#2e7d32">NVR</text>
+              <line x1="260" y1="265" x2="285" y2="295" stroke="#66bb6a" stroke-width="1.5"/>
+
+              <!-- Cameras -->
+              <rect x="390" y="295" width="50" height="35" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+              <text x="415" y="315" text-anchor="middle" font-size="8" fill="#00695c">CAM1</text>
+              <line x1="440" y1="265" x2="415" y2="295" stroke="#00695c" stroke-width="1.5"/>
+
+              <rect x="460" y="295" width="50" height="35" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+              <text x="485" y="315" text-anchor="middle" font-size="8" fill="#00695c">CAM2</text>
+              <line x1="470" y1="265" x2="485" y2="295" stroke="#00695c" stroke-width="1.5"/>
+
+              <rect x="530" y="295" width="50" height="35" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+              <text x="555" y="315" text-anchor="middle" font-size="8" fill="#00695c">CAM3</text>
+              <line x1="490" y1="265" x2="555" y2="295" stroke="#00695c" stroke-width="1.5"/>
+
+              <!-- Access Point -->
+              <circle cx="80" cy="260" r="18" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="80" y="264" text-anchor="middle" font-size="7" font-weight="700" fill="#1565c0">AP</text>
+              <line x1="180" y1="245" x2="98" y2="255" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="80" y="290" text-anchor="middle" font-size="7" fill="#607d8b">WiFi</text>
+            </svg>
+          </div>
+
+          <h3 style="margin-top:24px">Diagrama: Capas del modelo OSI y dispositivos</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+              <!-- Layer 7-5 -->
+              <rect x="30" y="10" width="140" height="50" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+              <text x="100" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#6a1b9a">Capas 7-5</text>
+              <text x="100" y="48" text-anchor="middle" font-size="8" fill="#607d8b">Aplicacion / Presentacion / Sesion</text>
+              <text x="200" y="30" font-size="9" fill="#37474f">Firewall NGFW</text>
+
+              <!-- Layer 4 -->
+              <rect x="30" y="70" width="140" height="50" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="100" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#1565c0">Capa 4</text>
+              <text x="100" y="108" text-anchor="middle" font-size="8" fill="#607d8b">Transporte (TCP/UDP)</text>
+              <text x="200" y="90" font-size="9" fill="#37474f">Load Balancer</text>
+
+              <!-- Layer 3 -->
+              <rect x="30" y="130" width="140" height="50" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="100" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d32">Capa 3</text>
+              <text x="100" y="168" text-anchor="middle" font-size="8" fill="#607d8b">Red (IP)</text>
+              <text x="200" y="150" font-size="9" fill="#37474f" font-weight="700">Router</text>
+
+              <!-- Layer 2 -->
+              <rect x="30" y="190" width="140" height="50" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+              <text x="100" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#ef6c00">Capa 2</text>
+              <text x="100" y="228" text-anchor="middle" font-size="8" fill="#607d8b">Enlace (MAC)</text>
+              <text x="200" y="210" font-size="9" fill="#37474f" font-weight="700">Switch</text>
+
+              <!-- Layer 1 -->
+              <rect x="30" y="250" width="140" height="50" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+              <text x="100" y="270" text-anchor="middle" font-size="10" font-weight="700" fill="#c62828">Capa 1</text>
+              <text x="100" y="288" text-anchor="middle" font-size="8" fill="#607d8b">Fisica (cables)</text>
+              <text x="200" y="270" font-size="9" fill="#37474f">Hub / Cable / NIC</text>
+
+              <!-- Arrows -->
+              <line x1="100" y1="60" x2="100" y2="70" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <line x1="100" y1="120" x2="100" y2="130" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <line x1="100" y1="180" x2="100" y2="190" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <line x1="100" y1="240" x2="100" y2="250" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <defs>
+                <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#90a4ae"/>
+                </marker>
+              </defs>
+
+              <!-- Labels -->
+              <text x="350" y="155" font-size="11" font-weight="700" fill="#0d1b3e">Dispositivos por capa:</text>
+              <text x="350" y="180" font-size="9" fill="#6a1b9a">- Firewall NGFW: capas 3-7</text>
+              <text x="350" y="200" font-size="9" fill="#2e7d32">- Router: capa 3 (IP)</text>
+              <text x="350" y="220" font-size="9" fill="#ef6c00">- Switch: capa 2 (MAC)</text>
+              <text x="350" y="240" font-size="9" fill="#c62828">- Hub: capa 1 (Fisica)</text>
+              <text x="350" y="270" font-size="9" fill="#1565c0">- NIC: capa 1-2</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Tabla comparativa: Dispositivos de red</h3>
+          <table class="info-table">
+            <thead>
+              <tr><th>Dispositivo</th><th>Capa OSI</th><th>Funcion principal</th><th>Direccion utilizada</th><th>Uso en CCTV</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Hub</b></td><td>Capa 1</td><td>Replicar senal a todos los puertos</td><td>No aplica</td><td>Obsoleto, no usar</td></tr>
+              <tr><td><b>Switch</b></td><td>Capa 2</td><td>Conectar dispositivos en la misma LAN</td><td>MAC</td><td>Conexion de camaras IP</td></tr>
+              <tr><td><b>Switch PoE</b></td><td>Capa 2</td><td>Conectar + alimentar dispositivos</td><td>MAC</td><td>Alimentar camaras IP</td></tr>
+              <tr><td><b>Router</b></td><td>Capa 3</td><td>Enrutar entre redes distintas</td><td>IP</td><td>Acceso remoto / Internet</td></tr>
+              <tr><td><b>Firewall</b></td><td>Capa 3-7</td><td>Filtrar y proteger trafico</td><td>IP/Puerto/App</td><td>Proteger camaras de hackeos</td></tr>
+              <tr><td><b>Access Point</b></td><td>Capa 2</td><td>Puente WiFi-Ethernet</td><td>MAC</td><td>Camaras inalambricas</td></tr>
+              <tr><td><b>Modem</b></td><td>Capa 1</td><td>Convertir senal del ISP</td><td>No aplica</td><td>Conexion a Internet</td></tr>
+              <tr><td><b>NIC</b></td><td>Capa 1-2</td><td>Conectar dispositivo a la red</td><td>MAC</td><td>Computadoras, NVR</td></tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin-top:24px">Comparativa: Switch gestionado vs no gestionado</h3>
+          <div class="compare-grid">
+            <div class="compare-card pro">
+              <h4>Switch No Gestionado</h4>
+              <ul>
+                <li>Plug-and-play, sin configuracion</li>
+                <li>Bajo costo ($15-$80)</li>
+                <li>Todos los puertos en misma VLAN</li>
+                <li>Sin QoS ni priorizacion</li>
+                <li>Ideal para redes de hogar</li>
+                <li>Sin monitoreo de trafico</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>Switch Gestionado</h4>
+              <ul>
+                <li>Requiere configuracion inicial</li>
+                <li>Costo mayor ($100-$2000+)</li>
+                <li>VLANs para separar trafico</li>
+                <li>QoS para priorizar video</li>
+                <li>Port mirroring para monitoreo</li>
+                <li>SNMP para administracion remota</li>
+                <li class="highlight">Recomendado para CCTV</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-info callout" style="margin-top:16px">
+            <b>Especificacion clave CCTV:</b> Un switch PoE gestionado para 16 camaras IP de 4MP a 15fps necesita un ancho de banda minimo de 64 Mbps (16 x 4Mbps) en la VLAN de video, mas un 20% de margen = 77 Mbps minimos.
+          </div>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Guia paso a paso: Configurar un switch gestionado para CCTV</h3>
+          <ol class="steps">
+            <li><b>Acceder a la consola:</b> Conectar un PC al puerto de gestion del switch con cable serial (RS232) o a traves de la IP por defecto via navegador web (ej: 192.168.1.1). Ingresar credenciales de fabrica.</li>
+            <li><b>Definir VLANs:</b> Crear VLAN 10 para datos corporativos y VLAN 20 para camaras CCTV. Asignar los puertos 1-8 a VLAN 10 y los puertos 9-24 a VLAN 20. Esto separa el trafico logicamente.</li>
+            <li><b>Configurar PoE:</b> En el menu PoE, habilitar alimentacion en los puertos 9-24 (camaras). Verificar que cada puerto entrega maximo 30W (PoE+). Establecer limite de potencia total segun la fuente del switch.</li>
+            <li><b>Establecer QoS:</b> Configurar prioridad alta para la VLAN 20 (video). Asignar DSCP marking: EF (Expedited Forwarding) para trafico de video. Esto garantiza que el video no se pierda ante congestion.</li>
+            <li><b>Habilitar port mirroring:</b> Configurar el puerto 24 como puerto de espejo (mirror) para copiar todo el trafico de los puertos de camaras hacia un PC de monitoreo o IDS.</li>
+            <li><b>Guardar y respaldar:</b> Guardar la configuracion (write memory). Exportar el archivo de configuracion como respaldo. Cambiar la contrasena por defecto.</li>
+            <li><b>Verificar:</b> Conectar 2-3 camaras IP a los puertos PoE. Verificar que reciben energia, obtienen IP por DHCP y el video llega al NVR. Revisar estadisticas de trafico en la interfaz web del switch.</li>
+          </ol>
+
+          <div class="tip-box tip-green">
+            <div class="tip-icon">NOTA</div>
+            <div>Siempre documente la asignacion de puertos y VLANs en una tabla fisica pegada al rack. Esto facilita el mantenimiento y la resolucion de problemas futuros.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Una empresa de logistica necesita instalar 24 camaras IP PoE en su bodega de 2000m2, 2 NVR de 16 canales cada uno, 10 PCs de oficina y acceso WiFi para el personal. La bodega tiene 3 zonas: oficina administrativa, zona de carga y zona de almacenamiento.</p>
+          <h4>Analisis de requisitos</h4>
+          <p><b>Dispositivos activos:</b> 24 camaras IP PoE (max 15W c/u = 360W total) + 2 NVR + 10 PCs + 2 Access Points = 38 dispositivos.<br>
+          <b>Ancho de banda camaras:</b> 24 camaras x 4Mbps = 96Mbps en zona de video.<br>
+          <b>Alcance:</b> Bodega de 2000m2 con maximo 80m entre puntos. Necesita switches en cada zona.</p>
+          <h4>Dispositivos seleccionados</h4>
+          <p><b>Router:</b> MikroTik RB4011 (10 puertos Gigabit, VPN, QoS, firewall integrado).<br>
+          <b>Switch Principal:</b> Ubiquiti USW-24-PoE (24 puertos, PoE, gestionado, VLANs).<br>
+          <b>Switch Zona Carga:</b> TP-Link TL-SG2210MP (8 puertos PoE+).<br>
+          <b>Access Points:</b> 2x Ubiquiti UAP-AC-LR (cobertura de larga distancia para bodega).<br>
+          <b>Firewall:</b> Software UFW en un mini-PC dedicado entre router e Internet.</p>
+          <h4>Arquitectura implementada</h4>
+          <p>1. Router como borde con firewall UFW y VPN site-to-site para acceso remoto.<br>
+          2. Switch principal en rack de oficina: puertos 1-10 para PCs (VLAN 10), puertos 11-24 para camaras zona oficina y almacenamiento (VLAN 20).<br>
+          3. Switch secundario en zona de carga conectado por troncal (trunk) al switch principal. Puertos 1-8 para camaras zona carga (VLAN 20).<br>
+          4. Access Points en VLAN 30 (visitantes) y VLAN 40 (empleados).<br>
+          5. NVR1 graba canales 1-12, NVR2 graba canales 13-24. Ambos en VLAN 20.</p>
+          <div class="callout-success callout"><b>Resultado:</b> 24 camaras operando a 30fps, grabacion continua con 45 dias de retencion, acceso remoto seguro via VPN desde el celular del gerente, y separacion completa del trafico de video vs datos.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Configura un switch gestionado virtual (puedes usar GNS3 o Packet Tracer) creando 3 VLANs: una para datos, una para camaras y una para invitados. Asigna puertos, configura trunk entre dos switches virtuales y verifica que los dispositivos en VLANs distintas no puedan comunicarse entre si sin pasar por el router (inter-VLAN routing).</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>1. ¿Que dispositivo enruta paquetes entre dos redes utilizando direcciones IP?</strong>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) Switch</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) Hub</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) Router</label>
+        <label class="opt"><input type="radio" name="q1" value="D"> D) Modem</label>
+        <div class="explanation">El router opera en la capa 3 del OSI y usa direcciones IP para tomar decisiones de enrutamiento entre redes distintas, como la LAN local e Internet.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>2. ¿Cual es la diferencia principal entre un hub y un switch?</strong>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) El hub es mas rapido</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) El switch envia datos solo al puerto de destino usando MAC; el hub replica a todos</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) El switch no necesita energia</label>
+        <label class="opt"><input type="radio" name="q2" value="D"> D) No hay diferencia</label>
+        <div class="explanation">El switch learning la tabla MAC y envia tramas solo al puerto del destinatario, reduciendo colisiones. El hub (repetidor) envia los datos a TODOS los puertos generando trafico innecesario.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>3. ¿Que dispositivo extiende el rango de una red WiFi manteniendo conexion cableada al switch?</strong>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) Access Point</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) Repeater</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) Modem</label>
+        <label class="opt"><input type="radio" name="q3" value="D"> D) NIC</label>
+        <div class="explanation">El Access Point (AP) genera senal WiFi nueva conectada por cable al switch/router. El repeater solo amplifica la senal existente reduciendo el ancho de banda a la mitad.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>4. ¿Que puerto utiliza el protocolo HTTP por defecto?</strong>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) 21</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) 25</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) 443</label>
+        <label class="opt"><input type="radio" name="q4" value="D"> D) 80</label>
+        <div class="explanation">HTTP (HyperText Transfer Protocol) utiliza el puerto TCP 80 por defecto. HTTPS utiliza el puerto 443 con cifrado SSL/TLS.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>5. ¿Que tipo de switch es ideal para alimentar camaras IP en CCTV?</strong>
+        <label class="opt"><input type="radio" name="q5" value="A"> A) Switch no gestionado de 5 puertos</label>
+        <label class="opt"><input type="radio" name="q5" value="B"> B) Switch de capa 3</label>
+        <label class="opt"><input type="radio" name="q5" value="C"> C) Switch PoE gestionado</label>
+        <label class="opt"><input type="radio" name="q5" value="D"> D) Switch modular de 48 puertos</label>
+        <div class="explanation">El switch PoE gestionado proporciona energia electrica a traves del cable Ethernet (eliminando necesidad de cables de poder) y permite configurar VLANs y QoS para optimizar el trafico de video.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>6. ¿En que capa del modelo OSI opera un switch basico?</strong>
+        <label class="opt"><input type="radio" name="q6" value="A"> A) Capa 1 - Fisica</label>
+        <label class="opt"><input type="radio" name="q6" value="B"> B) Capa 2 - Enlace de datos</label>
+        <label class="opt"><input type="radio" name="q6" value="C"> C) Capa 3 - Red</label>
+        <label class="opt"><input type="radio" name="q6" value="D"> D) Capa 4 - Transporte</label>
+        <div class="explanation">Un switch basico opera en la capa 2 (Enlace de datos) usando direcciones MAC para tomar decisiones de forwarding. Los switches de capa 3 (L3 switches) tambien pueden enrutar.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>7. ¿Que estandar IEEE define la alimentacion Power over Ethernet (PoE) basica?</strong>
+        <label class="opt"><input type="radio" name="q7" value="A"> A) IEEE 802.3af</label>
+        <label class="opt"><input type="radio" name="q7" value="B"> B) IEEE 802.11ac</label>
+        <label class="opt"><input type="radio" name="q7" value="C"> C) IEEE 802.1Q</label>
+        <label class="opt"><input type="radio" name="q7" value="D"> D) IEEE 802.3u</label>
+        <div class="explanation">IEEE 802.3af es el estandar original de PoE que suministra hasta 15.4W por puerto. IEEE 802.3at (PoE+) aumenta a 30W. 802.3bt (PoE++) llega hasta 90W.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>8. ¿Que dispositivo convierte la senal analogica del ISP en digital para su uso en la red local?</strong>
+        <label class="opt"><input type="radio" name="q8" value="A"> A) Router</label>
+        <label class="opt"><input type="radio" name="q8" value="B"> B) Switch</label>
+        <label class="opt"><input type="radio" name="q8" value="C"> C) Access Point</label>
+        <label class="opt"><input type="radio" name="q8" value="D"> D) Modem</label>
+        <div class="explanation">El modem (Modulador-Demodulador) convierte señales digitales de la red en analogicas para el medio del ISP (coaxial, cobre, fibra) y viceversa.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>9. ¿Que significa que un switch tiene una tabla MAC de 8K entradas?</strong>
+        <label class="opt"><input type="radio" name="q9" value="A"> A) Tiene 8000 puertos</label>
+        <label class="opt"><input type="radio" name="q9" value="B"> B) Puede aprender y almacenar direcciones MAC de hasta 8000 dispositivos</label>
+        <label class="opt"><input type="radio" name="q9" value="C"> C) Tiene 8GB de memoria</label>
+        <label class="opt"><input type="radio" name="q9" value="D"> D) Funciona a 8000 Mbps</label>
+        <div class="explanation">La tabla MAC (CAM table) almacena las direcciones MAC aprendidas y el puerto asociado. 8K entradas significa que puede manejar hasta 8000 dispositivos unicos antes de empezar a hacer flooding.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>10. ¿Cual es la diferencia entre un firewall de hardware y uno de software?</strong>
+        <label class="opt"><input type="radio" name="q10" value="A"> A) El de hardware es menos seguro</label>
+        <label class="opt"><input type="radio" name="q10" value="B"> B) No existe diferencia</label>
+        <label class="opt"><input type="radio" name="q10" value="C"> C) El de hardware es un dispositivo dedicado de alto rendimiento; el de software es un programa en un SO</label>
+        <label class="opt"><input type="radio" name="q10" value="D"> D) El de software solo funciona en Windows</label>
+        <div class="explanation">El firewall de hardware es un equipo fisico dedicado con procesamiento optimizado para filtrado de trafico. El de software (como iptables, Windows Firewall) se instala en un sistema operativo y comparte recursos con otras aplicaciones.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>11. ¿Que es una VLAN?</strong>
+        <label class="opt"><input type="radio" name="q11" value="A"> A) Red local virtual que separa logicalmente dispositivos en el mismo switch fisico</label>
+        <label class="opt"><input type="radio" name="q11" value="B"> B) Un tipo de cable de red</label>
+        <label class="opt"><input type="radio" name="q11" value="C"> C) Un protocolo de seguridad</label>
+        <label class="opt"><input type="radio" name="q11" value="D"> D) Una velocidad de transmision</label>
+        <div class="explanation">VLAN (Virtual LAN, definida en IEEE 802.1Q) permite dividir un switch fisico en multiples redes logicas. Los dispositivos en VLANs distintas no se comunican directamente sin pasar por un router.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>12. ¿Que dispositivos son considerados pasivos en una red?</strong>
+        <label class="opt"><input type="radio" name="q12" value="A"> A) Router, switch y firewall</label>
+        <label class="opt"><input type="radio" name="q12" value="B"> B) Cables UTP, conectores RJ45 y paneles de parcheo</label>
+        <label class="opt"><input type="radio" name="q12" value="C"> C) Modem, access point y NVR</label>
+        <label class="opt"><input type="radio" name="q12" value="D"> D) Todos los dispositivos de red</label>
+        <div class="explanation">Los dispositivos pasivos no requieren energia electrica para funcionar. Simplemente conducen o guian la senal. Los cables, conectores, canaletas y regletas son ejemplos de componentes pasivos.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>13. ¿Que dispositivo permite a una camara IP conectarse a la red de forma inalambrica?</strong>
+        <label class="opt"><input type="radio" name="q13" value="A"> A) Modem DSL</label>
+        <label class="opt"><input type="radio" name="q13" value="B"> B) Hub de 24 puertos</label>
+        <label class="opt"><input type="radio" name="q13" value="C"> C) Repeater WiFi</label>
+        <label class="opt"><input type="radio" name="q13" value="D"> D) Access Point WiFi con PoE</label>
+        <div class="explanation">El Access Point WiFi con PoE es el dispositivo correcto: proporciona conectividad inalambrica y energia a traves del mismo cable. El repeater no es recomendable para video por la perdida de ancho de banda.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>14. ¿Que servicio de red asigna direcciones IP automaticamente a las camaras IP?</strong>
+        <label class="opt"><input type="radio" name="q14" value="A"> A) DHCP</label>
+        <label class="opt"><input type="radio" name="q14" value="B"> B) DNS</label>
+        <label class="opt"><input type="radio" name="q14" value="C"> C) SNMP</label>
+        <label class="opt"><input type="radio" name="q14" value="D"> D) FTP</label>
+        <div class="explanation">DHCP (Dynamic Host Configuration Protocol) asigna automaticamente direcciones IP, mascara de subred, gateway y servidor DNS a los dispositivos cuando se conectan a la red.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>15. ¿Cual es la potencia maxima que puede entregar un puerto PoE segun el estandar 802.3at (PoE+)?</strong>
+        <label class="opt"><input type="radio" name="q15" value="A"> A) 7.5W</label>
+        <label class="opt"><input type="radio" name="q15" value="B"> B) 15.4W</label>
+        <label class="opt"><input type="radio" name="q15" value="C"> C) 30W</label>
+        <label class="opt"><input type="radio" name="q15" value="D"> D) 60W</label>
+        <div class="explanation">IEEE 802.3at (PoE+) entrega hasta 30W por puerto. IEEE 802.3af (PoE basico) entrega 15.4W. IEEE 802.3bt (PoE++) entrega hasta 60-90W.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>16. ¿Que permite el port mirroring en un switch gestionado?</strong>
+        <label class="opt"><input type="radio" name="q16" value="A"> A) Conectar mas dispositivos a un puerto</label>
+        <label class="opt"><input type="radio" name="q16" value="B"> B) Copiar todo el trafico de un puerto a otro para monitoreo</label>
+        <label class="opt"><input type="radio" name="q16" value="C"> C) Aumentar la velocidad del puerto</label>
+        <label class="opt"><input type="radio" name="q16" value="D"> D) Desactivar puertos no usados</label>
+        <div class="explanation">El port mirroring (SPAN) redirige una copia del trafico de uno o mas puertos a un puerto designado, donde se conecta un analizador de paquetes (sniffer) o sistema IDS para monitoreo de seguridad.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>17. ¿Que tipo de modem ofrece la mayor velocidad simetrica para CCTV?</strong>
+        <label class="opt"><input type="radio" name="q17" value="A"> A) Modem DSL</label>
+        <label class="opt"><input type="radio" name="q17" value="B"> B) Modem de cable (HFC)</label>
+        <label class="opt"><input type="radio" name="q17" value="C"> C) Modem satelital</label>
+        <label class="opt"><input type="radio" name="q17" value="D"> D) Modem de fibra optica (ONT)</label>
+        <div class="explanation">La fibra optica (ONT) ofrece velocidades simetricas (igual subida que bajada) de hasta 10 Gbps con latencia minima. Ideal para subir video de camaras CCTV a la nube.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>18. ¿Que es un NVR en un sistema de videovigilancia?</strong>
+        <label class="opt"><input type="radio" name="q18" value="A"> A) Network Video Recorder - servidor que graba y almacena video de camaras IP</label>
+        <label class="opt"><input type="radio" name="q18" value="B"> B) Network Voice Recorder - grabador de audio</label>
+        <label class="opt"><input type="radio" name="q18" value="C"> C) Nuevo Video Router - enrutador de video</label>
+        <label class="opt"><input type="radio" name="q18" value="D"> D) Network Video Receiver - receptor de senal analogica</label>
+        <div class="explanation">NVR (Network Video Recorder) es un dispositivo dedicado o servidor que recibe, comprime y almacena el flujo de video de camaras IP a traves de la red. Es el corazon de un sistema CCTV IP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>19. ¿Que funcion cumple QoS en un switch para CCTV?</strong>
+        <label class="opt"><input type="radio" name="q19" value="A"> A) Aumenta la velocidad maxima del puerto</label>
+        <label class="opt"><input type="radio" name="q19" value="B"> B) Cifra el trafico de video</label>
+        <label class="opt"><input type="radio" name="q19" value="C"> C) Prioriza el trafico de video sobre otros tipos de datos</label>
+        <label class="opt"><input type="radio" name="q19" value="D"> D) Asigna direcciones IP a las camaras</label>
+        <div class="explanation">QoS (Quality of Service) permite clasificar y priorizar el trafico. En CCTV, el trafico de video se marca con alta prioridad para que no se pierdan cuadros cuando la red esta congestionada.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>20. En una red CCTV con 24 camaras IP a 4Mbps cada una, cual es el ancho de banda minimo requerido en el trunk del switch?</strong>
+        <label class="opt"><input type="radio" name="q20" value="A"> A) 24 Mbps</label>
+        <label class="opt"><input type="radio" name="q20" value="B"> B) 96 Mbps (mas 20% margen = ~115 Mbps)</label>
+        <label class="opt"><input type="radio" name="q20" value="C"> C) 1000 Mbps exactos</label>
+        <label class="opt"><input type="radio" name="q20" value="D"> D) 10 Mbps</label>
+        <div class="explanation">24 camaras x 4Mbps = 96 Mbps de trafico de video. Se recomienda un 20% de margen para overhead de protocolo y picos de trafico: 96 x 1.20 = 115.2 Mbps minimos. Un trunk Gigabit (1000 Mbps) es suficiente.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_01/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_03/index.html">Siguiente</a>
+    </div>
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

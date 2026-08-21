@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 06 - Configuracion Basica de una Red LAN</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 06/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Configuracion Basica de una Red LAN</h1>
+    <p>Aprende a disenar, implementar y administrar una red de area local, desde la topologia en estrella hasta la comparticion de recursos y la verificacion de conectividad entre dispositivos.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra disenar una red LAN con topologia en estrella, configurar los dispositivos con IPs estaticas o dinamicas, verificar conectividad con herramientas de diagnostico, implementar comparticion de archivos e impresoras, y resolver problemas comunes de red.</p>
+      <div class="callout"><b>Meta:</b> Configurar una red LAN de 5 PCs comunicandose entre si, con comparticion de archivos y prueba de conectividad verificada.</div>
+    </section>
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>40 min - conceptos y topologia<br>70 min - practica guiada<br>30 min - comparticion de recursos<br>15 min - diagnostico y evaluacion</p>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container-06">
+        <button class="tab-btn active" data-tab="tab-concepts-06">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram-06">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples-06">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice-06">Practica</button>
+      </div>
+      <div id="tab-container-06">
+
+        <div id="tab-concepts-06" class="tab-content active">
+          <div class="accordion">
+            <div class="accordion-item open">
+              <button class="accordion-header">
+                <span class="acc-icon">01</span>Que es una LAN?
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Una LAN (Local Area Network) es una red de area local que conecta dispositivos dentro de un area geografica limitada: una oficina, un edificio, un piso o un campus pequeno.</p>
+                <div class="spec-grid">
+                  <div class="spec-item"><span class="spec-value">100m</span><span class="spec-label">Maximo cable UTP</span></div>
+                  <div class="spec-item"><span class="spec-value">1 Gbps</span><span class="spec-label">Velocidad comun</span></div>
+                  <div class="spec-item"><span class="spec-value">254</span><span class="spec-label">Hosts en /24</span></div>
+                  <div class="spec-item"><span class="spec-value">Baja</span><span class="spec-label">Latencia</span></div>
+                </div>
+                <div class="compare-grid">
+                  <div class="compare-card">
+                    <h4>Ventajas de una LAN</h4>
+                    <ul>
+                      <li>Alta velocidad de transferencia</li>
+                      <li>Baja latencia</li>
+                      <li>Costo de implementacion bajo</li>
+                      <li>Facil administracion</li>
+                      <li>Recursos compartidos (impresoras, archivos)</li>
+                    </ul>
+                  </div>
+                  <div class="compare-card con">
+                    <h4>Limitaciones</h4>
+                    <ul>
+                      <li>Alcance geografico limitado</li>
+                      <li>Requiere cableado o infraestructura</li>
+                      <li>Punto unico de fallo (switch)</li>
+                      <li>Escalabilidad limitada</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">02</span>Topologia en estrella
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>La topologia en estrella es la mas utilizada en LAN modernas. Todos los dispositivos se conectan a un punto central (switch o hub).</p>
+                <table class="info-table">
+                  <thead><tr><th>Caracteristica</th><th>Estrella (Switch)</th><th>Bus (Hub)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Punto central</td><td>Switch (inteligente)</td><td>Hub (no inteligente)</td></tr>
+                    <tr><td>Colisiones</td><td>Sin colisiones (full-duplex)</td><td>Colisiones frecuentes</td></tr>
+                    <tr><td>Rendimiento</td><td>Alto, cada puerto es un dominio</td><td>Bajo, todos comparten ancho de banda</td></tr>
+                    <tr><td>Diagnostico</td><td>Facil, se aislana el puerto defectuoso</td><td>Dificil, toda la red se ve afectada</td></tr>
+                    <tr class="highlight"><td>Uso actual</td><td>Estandar en todas las LAN</td><td>Obsoleto</td></tr>
+                  </tbody>
+                </table>
+                <div class="tip-box tip-blue">
+                  <span class="tip-icon">TIP</span>
+                  <div>El switch aprende las direcciones MAC de los dispositivos conectados y envia el trafico solo al puerto de destino, reduciendo colisiones y mejorando la seguridad.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">03</span>Comandos de verificacion
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <table class="info-table">
+                  <thead><tr><th>Comando</th><th>Sistema</th><th>Funcion</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>ipconfig</code></td><td>Windows</td><td>Muestra IP, mascara, gateway</td></tr>
+                    <tr><td><code>ipconfig /all</code></td><td>Windows</td><td>Info completa: DHCP, DNS, MAC, lease</td></tr>
+                    <tr><td><code>ping 192.168.1.1</code></td><td>Windows/Linux</td><td>Prueba conectividad con un host</td></tr>
+                    <tr><td><code>tracert 8.8.8.8</code></td><td>Windows</td><td>Muestra la ruta hasta el destino</td></tr>
+                    <tr><td><code>ip addr show</code></td><td>Linux</td><td>Muestra direcciones IP asignadas</td></tr>
+                    <tr><td><code>arp -a</code></td><td>Windows</td><td>Muestra tabla ARP (IP a MAC)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">04</span>Comparticion de archivos e impresoras
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p><b>SMB (Server Message Block):</b> Protocolo used para compartir archivos e impresoras en Windows. Usa los puertos 445 (TCP) y 137-139.</p>
+                <p><b>Pasos para compartir una carpeta en Windows:</b></p>
+                <ol>
+                  <li>Crear una carpeta y hacer clic derecho &gt; Propiedades</li>
+                  <li>Pestaña "Compartir" &gt; "Compartir..."</li>
+                  <li>Seleccionar usuarios y nivel de permisos (Lectura o Lectura/Escritura)</li>
+                  <li>La carpeta queda accesible via <code>\\IP_DEL_EQUIPO\nombre_carpeta</code></li>
+                </ol>
+                <div class="callout-warning callout"><b>Seguridad:</b> Nunca compartas la unidad completa C: o carpetas del sistema. Comparte solo carpetas especificas con los permisos minimos necesarios.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">05</span>Seguridad basica de LAN
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <ul>
+                  <li><b>Cambiar la IP por defecto del router:</b> Evita ataques conocidos (192.168.1.1 es el mas atacado).</li>
+                  <li><b>Actualizar firmware:</b> Mantener el switch y router con actualizaciones de seguridad.</li>
+                  <li><b>VLANs:</b> Separar el trafico de CCTV, corporativo y visitantes.</li>
+                  <li><b>802.1X:</b> Autenticacion de dispositivos antes de permitir acceso a la red.</li>
+                  <li><b>MAC Filtering:</b> Limitar dispositivos por direccion MAC (no es seguridad real, solo disuade).</li>
+                  <li><b>Firewall:</b> Controlar el trafico entrante y saliente.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">06</span>Problemas comunes y soluciones
+                <span class="arrow">&#9660;</span>
+              </div>
+              <div class="accordion-body">
+                <table class="info-table">
+                  <thead><tr><th>Problema</th><th>Sintoma</th><th>Solucion</th></tr></thead>
+                  <tbody>
+                    <tr><td>IP duplicada</td><td>Un dispositivo no puede conectarse, conflicto de IP</td><td>Asignar IPs unicas o revisar el servidor DHCP</td></tr>
+                    <tr><td>Cable defectuoso</td><td>LED del switch apagado en ese puerto</td><td>Reponchar cable o reemplazar conector RJ45</td></tr>
+                    <tr><td>Gateway incorrecto</td><td>Red local funciona pero no hay Internet</td><td>Verificar la IP del gateway con <code>ipconfig</code></td></tr>
+                    <tr><td>DNS no responde</td><td>Ping a IP funciona pero no a nombres</td><td>Cambiar DNS a 8.8.8.8 o 1.1.1.1</td></tr>
+                    <tr><td>Switch apagado</td><td>Todos los dispositivos desconectados</td><td>Verificar alimentacion electrica del switch</td></tr>
+                    <tr><td>Subred incompatible</td><td>Dispositivos en distintas subredes no se ven</td><td>Verificar que todos tengan la misma mascara /24</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">07</span>Protocolo ARP
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>ARP (Address Resolution Protocol) resuelve direcciones IP a direcciones MAC. Cuando un dispositivo quiere comunicarse con otro en la misma red, necesita conocer su MAC address.</p>
+                <p><b>Proceso:</b> El dispositivo emite un broadcast "quien tiene 192.168.1.10?" y el dueño de esa IP responde con su MAC address. La tabla ARP almacena estas asociaciones temporalmente.</p>
+                <div class="tip-box tip-green">
+                  <span class="tip-icon">TIP</span>
+                  <div>Ver la tabla ARP con <code>arp -a</code> en Windows o <code>arp -n</code> en Linux. Si hay entradas duplicadas o incompletas, puede haber un problema de red.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-diagram-06" class="tab-content">
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+              <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#0d1b3e">Topologia Estrella - Red LAN</text>
+
+              <!-- Switch central -->
+              <rect x="270" y="155" width="160" height="80" rx="14" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+              <text x="350" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1b3e">Switch</text>
+              <text x="350" y="205" text-anchor="middle" font-size="9" fill="#607d8b">8 puertos Gigabit</text>
+              <!-- LED indicators -->
+              <circle cx="290" cy="225" r="4" fill="#66bb6a"/>
+              <circle cx="305" cy="225" r="4" fill="#66bb6a"/>
+              <circle cx="320" cy="225" r="4" fill="#66bb6a"/>
+              <circle cx="335" cy="225" r="4" fill="#66bb6a"/>
+              <circle cx="350" cy="225" r="4" fill="#66bb6a"/>
+              <circle cx="365" cy="225" r="4" fill="#90a4ae"/>
+              <circle cx="380" cy="225" r="4" fill="#90a4ae"/>
+              <circle cx="395" cy="225" r="4" fill="#90a4ae"/>
+
+              <!-- Router -->
+              <rect x="270" y="40" width="160" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="350" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b3e">Router / Gateway</text>
+              <text x="350" y="82" text-anchor="middle" font-size="9" fill="#607d8b">192.168.1.1</text>
+              <line x1="350" y1="100" x2="350" y2="155" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6,3"/>
+
+              <!-- Internet cloud -->
+              <ellipse cx="350" cy="15" rx="60" ry="15" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+              <text x="350" y="19" text-anchor="middle" font-size="8" fill="#6a1b9a" font-weight="700">Internet</text>
+
+              <!-- PC 1 - top left -->
+              <line x1="290" y1="175" x2="100" y2="120" stroke="#1565c0" stroke-width="2"/>
+              <rect x="30" y="95" width="140" height="60" rx="10" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="100" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">PC-01 (Administrador)</text>
+              <text x="100" y="135" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.10</text>
+              <text x="100" y="148" text-anchor="middle" font-size="7" fill="#2e7d32">Windows 10</text>
+
+              <!-- PC 2 - left -->
+              <line x1="290" y1="185" x2="70" y2="250" stroke="#1565c0" stroke-width="2"/>
+              <rect x="10" y="225" width="140" height="60" rx="10" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="80" y="248" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">PC-02 (Contabilidad)</text>
+              <text x="80" y="265" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.11</text>
+              <text x="80" y="278" text-anchor="middle" font-size="7" fill="#2e7d32">Windows 10</text>
+
+              <!-- PC 3 - bottom left -->
+              <line x1="310" y1="235" x2="120" y2="340" stroke="#1565c0" stroke-width="2"/>
+              <rect x="40" y="320" width="160" height="60" rx="10" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="120" y="343" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">PC-03 (Ventas)</text>
+              <text x="120" y="360" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.12</text>
+              <text x="120" y="373" text-anchor="middle" font-size="7" fill="#2e7d32">Ubuntu 22.04</text>
+
+              <!-- PC 4 - top right -->
+              <line x1="410" y1="175" x2="580" y2="120" stroke="#1565c0" stroke-width="2"/>
+              <rect x="530" y="95" width="140" height="60" rx="10" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="600" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">PC-04 (Inventario)</text>
+              <text x="600" y="135" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.13</text>
+              <text x="600" y="148" text-anchor="middle" font-size="7" fill="#2e7d32">Windows 10</text>
+
+              <!-- PC 5 - right -->
+              <line x1="410" y1="200" x2="570" y2="270" stroke="#1565c0" stroke-width="2"/>
+              <rect x="510" y="250" width="160" height="60" rx="10" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="590" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">PC-05 (Recepcion)</text>
+              <text x="590" y="290" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.14</text>
+              <text x="590" y="303" text-anchor="middle" font-size="7" fill="#2e7d32">Windows 10</text>
+
+              <!-- Printer -->
+              <line x1="390" y1="235" x2="530" y2="360" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5,3"/>
+              <rect x="460" y="340" width="150" height="50" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="535" y="362" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">Impresora</text>
+              <text x="535" y="378" text-anchor="middle" font-size="8" fill="#607d8b">192.168.1.20 (compartida)</text>
+            </svg>
+          </div>
+
+          <div style="margin-top:20px">
+            <div class="diagram-box">
+              <svg class="svg-diagram" viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg">
+                <text x="350" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#0d1b3e">Verificacion de conectividad: Flujo de diagnostico</text>
+
+                <!-- Step 1 -->
+                <rect x="20" y="45" width="150" height="70" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+                <text x="95" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">1. ipconfig</text>
+                <text x="95" y="85" text-anchor="middle" font-size="8" fill="#607d8b">Verificar IP local</text>
+                <text x="95" y="100" text-anchor="middle" font-size="8" fill="#607d8b">y mascara</text>
+
+                <!-- Arrow -->
+                <line x1="170" y1="80" x2="200" y2="80" stroke="#1565c0" stroke-width="2"/>
+                <polygon points="200,75 210,80 200,85" fill="#1565c0"/>
+
+                <!-- Step 2 -->
+                <rect x="210" y="45" width="150" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+                <text x="285" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">2. ping gateway</text>
+                <text x="285" y="85" text-anchor="middle" font-size="8" fill="#607d8b">Probar conexion al</text>
+                <text x="285" y="100" text-anchor="middle" font-size="8" fill="#607d8b">router (192.168.1.1)</text>
+
+                <!-- Arrow -->
+                <line x1="360" y1="80" x2="390" y2="80" stroke="#2e7d32" stroke-width="2"/>
+                <polygon points="390,75 400,80 390,85" fill="#2e7d32"/>
+
+                <!-- Step 3 -->
+                <rect x="400" y="45" width="150" height="70" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+                <text x="475" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">3. ping externo</text>
+                <text x="475" y="85" text-anchor="middle" font-size="8" fill="#607d8b">Probar conexion a</text>
+                <text x="475" y="100" text-anchor="middle" font-size="8" fill="#607d8b">Internet (8.8.8.8)</text>
+
+                <!-- Arrow -->
+                <line x1="550" y1="80" x2="580" y2="80" stroke="#ef6c00" stroke-width="2"/>
+                <polygon points="580,75 590,80 580,85" fill="#ef6c00"/>
+
+                <!-- Step 4 -->
+                <rect x="590" y="45" width="100" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+                <text x="640" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b3e">4. OK</text>
+                <text x="640" y="85" text-anchor="middle" font-size="8" fill="#607d8b">Red funcional</text>
+                <text x="640" y="100" text-anchor="middle" font-size="8" fill="#607d8b">y con Internet</text>
+
+                <!-- Legend -->
+                <text x="350" y="145" text-anchor="middle" font-size="9" fill="#607d8b">Si falla en algun paso, el problema esta en la capa anterior</text>
+                <rect x="100" y="158" width="500" height="2" rx="1" fill="#e0e7ee"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-examples-06" class="tab-content">
+          <h3>Tabla de asignacion de IP para una LAN de 5 PCs</h3>
+          <table class="info-table">
+            <thead><tr><th>Dispositivo</th><th>IP Asignada</th><th>Mascara</th><th>Gateway</th><th>DNS</th><th>Sistema</th></tr></thead>
+            <tbody>
+              <tr><td>Router/Gateway</td><td>192.168.1.1</td><td>255.255.255.0</td><td>-</td><td>-</td><td>Linux/OpenWrt</td></tr>
+              <tr><td>PC-01 Admin</td><td>192.168.1.10</td><td>255.255.255.0</td><td>192.168.1.1</td><td>8.8.8.8</td><td>Windows 10</td></tr>
+              <tr><td>PC-02 Contab.</td><td>192.168.1.11</td><td>255.255.255.0</td><td>192.168.1.1</td><td>8.8.8.8</td><td>Windows 10</td></tr>
+              <tr><td>PC-03 Ventas</td><td>192.168.1.12</td><td>255.255.255.0</td><td>192.168.1.1</td><td>8.8.8.8</td><td>Ubuntu 22.04</td></tr>
+              <tr><td>PC-04 Inven.</td><td>192.168.1.13</td><td>255.255.255.0</td><td>192.168.1.1</td><td>8.8.8.8</td><td>Windows 10</td></tr>
+              <tr class="highlight"><td>PC-05 Recepc.</td><td>192.168.1.14</td><td>255.255.255.0</td><td>192.168.1.1</td><td>8.8.8.8</td><td>Windows 10</td></tr>
+              <tr><td>Impresora</td><td>192.168.1.20</td><td>255.255.255.0</td><td>192.168.1.1</td><td>-</td><td>HP LaserJet</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Resultados de pruebas de conectividad</h3>
+          <table class="info-table">
+            <thead><tr><th>Prueba</th><th>Comando</th><th>Resultado esperado</th></tr></thead>
+            <tbody>
+              <tr><td>Loopback</td><td><code>ping 127.0.0.1</code></td><td>Reply from 127.0.0.1: bytes=32 time&lt;1ms</td></tr>
+              <tr><td>IP local</td><td><code>ping 192.168.1.10</code></td><td>Reply from 192.168.1.10: bytes=32 time&lt;1ms</td></tr>
+              <tr><td>Gateway</td><td><code>ping 192.168.1.1</code></td><td>Reply from 192.168.1.1: bytes=32 time=1ms</td></tr>
+              <tr><td>Otra PC</td><td><code>ping 192.168.1.11</code></td><td>Reply from 192.168.1.11: bytes=32 time&lt;1ms</td></tr>
+              <tr><td>Internet</td><td><code>ping 8.8.8.8</code></td><td>Reply from 8.8.8.8: bytes=32 time=15ms</td></tr>
+              <tr class="highlight"><td>DNS</td><td><code>ping www.google.com</code></td><td>Reply from 142.250.x.x: bytes=32 time=12ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-practice-06" class="tab-content">
+          <h3>Guia paso a paso: Configurar una LAN de 5 PCs desde cero</h3>
+          <ol class="steps">
+            <li class="step"><b>Preparar el hardware:</b> 1 switch de 8 puertos, 5 cables UTP Cat5e (cortos), 1 router o PC con tarjeta dual para actuar como gateway.</li>
+            <li class="step"><b>Conectar los cables:</b> Cada PC se conecta al switch con un cable UTP. El router/gateway tambien se conecta al switch. Verificar que los LEDs del switch se enciendan.</li>
+            <li class="step"><b>Configurar el router/gateway:</b> Asignar IP 192.168.1.1 con mascara /24. Habilitar DHCP server con pool 192.168.1.100 - 192.168.1.200.</li>
+            <li class="step"><b>Configurar PC-01 (Administrador):</b> IP estatica 192.168.1.10, mascara 255.255.255.0, gateway 192.168.1.1, DNS 8.8.8.8. Verificar con <code>ipconfig</code>.</li>
+            <li class="step"><b>Configurar PC-02 a PC-05:</b> Repetir el proceso con IPs 192.168.1.11, .12, .13 y .14 respectivamente.</li>
+            <li class="step"><b>Probar conectividad:</b> Desde cada PC, hacer ping al gateway, a las demas PCs y a un sitio web externo.</li>
+            <li class="step"><b>Compartir carpeta en PC-01:</b> Crear carpeta "Documentos_Compartidos", compartirla con permisos de lectura para "Todos". Verificar desde PC-02 con <code>\\192.168.1.10\Documentos_Compartidos</code>.</li>
+            <li class="step"><b>Compartir impresora:</b> Conectar impresora a PC-03, compartirla. En PC-05, agregar impresora de red con <code>\\192.168.1.12\HP_LaserJet</code>.</li>
+            <li class="step"><b>Verificar con arp:</b> Ejecutar <code>arp -a</code> en PC-01. La tabla ARP debe mostrar las IPs y MACs de las demas PCs.</li>
+            <li class="step"><b>Documentar resultados:</b> Capturar pantallas de ipconfig, ping y arp -a de cada equipo.</li>
+          </ol>
+
+          <div class="callout-success callout"><b>Criterio de exito:</b> Las 5 PCs deben hacer ping entre si y a Internet. La carpeta compartida debe ser accesible desde al menos 2 PCs. La impresora debe imprimir desde otra PC.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Una oficina pequena necesita configurar una red LAN para 5 estaciones de trabajo, una impresora compartida y acceso a Internet. El propietario tiene un router TP-Link, un switch de 8 puertos y 7 cables UTP Cat5e.</p>
+          <h4>Problemas encontrados durante la instalacion</h4>
+          <ol>
+            <li>PC-03 no obtiene IP por DHCP: el cable estaba mal ponchado (pines 1 y 2 sueltos).</li>
+            <li>PC-05 puede hacer ping al gateway pero no a Internet: el DNS estaba configurado incorrectamente (255.255.255.0 en vez de 8.8.8.8).</li>
+            <li>La impresora no se ve desde las otras PCs: el servicio "Compartir archivos e impresoras" estaba desactivado en el Firewall de Windows.</li>
+          </ol>
+          <h4>Soluciones aplicadas</h4>
+          <ol class="steps">
+            <li class="step"><b>Reponchado del cable:</b> Se reponcho el conector RJ45 de PC-03 con alicates ponchadores, verificando orden T568B. El tester confirmo continuidad en los 8 pines.</li>
+            <li class="step"><b>Correccion de DNS:</b> Se cambio el DNS de PC-05 de 255.255.255.0 a 8.8.8.8. Inmediatamente pudo acceder a sitios web.</li>
+            <li class="step"><b>Firewall:</b> Se agrego una regla en el Firewall de Windows para permitir el trafico SMB (puerto 445) en la red privada. La impresora quedo visible.</li>
+          </ol>
+          <div class="tip-box tip-orange">
+            <span class="tip-icon">!</span>
+            <div><b>Leccion aprendida:</b> El 80% de los problemas de red se resuelven verificando: 1) el cableado, 2) la configuracion IP/DNS, 3) las reglas de firewall. Siempre empezar por lo fisico.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Red LAN completa con VLANs: Configure 2 subredes en el mismo switch usando VLANs. VLAN 10 (192.168.10.0/24) para administracion con 3 PCs y VLAN 20 (192.168.20.0/24) para invitados con 2 PCs. Los dispositivos de VLAN 10 deben acceder a Internet, pero los de VLAN 20 solo deben verse entre si. Documente todo con capturas de pantalla.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q">
+        <strong>1. Que comando prueba la conectividad basica en Windows?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> ipconfig</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> ping</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> tracert</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> netstat</label>
+        <div class="explanation"><b>Explicacion:</b> El comando ping envia paquetes ICMP Echo Request y espera Echo Reply, verificando si un host remoto esta accesible.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>2. Para que sirve el gateway predeterminado en una PC?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> Asignar direcciones IP automaticamente</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> Resolver nombres de dominio</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> Enviar trafico fuera de la red local</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> Compartir archivos entre PCs</label>
+        <div class="explanation"><b>Explicacion:</b> El gateway (router) es el punto de salida de la red local. Sin el, los dispositivos no pueden comunicarse fuera de su subred.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>3. Cuantos dispositivos host puede tener una red /24?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> 256</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> 255</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> 254</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> 512</label>
+        <div class="explanation"><b>Explicacion:</b> 2^8 = 256 direcciones totales, menos 2 (red ID y broadcast) = 254 hosts asignables.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>4. Que puerto usa SMB para compartir archivos en Windows?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> Puerto 80</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> Puerto 445</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> Puerto 22</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> Puerto 3389</label>
+        <div class="explanation"><b>Explicacion:</b> SMB (Server Message Block) usa el puerto 445 TCP para compartir archivos e impresoras en redes Windows.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>5. Que protocolo resuelve direcciones IP a direcciones MAC?</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> DNS</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> DHCP</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> ARP</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> ICMP</label>
+        <div class="explanation"><b>Explicacion:</b> ARP (Address Resolution Protocol) resuelve direcciones IP a direcciones MAC en la misma red local.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>6. Que tipo de topologia se usa en las LAN modernas?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> Bus</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> Anillo</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> Estrella</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> Malla completa</label>
+        <div class="explanation"><b>Explicacion:</b> La topologia en estrella con switch es el estandar actual. Todos los dispositivos se conectan a un punto central.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>7. Que comando muestra la tabla ARP en Windows?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> arp -a</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> ipconfig /arp</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> netstat -arp</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> tracert -arp</label>
+        <div class="explanation"><b>Explicacion:</b> arp -a muestra la tabla de correlaciones IP-MAC que el equipo ha aprendido en la red local.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>8. Si un PC puede hacer ping al gateway pero no a Internet, que falla?</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> Cable de red defectuoso</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> Switch apagado</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> Configuracion DNS o gateway incorrecta</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> Tarjeta de red danada</label>
+        <div class="explanation"><b>Explicacion:</b> Si el ping al gateway funciona, la red local esta bien. El problema esta en la ruta hacia Internet o en la resolucion DNS.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>9. Cuantos puertos tiene un switch tipico de escritorio?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> 4 puertos</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> 8 puertos</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> 24 puertos</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> 48 puertos</label>
+        <div class="explanation"><b>Explicacion:</b> Los switches de escritorio comunes tienen 5 o 8 puertos. Los de rack tienen 24 o 48 puertos.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>10. Que es una VLAN?</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> Una red virtual que separa el trafico en el mismo switch</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> Un tipo de cableado especial</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> Un protocolo de seguridad</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> Un tipo de conector</label>
+        <div class="explanation"><b>Explicacion:</b> VLAN (Virtual LAN) permite crear redes logicas separadas en el mismo switch físico, aislando el trafico.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>11. Que comando muestra la ruta que siguen los paquetes hacia un destino?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> ping</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> ipconfig</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> tracert</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> arp</label>
+        <div class="explanation"><b>Explicacion:</b> tracert (Windows) o traceroute (Linux) muestra cada salto (router) por el que pasan los paquetes hasta llegar al destino.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>12. Que es un dominio de colision en un switch?</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> Todos los puertos comparten el mismo ancho de banda</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> Cada puerto es un dominio independiente</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> Un grupo de puertos que forman una VLAN</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> Los puertos que conectan switches entre si</label>
+        <div class="explanation"><b>Explicacion:</b> En un switch, cada puerto es un dominio de colision separado. Las colisiones solo ocurren dentro de un puerto (full-duplex).</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>13. Que protocolo asigna IPs automaticamente en una red?</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> DNS</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> DHCP</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> FTP</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> SMTP</label>
+        <div class="explanation"><b>Explicacion:</b> DHCP (Dynamic Host Configuration Protocol) asigna automaticamente IP, mascara, gateway y DNS a los dispositivos.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>14. Que comando muestra la configuracion IP en Linux?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> ipconfig</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> ifconfig</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> netstat</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> hostname</label>
+        <div class="explanation"><b>Explicacion:</b> ifconfig (clasico) o ip addr show (moderno) muestran la configuracion de las interfaces de red en Linux.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>15. Como se accede a una carpeta compartida en Windows via red?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> ftp://192.168.1.10/carpeta</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> \\192.168.1.10\carpeta</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> http://192.168.1.10/carpeta</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> //192.168.1.10/carpeta</label>
+        <div class="explanation"><b>Explicacion:</b> En Windows se usa la ruta UNC: \\IP\nombre_recurso. Ejemplo: \\192.168.1.10\Documentos.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>16. Que ventaja tiene un switch sobre un hub?</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> Es mas barato</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> Envia el trafico solo al puerto de destino</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> No necesita electricidad</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> Tiene mas puertos</label>
+        <div class="explanation"><b>Explicacion:</b> El switch aprende las MAC addresses y envia el trafico solo al puerto correspondiente, reduciendo colisiones.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>17. Que hace el comando <code>ping 127.0.0.1</code>?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> Prueba la conexion al router</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> Prueba que la tarjeta de red funciona</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> Prueba la conexion a Internet</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> Prueba el servidor DNS</label>
+        <div class="explanation"><b>Explicacion:</b> 127.0.0.1 es la direccion de loopback. Un ping exitoso verifica que la pila TCP/IP del equipo funciona correctamente.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>18. Cual es la primera accion al diagnosticar un problema de red?</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> Cambiar el switch</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> Verificar el cableado y las conexiones fisicas</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> Reinstalar el sistema operativo</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> Llamar al ISP</label>
+        <div class="explanation"><b>Explicacion:</b> Siempre se empieza por lo fisico: verificar cables, conexiones, LEDs del switch, antes de revisar configuracion logica.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>19. Que es el PoE y por que es relevante en una LAN con CCTV?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> Un protocolo de encriptacion para redes seguras</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> Power over Ethernet: alimenta dispositivos via cable de red</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> Un tipo de switch industrial</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> Un software de monitoreo</label>
+        <div class="explanation"><b>Explicacion:</b> PoE permite alimentar camaras IP y otros dispositivos por el mismo cable UTP, eliminando la necesidad de fuentes de poder separadas.</div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>20. Que velocidad maxima soporta Ethernet estandar en LAN?</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> 100 Mbps</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> 1 Gbps (Gigabit)</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> 10 Gbps</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> 100 Gbps</label>
+        <div class="explanation"><b>Explicacion:</b> Gigabit Ethernet (1 Gbps) es el estandar comun en LAN modernas. 10 Gbps esta disponible en switches de gama alta.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_05/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_07/index.html">Siguiente</a>
+    </div>
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

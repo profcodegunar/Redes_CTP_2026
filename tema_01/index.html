@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 01 - Introduccion a las Redes Informaticas</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 01/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Introduccion a las Redes Informaticas</h1>
+    <p>Comprenda los fundamentos de las redes: desde definiciones basicas y tipos de topologias hasta los componentes esenciales que forman parte de toda infraestructura de comunicacion digital moderna.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra definir que es una red informatica, identificar los tipos de redes (PAN, LAN, MAN, WAN), reconocer las topologias de red mas comunes y diferenciar los modelos cliente-servidor y peer-to-peer.</p>
+      <div class="callout"><b>Meta:</b> Analizar la estructura basica de una red local en un entorno empresarial y determinar que topologia y modelo se ajusta mejor a un escenario real de videovigilancia.</div>
+    </section>
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>45 min - conceptos y demostracion<br>75 min - practica guiada<br>20 min - caso aplicado<br>10 min - evaluacion</p>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+        <div id="tab-concepts" class="tab-content active">
+          <h3>Fundamentos de las redes informaticas</h3>
+          <div class="accordion">
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">1</span>
+                Definicion de red informatica
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <p>Una <b>red informatica</b> es un conjunto de dispositivos computacionales interconectados mediante medios de transmision (cables, ondas de radio, fibra optica) que comparten recursos, datos y servicios. El proposito fundamental es la <b>comunicacion</b> y el <b>aprovechamiento compartido</b> de recursos.</p>
+                <p>Las primeras redes surgieron en la decada de 1960 con ARPANET, precursora de Internet. Hoy, una oficina con 5 computadoras interconectadas por un switch ya constituye una red informatica funcional.</p>
+                <div class="tip-box tip-blue">
+                  <div class="tip-icon">TIP</div>
+                  <div>Una red no requiere acceso a Internet. Un conjunto de PCs conectadas a un switch local para compartir archivos es una red, aunque no tenga conexion externa.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">2</span>
+                Tipos de redes por alcance geografico
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>PAN (Personal Area Network)</h4>
+                <p>Alcance de 1 a 10 metros. Conecta dispositivos personales como audifonos Bluetooth, smartwatch y celulares. Tecnologias: Bluetooth, Zigbee, NFC. Ejemplo: sincronizar un celular con un smartwatch.</p>
+                <h4>LAN (Local Area Network)</h4>
+                <p>Alcance de hasta 1 km. Opera dentro de una oficina, piso o edificio. Velocidades de 100 Mbps a 10 Gbps. Tecnologias: Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11). Ejemplo: la red de una escuela o un centro de monitoreo CCTV.</p>
+                <h4>MAN (Metropolitan Area Network)</h4>
+                <p>Cubre una ciudad o area metropolitana (hasta 50 km). Conecta multiples LAN entre si. Tecnologias: fibra optica, Metro Ethernet, WiMAX. Ejemplo: red que conecta las sucursales de un banco en una misma ciudad.</p>
+                <h4>WAN (Wide Area Network)</h4>
+                <p>Cubre paises o continentes. Internet es la WAN mas grande del mundo. Velocidades variables. Tecnologias: fibra optica submarina, satelital, MPLS. Ejemplo: la red corporativa global de una multinacional.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">3</span>
+                Topologias de red
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Topologia en Bus</h4>
+                <p>Todos los dispositivos comparten un solo cable (bus). Datos viajan en ambas direcciones. Desventaja: si el cable principal falla, toda la red cae. Usada en redes antiguas con cable coaxial.</p>
+                <h4>Topologia en Estrella</h4>
+                <p>Los dispositivos se conectan a un nodo central (switch o hub). Es la mas comun actualmente. Ventaja: si un cable falla, solo un dispositivo se desconecta. Desventaja: si el nodo central falla, toda la red cae.</p>
+                <h4>Topologia en Anillo</h4>
+                <p>Cada dispositivo se conecta exactamente con dos vecinos, formando un circulo. Los datos viajan en una sola direccion (unidireccional). Usada en redes Token Ring. Desventaja: un nodo falla puede cortar toda la comunicacion.</p>
+                <h4>Topologia en Malla</h4>
+                <p>Cada dispositivo se conecta con todos los demas (malla completa) o con varios (malla parcial). Alta redundancia y tolerancia a fallos. Usada en la infraestructura de Internet y redes criticas de videovigilancia.</p>
+                <div class="callout-success callout"><b>Importante:</b> En videovigilancia profesional, la topologia en estrella con switch gestionado es la mas utilizada por su facilidad de mantenimiento y escalabilidad.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">4</span>
+                Modelo Cliente-Servidor vs Peer-to-Peer
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Cliente-Servidor</h4>
+                <p>Existe un servidor dedicado que gestiona recursos, autenticacion y datos. Los clientes solicitan servicios al servidor. Ventajas: seguridad, control centralizado, escalabilidad. Desventajas: costo del servidor, punto unico de fallo. Ejemplo: servidor de grabacion NVR en CCTV.</p>
+                <h4>Peer-to-Peer (P2P)</h4>
+                <p>Todos los dispositivos son iguales (peers). No hay jerarquia. Cada equipo comparte y consume recursos. Ventajas: bajo costo, sin servidor dedicado. Desventajas: dificil gestion, seguridad limitada. Ejemplo: comparticion de archivos entre dos computadoras en una casa.</p>
+                <div class="callout-warning callout"><b>Nota:</b> En sistemas de videovigilancia CCTV, siempre se recomienda el modelo cliente-servidor para garantizar disponibilidad y respaldo centralizado de grabaciones.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">5</span>
+                Componentes基本icos de una red
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Tarjeta de interfaz de red (NIC)</h4>
+                <p>Hardware que permite a un dispositivo conectarse a la red. Puede ser cableada (puerto Ethernet) o inalambrica (adaptador Wi-Fi). Cada NIC tiene una direccion MAC unica.</p>
+                <h4>Medios de transmision</h4>
+                <p>Cables de par trenzado (UTP/STP), fibra optica, coaxial o ondas electromagneticas (Wi-Fi, Bluetooth). La eleccion depende de la distancia, velocidad y entorno.</p>
+                <h4>Dispositivos de interconexion</h4>
+                <p>Switches (conectan dispositivos en la misma red), Routers (enrutan paquetes entre redes distintas), Hubs (obsoletos, replican datos a todos los puertos), Access Points (proporcionan conectividad Wi-Fi).</p>
+                <h4>Servicios de red</h4>
+                <p>DNS (resolucion de nombres), DHCP (asignacion automatica de IPs), HTTP/HTTPS (navegacion web), SMTP/POP3/IMAP (correo electronico), FTP (transferencia de archivos).</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span class="acc-icon">6</span>
+                Internet, Intranet y Extranet
+                <span class="arrow">&#9660;</span>
+              </button>
+              <div class="accordion-body">
+                <h4>Internet</h4>
+                <p>Red global de redes que conecta millones de dispositivos en todo el mundo. Utiliza el protocolo TCP/IP. Acceso publico e ilimitado.</p>
+                <h4>Intranet</h4>
+                <p>Red privada de una organizacion, accesible solo por empleados autorizados. Utiliza tecnologias de Internet (HTTP, DNS) pero en un entorno controlado. Ejemplo: portal interno de una empresa donde se revisan las grabaciones CCTV.</p>
+                <h4>Extranet</h4>
+                <p>Extension de la intranet que permite acceso limitado a usuarios externos (clientes, proveedores). Ejemplo: un cliente puede acceder a las camaras de su tienda desde su smartphone a traves de una VPN.</p>
+                <div class="tip-box tip-green">
+                  <div class="tip-icon">NOTA</div>
+                  <div>En videovigilancia, la extranet es fundamental para permitir a los clientes ver camaras en tiempo real desde fuera de las instalaciones, siempre con autenticacion segura.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Diagrama: Topologias de red</h3>
+          <p>Las cuatro topologias fundamentales representadas de forma esquematica:</p>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bus Topology -->
+              <rect x="10" y="10" width="330" height="195" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="175" y="35" text-anchor="middle" font-weight="800" font-size="13" fill="#0d1b3e">Topologia en Bus</text>
+              <line x1="50" y1="120" x2="300" y2="120" stroke="#1565c0" stroke-width="4" stroke-linecap="round"/>
+              <rect x="60" y="95" width="40" height="30" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="80" y="114" text-anchor="middle" font-size="10" fill="#1565c0">PC</text>
+              <rect x="130" y="95" width="40" height="30" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="150" y="114" text-anchor="middle" font-size="10" fill="#1565c0">PC</text>
+              <rect x="200" y="95" width="40" height="30" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="220" y="114" text-anchor="middle" font-size="10" fill="#1565c0">PC</text>
+              <rect x="270" y="95" width="40" height="30" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="290" y="114" text-anchor="middle" font-size="10" fill="#1565c0">PC</text>
+              <text x="175" y="170" text-anchor="middle" font-size="10" fill="#607d8b">Cable compartido (bus)</text>
+
+              <!-- Star Topology -->
+              <rect x="360" y="10" width="330" height="195" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="525" y="35" text-anchor="middle" font-weight="800" font-size="13" fill="#0d1b3e">Topologia en Estrella</text>
+              <circle cx="525" cy="115" r="20" fill="#1565c0" stroke="#0d1b3e" stroke-width="2"/>
+              <text x="525" y="119" text-anchor="middle" font-size="9" fill="white" font-weight="700">SW</text>
+              <line x1="525" y1="95" x2="430" y2="60" stroke="#66bb6a" stroke-width="2"/>
+              <rect x="400" y="45" width="40" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="420" y="64" text-anchor="middle" font-size="10" fill="#2e7d32">PC</text>
+              <line x1="545" y1="95" x2="610" y2="60" stroke="#66bb6a" stroke-width="2"/>
+              <rect x="600" y="45" width="40" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="620" y="64" text-anchor="middle" font-size="10" fill="#2e7d32">PC</text>
+              <line x1="545" y1="135" x2="610" y2="170" stroke="#66bb6a" stroke-width="2"/>
+              <rect x="600" y="155" width="40" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="620" y="174" text-anchor="middle" font-size="10" fill="#2e7d32">PC</text>
+              <line x1="505" y1="135" x2="430" y2="170" stroke="#66bb6a" stroke-width="2"/>
+              <rect x="400" y="155" width="40" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="420" y="174" text-anchor="middle" font-size="10" fill="#2e7d32">PC</text>
+              <text x="525" y="170" text-anchor="middle" font-size="10" fill="#607d8b">Nodo central (Switch)</text>
+
+              <!-- Ring Topology -->
+              <rect x="10" y="215" width="330" height="195" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="175" y="240" text-anchor="middle" font-weight="800" font-size="13" fill="#0d1b3e">Topologia en Anillo</text>
+              <circle cx="175" cy="320" r="50" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="6,3"/>
+              <circle cx="175" cy="270" r="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <text x="175" y="274" text-anchor="middle" font-size="8" fill="#ef6c00">A</text>
+              <circle cx="225" cy="320" r="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <text x="225" y="324" text-anchor="middle" font-size="8" fill="#ef6c00">B</text>
+              <circle cx="175" cy="370" r="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <text x="175" y="374" text-anchor="middle" font-size="8" fill="#ef6c00">C</text>
+              <circle cx="125" cy="320" r="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <text x="125" y="324" text-anchor="middle" font-size="8" fill="#ef6c00">D</text>
+              <text x="175" y="400" text-anchor="middle" font-size="10" fill="#607d8b">Token viaja en circulo</text>
+
+              <!-- Mesh Topology -->
+              <rect x="360" y="215" width="330" height="195" rx="12" fill="white" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="525" y="240" text-anchor="middle" font-weight="800" font-size="13" fill="#0d1b3e">Topologia en Malla</text>
+              <circle cx="460" cy="300" r="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="460" y="304" text-anchor="middle" font-size="8" fill="#6a1b9a">A</text>
+              <circle cx="590" cy="300" r="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="590" y="304" text-anchor="middle" font-size="8" fill="#6a1b9a">B</text>
+              <circle cx="460" cy="370" r="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="460" y="374" text-anchor="middle" font-size="8" fill="#6a1b9a">C</text>
+              <circle cx="590" cy="370" r="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="590" y="374" text-anchor="middle" font-size="8" fill="#6a1b9a">D</text>
+              <line x1="460" y1="300" x2="590" y2="300" stroke="#6a1b9a" stroke-width="1.5"/>
+              <line x1="460" y1="370" x2="590" y2="370" stroke="#6a1b9a" stroke-width="1.5"/>
+              <line x1="460" y1="300" x2="460" y2="370" stroke="#6a1b9a" stroke-width="1.5"/>
+              <line x1="590" y1="300" x2="590" y2="370" stroke="#6a1b9a" stroke-width="1.5"/>
+              <line x1="460" y1="300" x2="590" y2="370" stroke="#6a1b9a" stroke-width="1.5"/>
+              <line x1="590" y1="300" x2="460" y2="370" stroke="#6a1b9a" stroke-width="1.5"/>
+              <text x="525" y="400" text-anchor="middle" font-size="10" fill="#607d8b">Cada nodo conectado a todos</text>
+            </svg>
+          </div>
+
+          <h3 style="margin-top:24px">Diagrama: Tipos de red por alcance</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- PAN -->
+              <rect x="20" y="30" width="140" height="140" rx="12" fill="white" stroke="#1565c0" stroke-width="2"/>
+              <text x="90" y="55" text-anchor="middle" font-weight="800" font-size="12" fill="#1565c0">PAN</text>
+              <text x="90" y="75" text-anchor="middle" font-size="10" fill="#607d8b">1 - 10 m</text>
+              <circle cx="90" cy="110" r="18" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <text x="90" y="114" text-anchor="middle" font-size="16">&#128241;</text>
+              <line x1="90" y1="128" x2="90" y2="140" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="90" y="155" text-anchor="middle" font-size="8" fill="#607d8b">Bluetooth</text>
+
+              <!-- LAN -->
+              <rect x="185" y="30" width="140" height="140" rx="12" fill="white" stroke="#2e7d32" stroke-width="2"/>
+              <text x="255" y="55" text-anchor="middle" font-weight="800" font-size="12" fill="#2e7d32">LAN</text>
+              <text x="255" y="75" text-anchor="middle" font-size="10" fill="#607d8b">hasta 1 km</text>
+              <rect x="220" y="90" width="70" height="40" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="255" y="114" text-anchor="middle" font-size="9" fill="#2e7d32">Edificio</text>
+              <text x="255" y="155" text-anchor="middle" font-size="8" fill="#607d8b">Ethernet / Wi-Fi</text>
+
+              <!-- MAN -->
+              <rect x="350" y="30" width="140" height="140" rx="12" fill="white" stroke="#ef6c00" stroke-width="2"/>
+              <text x="420" y="55" text-anchor="middle" font-weight="800" font-size="12" fill="#ef6c00">MAN</text>
+              <text x="420" y="75" text-anchor="middle" font-size="10" fill="#607d8b">hasta 50 km</text>
+              <rect x="385" y="90" width="70" height="40" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <text x="420" y="114" text-anchor="middle" font-size="9" fill="#ef6c00">Ciudad</text>
+              <text x="420" y="155" text-anchor="middle" font-size="8" fill="#607d8b">Fibra / Metro Eth.</text>
+
+              <!-- WAN -->
+              <rect x="515" y="30" width="140" height="140" rx="12" fill="white" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="585" y="55" text-anchor="middle" font-weight="800" font-size="12" fill="#6a1b9a">WAN</text>
+              <text x="585" y="75" text-anchor="middle" font-size="10" fill="#607d8b">ilimitado</text>
+              <rect x="550" y="90" width="70" height="40" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="585" y="114" text-anchor="middle" font-size="9" fill="#6a1b9a">Mundo</text>
+              <text x="585" y="155" text-anchor="middle" font-size="8" fill="#607d8b">Satelital / Submarina</text>
+
+              <!-- Arrow -->
+              <line x1="165" y1="100" x2="180" y2="100" stroke="#90a4ae" stroke-width="2" marker-end="url(#arrowhead)"/>
+              <line x1="330" y1="100" x2="345" y2="100" stroke="#90a4ae" stroke-width="2" marker-end="url(#arrowhead)"/>
+              <line x1="495" y1="100" x2="510" y2="100" stroke="#90a4ae" stroke-width="2" marker-end="url(#arrowhead)"/>
+              <defs>
+                <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#90a4ae"/>
+                </marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Tabla comparativa: Modelos de red</h3>
+          <table class="info-table">
+            <thead>
+              <tr><th>Caracteristica</th><th>Cliente-Servidor</th><th>Peer-to-Peer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Costo inicial</td><td>Alto (servidor dedicado)</td><td>Bajo</td></tr>
+              <tr><td>Seguridad</td><td>Alta (control centralizado)</td><td>Baja (cada PC gestiona)</td></tr>
+              <tr><td>Escalabilidad</td><td>Alta (agregar clientes facil)</td><td>Limitada (max ~10 PCs)</td></tr>
+              <tr><td>Mantenimiento</td><td>Requiere administrador</td><td>Mínimo</td></tr>
+              <tr><td>Disponibilidad</td><td>Depende del servidor</td><td>Independiente</td></tr>
+              <tr><td>Respaldos</td><td>Centralizados</td><td>Manuales por usuario</td></tr>
+              <tr class="highlight"><td><b>Uso recomendado CCTV</b></td><td><b>Sempre recomendado</b></td><td>Solo para pruebas</td></tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin-top:24px">Ejemplos reales de redes</h3>
+          <div class="compare-grid">
+            <div class="compare-card pro">
+              <h4>Oficina pequena (5 personas)</h4>
+              <ul>
+                <li>1 switch de 8 puertos</li>
+                <li>1 router con acceso a Internet</li>
+                <li>5 PCs conectadas por cable UTP</li>
+                <li>1 impresora de red compartida</li>
+                <li>Topologia: estrella</li>
+                <li>Modelo: cliente-servidor ligero</li>
+              </ul>
+            </div>
+            <div class="compare-card pro">
+              <h4>Centro de monitoreo CCTV</h4>
+              <ul>
+                <li>1 switch gestionado de 24 puertos</li>
+                <li>1 NVR con 16 canales</li>
+                <li>16 camaras IP PoE</li>
+                <li>1 servidor de grabacion</li>
+                <li>Topologia: estrella jerarquica</li>
+                <li>Modelo: cliente-servidor dedicado</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>Hogar conectado</h4>
+              <ul>
+                <li>1 router inalambrico ISP</li>
+                <li>2 smartphones, 1 laptop, 1 smart TV</li>
+                <li>Conectividad: Wi-Fi</li>
+                <li>Topologia: estrella (router = centro)</li>
+                <li>Modelo: peer-to-peer</li>
+                <li>Alcance: PAN/WLAN</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-info callout" style="margin-top:16px">
+            <b>Dato clave:</b> El 95% de las redes LAN modernas utilizan topologia en estrella con cable UTP Cat6 o superior y un switch gestionable como nodo central.
+          </div>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Guia paso a paso: Analiar una red existente</h3>
+          <p>Sigue estos pasos para identificar y documentar la estructura de una red en cualquier entorno.</p>
+          <ol class="steps">
+            <li><b>Identificar los dispositivos:</b> Enumera todas las computadoras, impresoras, camaras, switches y routers presentes en el lugar. Anota marcas y modelos.</li>
+            <li><b>Determinar la topologia:</b> Observa como estan conectados los cables. Si todos van a un switch central, es estrella. Si comparten un cable comun, es bus.</li>
+            <li><b>Verificar el modelo:</b> Pregunta si existe un servidor central o si cada PC funciona independientemente. Esto define si es cliente-servidor o P2P.</li>
+            <li><b>Medir alcance:</b> Usa un medidor de cable o calcula distancias. Si es menor a 100m es LAN, si cubre un edificio es LAN ampliada.</li>
+            <li><b>Documentar:</b> Crea un diagrama de red con herramientas como Draw.io o en papel. Incluye IPs, nombres de dispositivos y tipos de conexion.</li>
+            <li><b>Evaluar necesidades:</b> Segun el numero de dispositivos y la criticidad, recomienda mejoras: switch gestionado, VLANs, respaldo UPS, etc.</li>
+          </ol>
+
+          <div class="tip-box tip-orange">
+            <div class="tip-icon">NOTA</div>
+            <div>En entornos de videovigilancia, siempre incluye en el diagrama la separacion fisica o logica (VLAN) entre la red de datos corporativa y la red de camaras CCTV para seguridad y rendimiento.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Un supermercado local cuenta con 4 cajas registradoras, 1 oficina administrativa, 8 camaras de seguridad analogicas que seran migradas a camaras IP, y 20 empleados. El gerente solicita una propuesta de red que soporte las camaras IP y conecte todos los puntos de venta.</p>
+          <h4>Analisis</h4>
+          <p><b>Dispositivos:</b> 4 PCs de caja + 1 PC de oficina + 8 camaras IP + 1 NVR + 1 PC de monitoreo = 15 dispositivos activos mas el NVR.</p>
+          <p><b>Alcance:</b> Todo dentro de un local de 200m2, por lo tanto es una <b>LAN</b>.</p>
+          <p><b>Topologia:</b> <b>Estrella</b> con 2 switches (uno para camaras PoE y otro para datos) interconectados al router principal.</p>
+          <p><b>Modelo:</b> <b>Cliente-servidor</b> con el NVR como servidor de grabacion y las camaras como clientes que envian video.</p>
+          <h4>Solucion implementada</h4>
+          <p>1. Router como gateway de Internet y DHCP server para toda la red.<br>
+          2. Switch PoE de 16 puertos para las 8 camaras IP (cada camara requiere ~15W).<br>
+          3. Switch de 8 puertos para las PCs de caja y oficina.<br>
+          4. Cable UTP Cat6 para todas las conexiones (max 90m por tramo).<br>
+          5. NVR de 16 canales conectado al switch PoE para recibir video de las camaras.<br>
+          6. Separacion logica: VLAN 10 para cajas, VLAN 20 para camaras, VLAN 30 para administracion.</p>
+          <div class="callout-success callout"><b>Resultado:</b> La red soporta 8 camaras a 4Mbps cada una (32Mbps total en la VLAN de camaras), las cajas operan sin interrupciones y el NVR graba 24/7 con 30 dias de retencion.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Visita una oficina o negocio pequeno y documenta la red que encuentra: identifica el tipo de red (PAN/LAN/MAN/WAN), la topologia utilizada, los dispositivos de interconexion, el modelo de operacion y el medio de transmision. Crea un diagrama con Draw.io y presenta un informe de 1 pagina con tus hallazgos y recomendaciones de mejora.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>1. ¿Que topologia utiliza un nodo central (switch o hub) al que se conectan todos los dispositivos?</strong>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) Bus</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) Estrella</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) Anillo</label>
+        <label class="opt"><input type="radio" name="q1" value="D"> D) Malla</label>
+        <div class="explanation">La topologia en estrella conecta todos los dispositivos a un nodo central (switch o hub). Es la topologia mas utilizada actualmente en redes LAN.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>2. ¿Cuál es la distancia maxima teorica recomendada para un cable UTP en una LAN?</strong>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) 50 metros</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) 150 metros</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) 100 metros</label>
+        <label class="opt"><input type="radio" name="q2" value="D"> D) 200 metros</label>
+        <div class="explanation">El estandar IEEE 802.3 establece un maximo de 100 metros para cable de par trenzado UTP entre dos dispositivos, incluyendo el parcheo.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>3. ¿Que diferencia principal existe entre una PAN y una WAN?</strong>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) PAN cubre hasta 10m; WAN cubre continentes</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) PAN usa fibra; WAN usa Bluetooth</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) WAN es mas lenta que PAN</label>
+        <label class="opt"><input type="radio" name="q3" value="D"> D) No existe diferencia</label>
+        <div class="explanation">La PAN (Personal Area Network) tiene un alcance de 1-10 metros para dispositivos personales, mientras que la WAN (Wide Area Network) cubre areas geograficas extensas como paises o continentes.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>4. ¿Que dispositivo se utiliza para enrutar paquetes entre dos redes diferentes?</strong>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) Hub</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) Switch</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) NIC</label>
+        <label class="opt"><input type="radio" name="q4" value="D"> D) Router</label>
+        <div class="explanation">El router es el dispositivo que conecta y enruta trafico entre redes logicamente o fisicamente distintas, como una LAN local e Internet (WAN).</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>5. ¿Que protocolo se utiliza comunmente para el envio de correo electronico?</strong>
+        <label class="opt"><input type="radio" name="q5" value="A"> A) FTP</label>
+        <label class="opt"><input type="radio" name="q5" value="B"> B) SMTP</label>
+        <label class="opt"><input type="radio" name="q5" value="C"> C) HTTP</label>
+        <label class="opt"><input type="radio" name="q5" value="D"> D) DNS</label>
+        <div class="explanation">SMTP (Simple Mail Transfer Protocol) es el protocolo estandar para el envio de correo electronico. POP3 e IMAP se usan para la recepcion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>6. En un modelo cliente-servidor, ¿que rol cumple el servidor?</strong>
+        <label class="opt"><input type="radio" name="q6" value="A"> A) Gestiona recursos y responde solicitudes de clientes</label>
+        <label class="opt"><input type="radio" name="q6" value="B"> B) Solo envia datos a Internet</label>
+        <label class="opt"><input type="radio" name="q6" value="C"> C) Funciona como impresora de red</label>
+        <label class="opt"><input type="radio" name="q6" value="D"> D) Es un dispositivo pasivo</label>
+        <div class="explanation">El servidor en el modelo cliente-servidor es un equipo dedicado que almacena datos, ejecuta servicios y responde las solicitudes de los clientes conectados a la red.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>7. ¿Que tipo de red conecta multiples sucursales de una empresa en diferentes ciudades de un mismo pais?</strong>
+        <label class="opt"><input type="radio" name="q7" value="A"> A) PAN</label>
+        <label class="opt"><input type="radio" name="q7" value="B"> B) LAN</label>
+        <label class="opt"><input type="radio" name="q7" value="C"> C) WAN</label>
+        <label class="opt"><input type="radio" name="q7" value="D"> D) Bluetooth</label>
+        <div class="explanation">La WAN cubre areas geograficas extensas. Conectar sucursales en diferentes ciudades requiere una WAN, ya sea privada (MPLS) o a traves de Internet (VPN).</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>8. ¿Que componente de red posee una direccion MAC unica e invariable?</strong>
+        <label class="opt"><input type="radio" name="q8" value="A"> A) El router</label>
+        <label class="opt"><input type="radio" name="q8" value="B"> B) El switch</label>
+        <label class="opt"><input type="radio" name="q8" value="C"> C) El cable</label>
+        <label class="opt"><input type="radio" name="q8" value="D"> D) La NIC (tarjeta de red)</label>
+        <div class="explanation">La NIC (Network Interface Card) tiene una direccion MAC (Media Access Control) quemada en fabrica que la identifica de forma unica en la capa 2 del modelo OSI.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>9. ¿Que topologia es mas vulnerable a la falla de un solo cable?</strong>
+        <label class="opt"><input type="radio" name="q9" value="A"> A) Estrella</label>
+        <label class="opt"><input type="radio" name="q9" value="B"> B) Bus</label>
+        <label class="opt"><input type="radio" name="q9" value="C"> C) Malla completa</label>
+        <label class="opt"><input type="radio" name="q9" value="D"> D) Estrella jerarquica</label>
+        <div class="explanation">En la topologia bus, si el cable principal (backbone) se corta o falla, todos los dispositivos pierden conectividad. En estrella solo se afecta un dispositivo.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>10. ¿Que es una intranet?</strong>
+        <label class="opt"><input type="radio" name="q10" value="A"> A) Red privada de una organizacion accesible solo por empleados</label>
+        <label class="opt"><input type="radio" name="q10" value="B"> B) Internet publico con contrasena</label>
+        <label class="opt"><input type="radio" name="q10" value="C"> C) Una red Bluetooth</label>
+        <label class="opt"><input type="radio" name="q10" value="D"> D) Una LAN sin Internet</label>
+        <div class="explanation">La intranet es una red privada interna de una organizacion que utiliza tecnologias de Internet (HTTP, DNS) pero con acceso restringido a usuarios autorizados.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>11. ¿Cuantos dispositivos pueden conectarse directamente a un hub de 8 puertos?</strong>
+        <label class="opt"><input type="radio" name="q11" value="A"> A) 16</label>
+        <label class="opt"><input type="radio" name="q11" value="B"> B) 4</label>
+        <label class="opt"><input type="radio" name="q11" value="C"> C) 8</label>
+        <label class="opt"><input type="radio" name="q11" value="D"> D) 32</label>
+        <div class="explanation">Un hub de 8 puertos permite conectar exactamente 8 dispositivos. Cada puerto soporta un dispositivo y el hub replica los datos a todos los puertos.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>12. ¿Que protocolo asigna direcciones IP automaticamente a los dispositivos de una red?</strong>
+        <label class="opt"><input type="radio" name="q12" value="A"> A) DNS</label>
+        <label class="opt"><input type="radio" name="q12" value="B"> B) DHCP</label>
+        <label class="opt"><input type="radio" name="q12" value="C"> C) FTP</label>
+        <label class="opt"><input type="radio" name="q12" value="D"> D) HTTP</label>
+        <div class="explanation">DHCP (Dynamic Host Configuration Protocol) asigna automaticamente direcciones IP, mascaras de subred y gateway a los dispositivos cuando se conectan a la red.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>13. En una topologia en anillo, como viajan los datos?</strong>
+        <label class="opt"><input type="radio" name="q13" value="A"> A) Se broadcastean a todos los dispositivos</label>
+        <label class="opt"><input type="radio" name="q13" value="B"> B) Se envian al nodo central</label>
+        <label class="opt"><input type="radio" name="q13" value="C"> C) Viajan en ambas direcciones simultaneamente</label>
+        <label class="opt"><input type="radio" name="q13" value="D"> D) Viajan en una sola direccion usando un token</label>
+        <div class="explanation">En una topologia en anillo clasica (Token Ring), los datos viajan en una sola direccion alrededor del anillo, controlados por un token que determina que nodo puede transmitir.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>14. ¿Que ventaja principal ofrece la topologia en malla completa?</strong>
+        <label class="opt"><input type="radio" name="q14" value="A"> A) Alta tolerancia a fallos por rutas alternativas</label>
+        <label class="opt"><input type="radio" name="q14" value="B"> B) Bajo costo de cableado</label>
+        <label class="opt"><input type="radio" name="q14" value="C"> C) Facil instalacion</label>
+        <label class="opt"><input type="radio" name="q14" value="D"> D) No requiere switches</label>
+        <div class="explanation">En una malla completa, cada nodo se conecta con todos los demas, proporcionando multiples rutas. Si una falla, los datos toman otra ruta automaticamente.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>15. ¿Que servicio resuelve nombres de dominio (ej: google.com) a direcciones IP?</strong>
+        <label class="opt"><input type="radio" name="q15" value="A"> A) DHCP</label>
+        <label class="opt"><input type="radio" name="q15" value="B"> B) FTP</label>
+        <label class="opt"><input type="radio" name="q15" value="C"> C) DNS</label>
+        <label class="opt"><input type="radio" name="q15" value="D"> D) SMTP</label>
+        <div class="explanation">DNS (Domain Name System) traduce nombres de dominio legibles por humanos a direcciones IP numéricas que las computadoras utilizan para comunicarse.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>16. ¿Que es una extranet?</strong>
+        <label class="opt"><input type="radio" name="q16" value="A"> A) Una LAN publica</label>
+        <label class="opt"><input type="radio" name="q16" value="B"> B) Extension de la intranet con acceso limitado para usuarios externos</label>
+        <label class="opt"><input type="radio" name="q16" value="C"> C) Una red deArea personal</label>
+        <label class="opt"><input type="radio" name="q16" value="D"> D) Un tipo de topologia</label>
+        <div class="explanation">La extranet permite a usuarios externos (clientes, proveedores) acceder a recursos especificos de la intranet de una organizacion de forma segura y controlada.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="A">
+        <strong>17. ¿Que tipo de red se encuentra dentro de un edificio de oficinas?</strong>
+        <label class="opt"><input type="radio" name="q17" value="A"> A) LAN</label>
+        <label class="opt"><input type="radio" name="q17" value="B"> B) WAN</label>
+        <label class="opt"><input type="radio" name="q17" value="C"> C) MAN</label>
+        <label class="opt"><input type="radio" name="q17" value="D"> D) PAN</label>
+        <div class="explanation">Una LAN (Local Area Network) cubre un area limitada como un edificio, campus o planta. Es el tipo de red mas comun en entornos empresariales.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="D">
+        <strong>18. ¿Que dispositivo de red trabaja en la capa 3 del modelo OSI?</strong>
+        <label class="opt"><input type="radio" name="q18" value="A"> A) Hub</label>
+        <label class="opt"><input type="radio" name="q18" value="B"> B) Switch basico</label>
+        <label class="opt"><input type="radio" name="q18" value="C"> C) NIC</label>
+        <label class="opt"><input type="radio" name="q18" value="D"> D) Router</label>
+        <div class="explanation">El router opera en la capa 3 (Red) del modelo OSI, tomando decisiones de enrutamiento basadas en direcciones IP. Los switches operan en capa 2 (Enlace) y los hubs en capa 1 (Fisica).</div>
+      </div>
+
+      <div class="quiz-q" data-answer="C">
+        <strong>19. ¿Que protocolo se utiliza para transferir archivos entre un cliente y un servidor FTP?</strong>
+        <label class="opt"><input type="radio" name="q19" value="A"> A) HTTP</label>
+        <label class="opt"><input type="radio" name="q19" value="B"> B) SMTP</label>
+        <label class="opt"><input type="radio" name="q19" value="C"> C) FTP</label>
+        <label class="opt"><input type="radio" name="q19" value="D"> D) POP3</label>
+        <div class="explanation">FTP (File Transfer Protocol) es el protocolo estandar diseñado especificamente para la transferencia de archivos entre un cliente y un servidor en una red.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="B">
+        <strong>20. En un sistema de videovigilancia CCTV con 16 camaras IP, que modelo de red es el mas recomendado?</strong>
+        <label class="opt"><input type="radio" name="q20" value="A"> A) Peer-to-Peer</label>
+        <label class="opt"><input type="radio" name="q20" value="B"> B) Cliente-Servidor con NVR dedicado</label>
+        <label class="opt"><input type="radio" name="q20" value="C"> C) Red mesh sin servidor</label>
+        <label class="opt"><input type="radio" name="q20" value="D"> D) Solo WLAN con access point</label>
+        <div class="explanation">El modelo cliente-servidor con un NVR (Network Video Recorder) dedicado garantiza grabacion centralizada, administracion unificada, respaldo de energia y acceso controlado a las grabaciones.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_02/index.html">Siguiente</a>
+    </div>
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

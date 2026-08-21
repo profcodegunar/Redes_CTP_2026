@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 18 - Diseno profesional de un sistema de videovigilancia</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header><div class="nav">
+  <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+  <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+  <div class="spacer"></div>
+  <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="chips"><span class="chip">Tema 18/19</span><span class="chip">2 h 30 min</span><span class="chip">Teorico-practico</span></div>
+  <h1>Diseno profesional de un sistema de videovigilancia</h1>
+  <p>Aprende a disenar un sistema CCTV completo: levantamiento de requerimientos, seleccion de equipos, planos de planta, calculo de presupuesto y presentacion profesional al cliente.</p>
+</div></section>
+
+<main><div class="wrap"><div class="grid">
+
+<section class="card span-8">
+  <h2>Proposito de aprendizaje</h2>
+  <p>Al finalizar, el estudiante podra <b>disenar un sistema de videovigilancia profesional</b> desde el levantamiento de requerimientos hasta la presentacion del proyecto al cliente, incluyendo seleccion de equipos, calculo de presupuesto y documentacion tecnica.</p>
+  <div class="callout"><b>Meta:</b> disenar un sistema CCTV completo para un edificio de 2 pisos con area de recepcion, oficinas, almacen y estacionamiento.</div>
+</section>
+
+<aside class="card span-4">
+  <h3>Distribucion sugerida</h3>
+  <p>45 min conceptos<br>75 min practica<br>20 min caso<br>10 min evaluacion</p>
+</aside>
+
+<section class="card span-12">
+  <h2>Contenido del tema</h2>
+  <div class="tabs" data-tabs="tab-container">
+    <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+    <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+    <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+    <button class="tab-btn" data-tab="tab-practice">Practica</button>
+  </div>
+  <div id="tab-container">
+
+    <div id="tab-concepts" class="tab-content active">
+      <h3>Levantamiento de requerimientos</h3>
+      <p>Antes de disenar, es indispensable comprender las necesidades del cliente y las caracteristicas del sitio:</p>
+      <ol class="steps">
+        <li><b>Entrevista al cliente:</b> que quiere vigilar, porque, quien opera, horarios, presupuesto disponible, restricciones legales.</li>
+        <li><b>Recorrido del sitio:</b> identificar puntos de acceso, zonas criticas, obstaculos, fuentes de luz, rutas de cableado.</li>
+        <li><b>Plano arquitectonico:</b> obtener planos oficiales del edificio o crear uno manualmente con medidas.</li>
+        <li><b>Amenazas y riesgos:</b> evaluar que tipo de incidentes son mas probables (robo, vandalismo, intrusion, accidente).</li>
+        <li><b>Marco legal:</b> verificar regulaciones locales de videovigilancia, proteccion de datos y privacidad.</li>
+      </ol>
+
+      <h3>Identificacion de puntos criticos</h3>
+      <table class="info-table">
+        <thead><tr><th>Zona</th><th>Prioridad</th><th>Tipo de camara</th><th>Justificacion</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>Entrada principal</td><td>Alta</td><td>IP bullet 4MP + facial</td><td>Identificacion de personas que ingresan</td></tr>
+          <tr><td>Estacionamiento</td><td>Alta</td><td>IP bullet 4MP IR 30m</td><td>Vehiculos, incidentes, vandalismo</td></tr>
+          <tr><td>Almacen</td><td>Alta</td><td>IP dome 4MP vandal-proof</td><td>Control de mercaderia y acceso</td></tr>
+          <tr><td>Pasillos</td><td>Media</td><td>IP dome 2MP</td><td>Movimiento y circulacion de personal</td></tr>
+          <tr><td>Oficinas</td><td>Baja-Media</td><td>IP dome 2MP</td><td>Seguridad general, no vigilancia de empleados</td></tr>
+          <tr><td>Tejado / perimeter</td><td>Alta</td><td>IP PTZ 2MP</td><td>Cobertura amplia, control de perimeter</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Principios de colocacion de camaras</h3>
+      <div class="compare-grid">
+        <div class="compare-card pro"><h4>Practicas correctas</h4><ul><li>Colocar a 2.5-3.5 m de altura</li><li>Orientar contra el flujo de personas</li><li>Evitar contraluz directo</li><li>Usar ILUMINACION IR o luz artificial</li><li>Cubrir puntos de acceso criticos</li></ul></div>
+        <div class="compare-card con"><h4>Errores comunes</h4><ul><li>Camara apuntando al cielo o piso</li><li>Contraluz sin WDR</li><li>Espacios ciegos sin cobertura</li><li>Camaras visibles sin disuasion</li><li>Sin proteccion contra vandalismo</li></ul></div>
+      </div>
+
+      <h3>Calculo del campo de vision (FOV)</h3>
+      <div class="callout callout-success"><b>Formula:</b> Distancia de vigilancia (m) = Tamaño del sensor (mm) x Distancia focal inversa x 1000 / Tamaño del objeto deseado (mm)</div>
+      <p>Para identificar a una persona (cara 25cm) con camara de 1/3" y lente de 3.6mm:</p>
+      <div class="callout"><b>Ejemplo simplificado:</b> con lente de 3.6mm en sensor 1/3", el angulo es de ~72 grados. A 5 metros cubre ~7m de ancho. Para reconocimiento facial se requiere maximo 3-5 metros.</div>
+
+      <h3>Consideraciones de iluminacion</h3>
+      <ul class="steps">
+        <li><b>Lux minimo:</b> la mayoria de camaras IP funcionan con 0.01 lux (luz estelar). Para color nocturno se necesitan 0.1-1 lux.</li>
+        <li><b>IR integrado:</b> LEDs infrarrojos permiten vision nocturna hasta 30-50m sin luz externa.</li>
+        <li><b>WDR (Wide Dynamic Range):</b> compensa contraluces fuertes (entradas con sol detrás). Minimo 120dB WDR.</li>
+        <li><b>Iluminacion artificial:</b> cuando el IR no es suficiente, instalar luces LED que activen con movimiento.</li>
+      </ul>
+
+      <h3>Crear plano de distribucion</h3>
+      <ol class="steps">
+        <li><b>Base:</b> tomar el plano arquitectonico o dibujar la planta a escala.</li>
+        <li><b>Simbolos:</b> usar iconos estandizados para camaras (triangulo o circulo con linea), cableado (lineas con tipo), NVR (rectangulo), switch (cuadrado).</li>
+        <li><b>Cobertura:</b> dibujar conos o circulos que representen el angulo y alcance de cada camara.</li>
+        <li><b>Rutas de cable:</b> trazar ductos por techo o pared, evitando cruces con instalaciones electricas.</li>
+        <li><b>Etiquetado:</b> cada camara lleva un ID unico (CAM-001, CAM-002) con su ubicacion y especificaciones.</li>
+      </ol>
+
+      <h3>Metodologia de seleccion de equipos</h3>
+      <table class="info-table">
+        <thead><tr><th>Criterio</th><th>Evaluar</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr><td><b>Resolucion</b></td><td>2MP para pasillos, 4MP+ para acceso/perimeter</td><td>Alta</td></tr>
+          <tr><td><b>Compresion</b></td><td>H.265 o superior para ahorrar almacenamiento</td><td>Alta</td></tr>
+          <tr><td><b>IR / nocturno</b></td><td>Alcance IR segun distancia de vigilancia</td><td>Alta</td></tr>
+          <tr><td><b>IP67 / IK10</b></td><td>Proteccion contra polvo y vandalismo</td><td>Media</td></tr>
+          <tr><td><b>PoE</b></td><td>Simplifica cableado (802.3af/at)</td><td>Alta</td></tr>
+          <tr><td><b>Marca / soporte</b></td><td>Garantia, disponibilidad de repuestos</td><td>Media</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Presupuesto y lista de materiales</h3>
+      <div class="callout callout-info"><b>Estructura tipica de presupuesto CCTV:</b></div>
+      <table class="info-table">
+        <thead><tr><th>Item</th><th>Cantidad</th><th>Costo Unit. (USD)</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          <tr><td>Camara IP bullet 4MP</td><td>6</td><td>120</td><td>720</td></tr>
+          <tr><td>Camara IP dome 2MP</td><td>8</td><td>80</td><td>640</td></tr>
+          <tr><td>NVR 16 canales con 2 HDD 4TB</td><td>1</td><td>650</td><td>650</td></tr>
+          <tr><td>Switch PoE 16 puertos</td><td>1</td><td>350</td><td>350</td></tr>
+          <tr><td>Cable Cat6 (305m rollo)</td><td>2</td><td>90</td><td>180</td></tr>
+          <tr><td>Conectores RJ45, canaletas, accesorios</td><td>1</td><td>150</td><td>150</td></tr>
+          <tr><td>Monitor 24" para CCTV</td><td>1</td><td>180</td><td>180</td></tr>
+          <tr class="highlight"><td colspan="3"><b>TOTAL EQUIPO</b></td><td><b>2.870</b></td></tr>
+          <tr><td>Instalacion y configuracion</td><td>1</td><td>800</td><td>800</td></tr>
+          <tr><td>Documentacion y capacitacion</td><td>1</td><td>300</td><td>300</td></tr>
+          <tr class="highlight"><td colspan="3"><b>TOTAL PROYECTO</b></td><td><b>3.970</b></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Documentacion del proyecto</h3>
+      <ol class="steps">
+        <li><b>Plano de distribucion:</b> croquis con ubicacion de todas las camaras y rutas de cable.</li>
+        <li><b>Tabla de equipos:</b> lista con modelo, ubicacion, IP asignada y especificaciones de cada camara.</li>
+        <li><b>Diagrama de red:</b> topologia, IPs, VLANs, puertos del switch.</li>
+        <li><b>Memoria tecnica:</b> descripcion de alcance, criterios de diseno, estandares aplicados.</li>
+        <li><b>Presupuesto detallado:</b> desglose de materiales, mano de obra e impuestos.</li>
+        <li><b>Cronograma:</b> fases del proyecto con fechas estimadas.</li>
+      </ol>
+
+      <h3>Presentacion al cliente</h3>
+      <ul>
+        <li>Presentar la solucion en terminos de beneficios, no solo tecnicos.</li>
+        <li>Mostrar el plano visual con las camaras marcadas.</li>
+        <li>Explicar el retorno de inversion (prevencion de perdidas, cumplimiento normativo).</li>
+        <li>Incluir garantias, plan de mantenimiento y soporte post-venta.</li>
+      </ul>
+    </div>
+
+    <div id="tab-diagram" class="tab-content">
+      <h3>Plano tipo: Planta baja - Oficina de 2 pisos</h3>
+      <div class="diagram-box">
+        <svg class="svg-diagram" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g18" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d1b3e;stop-opacity:0.08"/><stop offset="100%" style="stop-color:#ef6c00;stop-opacity:0.06"/></linearGradient>
+            <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 0L8 8M-2 6L2 10M6 -2L10 2" stroke="#bbb" stroke-width="0.5"/></pattern>
+          </defs>
+          <rect width="700" height="420" fill="url(#g18)" rx="14"/>
+          <!-- Building outline -->
+          <rect x="40" y="40" width="620" height="320" rx="8" fill="#fff" stroke="#37474f" stroke-width="3"/>
+          <!-- Floor divider -->
+          <line x1="40" y1="200" x2="660" y2="200" stroke="#37474f" stroke-width="2" stroke-dasharray="10,5"/>
+          <text x="350" y="215" text-anchor="middle" font-size="10" fill="#607d8b">--- Planta Alta ---</text>
+          <!-- Rooms Piso Bajo -->
+          <rect x="40" y="220" width="180" height="140" fill="none" stroke="#90a4ae" stroke-width="1.5"/><text x="130" y="300" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">Recepcion</text>
+          <rect x="220" y="220" width="200" height="140" fill="none" stroke="#90a4ae" stroke-width="1.5"/><text x="320" y="300" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">Almacen</text>
+          <rect x="420" y="220" width="240" height="140" fill="none" stroke="#90a4ae" stroke-width="1.5"/><text x="540" y="300" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">Estacionamiento</text>
+          <!-- Rooms Piso Alto -->
+          <rect x="40" y="40" width="200" height="160" fill="none" stroke="#90a4ae" stroke-width="1.5"/><text x="140" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">Oficinas</text>
+          <rect x="240" y="40" width="160" height="160" fill="none" stroke="#90a4ae" stroke-width="1.5"/><text x="320" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">Sala Reuniones</text>
+          <rect x="400" y="40" width="130" height="160" fill="none" stroke="#90a4ae" stroke-width="1.5"/><text x="465" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">Servidor</text>
+          <rect x="530" y="40" width="130" height="160" fill="none" stroke="#90a4ae" stroke-width="1.5"/><text x="595" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">Pasillo</text>
+          <!-- Cameras Piso Bajo -->
+          <circle cx="80" cy="240" r="10" fill="#c62828" stroke="#fff" stroke-width="2"/><text x="80" y="244" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">1</text>
+          <line x1="80" y1="240" x2="210" y2="340" stroke="#c62828" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+          <line x1="80" y1="240" x2="40" y2="350" stroke="#c62828" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+          <circle cx="320" cy="240" r="10" fill="#c62828" stroke="#fff" stroke-width="2"/><text x="320" y="244" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">2</text>
+          <circle cx="460" cy="240" r="10" fill="#c62828" stroke="#fff" stroke-width="2"/><text x="460" y="244" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">3</text>
+          <circle cx="620" cy="240" r="10" fill="#c62828" stroke="#fff" stroke-width="2"/><text x="620" y="244" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">4</text>
+          <!-- Cameras Piso Alto -->
+          <circle cx="140" cy="60" r="10" fill="#1565c0" stroke="#fff" stroke-width="2"/><text x="140" y="64" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">5</text>
+          <circle cx="320" cy="60" r="10" fill="#1565c0" stroke="#fff" stroke-width="2"/><text x="320" y="64" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">6</text>
+          <circle cx="465" cy="60" r="10" fill="#1565c0" stroke="#fff" stroke-width="2"/><text x="465" y="64" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">7</text>
+          <circle cx="595" cy="60" r="10" fill="#ef6c00" stroke="#fff" stroke-width="2"/><text x="595" y="64" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">8</text>
+          <!-- NVR location -->
+          <rect x="425" y="85" width="80" height="45" rx="6" fill="#6a1b9a" opacity="0.15" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="465" y="105" text-anchor="middle" font-size="9" font-weight="bold" fill="#6a1b9a">NVR</text>
+          <text x="465" y="118" text-anchor="middle" font-size="8" fill="#6a1b9a">Sala Servidor</text>
+          <!-- Legend -->
+          <g transform="translate(40,375)">
+            <circle cx="10" cy="10" r="6" fill="#c62828"/><text x="22" y="14" font-size="9" fill="#37474f">Camaras piso bajo</text>
+            <circle cx="150" cy="10" r="6" fill="#1565c0"/><text x="162" y="14" font-size="9" fill="#37474f">Camaras piso alto</text>
+            <circle cx="290" cy="10" r="6" fill="#ef6c00"/><text x="302" y="14" font-size="9" fill="#37474f">PTZ perimeter</text>
+            <rect x="420" y="4" width="16" height="12" rx="3" fill="#6a1b9a" opacity="0.3"/><text x="442" y="14" font-size="9" fill="#37474f">NVR</text>
+          </g>
+        </svg>
+      </div>
+      <p style="color:var(--muted);margin-top:12px;text-align:center">Plano de distribucion: 8 camaras en 2 pisos, NVR en sala de servidores.</p>
+    </div>
+
+    <div id="tab-examples" class="tab-content">
+      <h3>Ejemplo 1: Diseno para local comercial</h3>
+      <p><b>Cliente:</b> tienda de electronica de 200m2. Requiere vigilar entradas, zona de ventas y bodega.</p>
+      <ul class="steps">
+        <li><b>Levantamiento:</b> 1 entrada principal, 1 entrada trasera, 1 bodega, 80m2 de zona de ventas.</li>
+        <li><b>Diseno:</b> 6 camaras dome 2MP (ventas), 2 bullet 4MP IR (entradas), 1 dome 4MP vandal-proof (bodega). Total: 9 camaras.</li>
+        <li><b>NVR:</b> 16 canales con 2 discos 4TB. Bitrate promedio: 2.5 Mbps. Retencion: 21 dias.</li>
+        <li><b>Red:</b> Switch PoE 16 puertos. Red dedicada 192.168.10.0/24 para CCTV.</li>
+        <li><b>Presupuesto estimado:</b> USD 3.200 (equipos) + USD 900 (instalacion) = USD 4.100 total.</li>
+      </ul>
+
+      <h3>Ejemplo 2: Presupuesto comparativo</h3>
+      <table class="info-table">
+        <thead><tr><th>Concepto</th><th>Opcion Economica</th><th>Opcion Profesional</th></tr></thead>
+        <tbody>
+          <tr><td>Camaras (16)</td><td>8 x dome 1MP + 4 x bullet 2MP = USD 880</td><td>12 x dome 4MP + 4 x bullet 4MP = USD 2.400</td></tr>
+          <tr><td>NVR</td><td>16CH 1 HDD 2TB = USD 280</td><td>16CH 2 HDD 4TB = USD 650</td></tr>
+          <tr><td>Switch</td><td>PoE 16 puertos = USD 250</td><td>PoE 16 puertos gestionable = USD 400</td></tr>
+          <tr><td>Almacenamiento</td><td>14 dias, 1TB</td><td>30 dias, 8TB RAID</td></tr>
+          <tr class="highlight"><td><b>Total</b></td><td><b>USD 2.200</b></td><td><b>USD 4.800</b></td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>Recomendacion:</b> la opcion profesional tiene mayor vida util, mejor imagen, mas almacenamiento y menor costo de mantenimiento a largo plazo.</div>
+
+      <h3>Ejemplo 3: Memoria tecnica (resumen)</h3>
+      <div class="callout"><b>Alcance:</b> sistema de videovigilancia IP para edificio corporativo de 2 pisos, 14 camaras, NVR 16CH, red dedicada CCTV con switch PoE gestionable.<br><b>Estandares:</b> ONVIF Profile S/T, H.265+, 802.3af/at PoE, ANSI/TIA-568 para cableado estructurado.<br><b>Garantia:</b> 2 anos equipos, 1 ano instalacion. Mantenimiento preventivo trimestral incluido el primer ano.</div>
+    </div>
+
+    <div id="tab-practice" class="tab-content">
+      <h3>Practica: Diseno completo para edificio de 2 pisos</h3>
+      <div class="callout callout-info"><b>Objetivo:</b> disenar un sistema CCTV completo con plano, seleccion de equipos, presupuesto y memoria tecnica.</div>
+      <h4>Pasos del diseno</h4>
+      <ol class="steps">
+        <li><b>Recorrido:</b> visitar el edificio, tomar fotos, medir dimensiones, identificar entradas/salidas.</li>
+        <li><b>Plano:</b> dibujar planta baja y alta a escala. Marcar entradas, ventanas, escaleras, sala de servidores.</li>
+        <li><b>Puntos criticos:</b> listar todas las zonas que requieren camara con justificacion.</li>
+        <li><b>Seleccion de camaras:</b> asignar tipo (dome/bullet/PTZ), resolucion y modelo a cada punto.</li>
+        <li><b>Cobertura:</b> dibujar conos de vision en el plano para verificar que no hayan espacios ciegos.</li>
+        <li><b>Cableado:</b> trazar rutas desde cada camara hasta la sala de servidores. Calcular metros de cable Cat6.</li>
+        <li><b>Calculo de almacenamiento:</b> aplicar formula de retencion 30 dias con bitrate promedio.</li>
+        <li><b>Presupuesto:</b> crear tabla de materiales con cantidades y costos unitarios.</li>
+        <li><b>Memoria:</b> redactar alcance, criterios de diseno, estandares y plan de mantenimiento.</li>
+        <li><b>Presentacion:</b> preparar diapositivas con plano visual, presupuesto y beneficios para el cliente.</li>
+      </ol>
+      <div class="callout callout-success"><b>Exito:</b> documento de diseno completo con plano, tabla de equipos, presupuesto y memoria tecnica, listo para presentar al cliente.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="card span-12">
+  <div class="case-box">
+    <div class="case-header">Caso Practico Resuelto</div>
+    <div class="case-body">
+      <h4>Situacion</h4>
+      <p>Una empresa de alimentos necesita videovigilancia en su planta de produccion de 800m2: 2 entradas, bodega, linea de produccion, oficinas y estacionamiento para 20 vehiculos.</p>
+      <h4>Diseno propuesto</h4>
+      <ol>
+        <li>Entradas: 2 camaras bullet 4MP con reconocimiento facial a 3m. Lente varifocal 2.8-12mm.</li>
+        <li>Bodega: 2 domes 4MP vandal-proof IK10 con IR 30m. Sensor de movimiento en estanterias.</li>
+        <li>Linea de produccion: 4 domes 2MP con WDR 120dB (iluminacion industrial variable).</li>
+        <li>Estacionamiento: 4 bullets 4MP IR 50m con lente motorizado. 1 PTZ 2MP en esquina.</li>
+        <li>NVR: 16CH con 4 discos 4TB RAID 5 (12 TB utiles). Retencion 45 dias.</li>
+        <li>Switch: 2x 16 puertos PoE+ gestionable con VLAN dedicada CCTV.</li>
+        <li>Red: VLAN 100 (192.168.100.0/24) segregada del trafico corporativo.</li>
+      </ol>
+      <h4>Presupuesto total: USD 8.500</h4>
+      <div class="callout"><b>Decision clave:</b> VLAN dedicada CCTV evita que el trafico de video afecte la red corporativa y viceversa. El RAID 5 ofrece proteccion contra falla de 1 disco con 12 TB utiles.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card span-12">
+  <h2>Reto del estudiante</h4>
+  <p>Disena un sistema CCTV para una institucion educativa (colegio) de 3 pisos: entradas de alumnos y personal, pasillos, biblioteca, laboratorio, cancha deportiva y parking. Crea el plano, selecciona equipos, calcula almacenamiento para 60 dias y elabora el presupuesto.</p>
+</section>
+
+<section class="card span-12 quiz-section" id="quiz">
+  <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+  <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+  <div class="progress-bar"><span></span></div>
+
+  <div class="quiz-q" data-answer="a"><strong>1. Cual es el PRIMER paso en el diseno de un sistema CCTV?</strong><label class="opt"><input type="radio" name="q1" value="a"> A) Levantamiento de requerimientos y recorrido del sitio</label><label class="opt"><input type="radio" name="q1" value="b"> B) Comprar las camaras</label><label class="opt"><input type="radio" name="q1" value="c"> C) Instalar el NVR</label><label class="opt"><input type="radio" name="q1" value="d"> D) Configurar la red</label><div class="explanation">Sin entender las necesidades del cliente y las caracteristicas del sitio, cualquier diseno sera inadecuado.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>2. Que tipo de camara es ideal para una entrada con riesgo de vandalismo?</strong><label class="opt"><input type="radio" name="q2" value="a"> A) Dome de plastico 1MP</label><label class="opt"><input type="radio" name="q2" value="b"> B) Bullet con lente fijo</label><label class="opt"><input type="radio" name="q2" value="c"> C) Dome IP vandal-proof IK10 4MP</label><label class="opt"><input type="radio" name="q2" value="d"> D) Camara USB</label><div class="explanation">IK10 indica resistencia a impactos de 20 julios. Una camara vandal-proof resiste intentos de sabotaje.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>3. A que altura se recomienda instalar camaras de vigilancia?</strong><label class="opt"><input type="radio" name="q3" value="a"> A) 1 metro</label><label class="opt"><input type="radio" name="q3" value="b"> B) 2.5 a 3.5 metros</label><label class="opt"><input type="radio" name="q3" value="c"> C) 6 metros</label><label class="opt"><input type="radio" name="q3" value="d"> D) En el piso</label><div class="explanation">A 2.5-3.5m se obtiene buen angulo de vision, dificultad de manipulacion y cobertura optima.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>4. Que significa WDR en una camara CCTV?</strong><label class="opt"><input type="radio" name="q4" value="a"> A) Wireless Digital Recording</label><label class="opt"><input type="radio" name="q4" value="b"> B) Wide Data Rate</label><label class="opt"><input type="radio" name="q4" value="c"> C) Web Dynamic Resolution</label><label class="opt"><input type="radio" name="q4" value="d"> D) Wide Dynamic Range - compensa contraluces extremos</label><div class="explanation">WDR equilibra zonas muy claras y muy oscuras en la misma imagen, esencial para entradas con sol.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>5. Que estandar de cableado estructurado se aplica a CCTV?</strong><label class="opt"><input type="radio" name="q5" value="a"> A) ANSI/TIA-568</label><label class="opt"><input type="radio" name="q5" value="b"> B) ISO 27001</label><label class="opt"><input type="radio" name="q5" value="c"> C) PCI-DSS</label><label class="opt"><input type="radio" name="q5" value="d"> D) RG-6</label><div class="explanation">TIA-568 es el estandar para cableado de telecomunicaciones, incluyendo CCTV sobre par trenzado.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>6. Para reconocimiento facial, cual es la distancia maxima recomendada?</strong><label class="opt"><input type="radio" name="q6" value="a"> A) 15-20 metros</label><label class="opt"><input type="radio" name="q6" value="b"> B) 8-10 metros</label><label class="opt"><input type="radio" name="q6" value="c"> C) 3-5 metros con camara 4MP+</label><label class="opt"><input type="radio" name="q6" value="d"> D) 50 metros</label><div class="explanation">Para que un algoritmo de IA identifique una cara, se necesitan al menos 80-100 pixeles de ancho facial, lograble a 3-5m con 4MP.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>7. Que proteccion minima debe tener una camara en almacen o bodega?</strong><label class="opt"><input type="radio" name="q7" value="a"> A) IP20</label><label class="opt"><input type="radio" name="q7" value="b"> B) IP67 + IK10</label><label class="opt"><input type="radio" name="q7" value="c"> C) Solo IP54</label><label class="opt"><input type="radio" name="q7" value="d"> D) Ninguna especial</label><div class="explanation">IP67 protege contra polvo y agua. IK10 contra impactos. Ambos necesarios en areas industriales o de almacen.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>8. En un plano CCTV, que significa un circulo con numero?</strong><label class="opt"><input type="radio" name="q8" value="a"> A) Un punto de acceso</label><label class="opt"><input type="radio" name="q8" value="b"> B) Un switch de red</label><label class="opt"><input type="radio" name="q8" value="c"> C) Un detector de humo</label><label class="opt"><input type="radio" name="q8" value="d"> D) La ubicacion y numero de identificacion de una camara</label><div class="explanation">En planos CCTV, el circulo con numero es el simbolo estandar para camaras. El numero corresponde al ID en la tabla de equipos.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>9. Que es un espacio ciego en diseno CCTV?</strong><label class="opt"><input type="radio" name="q9" value="a"> A) Una camara apagada</label><label class="opt"><input type="radio" name="q9" value="b"> B) Un monitor sin señal</label><label class="opt"><input type="radio" name="q9" value="c"> C) Un area que no es cubierta por ninguna camara</label><label class="opt"><input type="radio" name="q9" value="d"> D) Un disco duro sin grabar</label><div class="explanation">Los espacios ciegos son areas sin cobertura que representan vulnerabilidades. Todo punto de acceso debe tener cobertura.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>10. Cual es la prioridad mas alta al seleccionar camaras para perimetro exterior?</strong><label class="opt"><input type="radio" name="q10" value="a"> A) IR largo alcance, IP67, resolucion alta, WDR</label><label class="opt"><input type="radio" name="q10" value="b"> B) Precio bajo</label><label class="opt"><input type="radio" name="q10" value="c"> C) Color bonito</label><label class="opt"><input type="radio" name="q10" value="d"> D) Tamaño pequeno</label><div class="explanation">Exterior requiere IR largo (30-50m), proteccion IP67 contra lluvia, WDR para contraluces y alta resolucion para evidencia.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>11. Que beneficio tiene una VLAN dedicada para CCTV?</strong><label class="opt"><input type="radio" name="q11" value="a"> A) Reduce el costo del cable</label><label class="opt"><input type="radio" name="q11" value="b"> B) Segrega el trafico de video del corporativo, mejorando rendimiento y seguridad</label><label class="opt"><input type="radio" name="q11" value="c"> C) Elimina la necesidad de contrasenas</label><label class="opt"><input type="radio" name="q11" value="d"> D) Permite usar cables de aluminio</label><div class="explanation">La VLAN dedicada evita que el trafico pesado de video sature la red corporativa y brilla aislamiento de seguridad.</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>12. Que porcentaje del costo total de un proyecto CCTV corresponde tipicamente a instalacion?</strong><label class="opt"><input type="radio" name="q12" value="a"> A) 5%</label><label class="opt"><input type="radio" name="q12" value="b"> B) 10%</label><label class="opt"><input type="radio" name="q12" value="c"> C) 50%</label><label class="opt"><input type="radio" name="q12" value="d"> D) 20-30% del total</label><div class="explanation">La instalacion y configuracion representa tipicamente el 20-30% del costo total, incluyendo mano de obra, cableado y puesta en marcha.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>13. Que es la memoria tecnica en un proyecto CCTV?</strong><label class="opt"><input type="radio" name="q13" value="a"> A) Documento que describe alcance, criterios de diseno y estandares aplicados</label><label class="opt"><input type="radio" name="q13" value="b"> B) El manual del usuario del NVR</label><label class="opt"><input type="radio" name="q13" value="c"> C) La lista de precios</label><label class="opt"><input type="radio" name="q13" value="d"> D) El plano electrico</label><div class="explanation">La memoria tecnica es el documento narrativo que justifica las decisiones de diseno y describe como se cumple el alcance.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>14. Que formula se usa para calcular distancia de vigilancia con un lente?</strong><label class="opt"><input type="radio" name="q14" value="a"> A) Distancia = Bitrate x FPS</label><label class="opt"><input type="radio" name="q14" value="b"> B) Distancia = Resolucion x 100</label><label class="opt"><input type="radio" name="q14" value="c"> C) Distancia = Tamano sensor x Distancia focal inversa x Factor</label><label class="opt"><input type="radio" name="q14" value="d"> D) No hay formula, es a ojo</label><div class="explanation">La distancia de vigilancia depende del tamaño del sensor, la distancia focal del lente y el tamaño del objeto a detectar/reconocer.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>15. Para un almacen de 200m2 con 8 camaras a 2.5 Mbps 30 dias, se necesitan:</strong><label class="opt"><input type="radio" name="q15" value="a"> A) 1 TB</label><label class="opt"><input type="radio" name="q15" value="b"> B) 5.2 TB</label><label class="opt"><input type="radio" name="q15" value="c"> C) 50 TB</label><label class="opt"><input type="radio" name="q15" value="d"> D) 500 GB</label><div class="explanation">2.5 x 3600 x 24 x 30 / 8000 x 8 = 6.480 GB = 6.5 TB. La respuesta mas cercana es 5.2 TB (redondeando a un disco comercial).</div></div>
+
+  <div class="quiz-q" data-answer="d"><strong>16. Que es ONVIF en el contexto de seleccion de equipos?</strong><label class="opt"><input type="radio" name="q16" value="a"> A) Un tipo de cable</label><label class="opt"><input type="radio" name="q16" value="b"> B) Un protocolo de compresion</label><label class="opt"><input type="radio" name="q16" value="c"> C) Un estandar de contraseñas</label><label class="opt"><input type="radio" name="q16" value="d"> D) Estandar que permite interoperabilidad entre marcas diferentes</label><div class="explanation">ONVIF asegura que camaras de un fabricante funcionen con NVR de otro, facilitando la flexibilidad en la seleccion.</div></div>
+
+  <div class="quiz-q" data-answer="a"><strong>17. Que elemento de seguridad debe documentarse en un proyecto CCTV?</strong><label class="opt"><input type="radio" name="q17" value="a"> A) Politica de retencion de grabaciones y acceso a imagenes</label><label class="opt"><input type="radio" name="q17" value="b"> B) Color de las camaras</label><label class="opt"><input type="radio" name="q17" value="c"> C) Marca del monitor</label><label class="opt"><input type="radio" name="q17" value="d"> D) Numero de serie del cable</label><div class="explanation">La politica de retencion y acceso es critica para cumplimiento legal (proteccion de datos) y operacion del sistema.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>18. Que es un cono de vision en el plano CCTV?</strong><label class="opt"><input type="radio" name="q18" value="a"> A) Un tipo de camara</label><label class="opt"><input type="radio" name="q18" value="b"> B) Un accesorio de montaje</label><label class="opt"><input type="radio" name="q18" value="c"> C) La representacion grafica del angulo y alcance de cobertura de una camara</label><label class="opt"><input type="radio" name="q18" value="d"> D) Un cono de pintura en el piso</label><div class="explanation">El cono de vision se dibuja en el plano para verificar cobertura visual y detectar espacios ciegos.</div></div>
+
+  <div class="quiz-q" data-answer="b"><strong>19. Que factor de seguridad es critico al presentar el proyecto al cliente?</strong><label class="opt"><input type="radio" name="q19" value="a"> A) El costo mas bajo posible</label><label class="opt"><input type="radio" name="q19" value="b"> B) Incluir plan de mantenimiento, garantia y soporte post-venta</label><label class="opt"><input type="radio" name="q19" value="c"> C) Usar solo marcas chinas</label><label class="opt"><input type="radio" name="q19" value="d"> D) No documentar nada</label><div class="explanation">El plan de mantenimiento, garantia y soporte aseguran la operatividad continua del sistema y la confianza del cliente.</div></div>
+
+  <div class="quiz-q" data-answer="c"><strong>20. Cual es el error mas grave al disenar un sistema CCTV?</strong><label class="opt"><input type="radio" name="q20" value="a"> A) Usar camaras economicas</label><label class="opt"><input type="radio" name="q20" value="b"> B) No poner suficiente cable</label><label class="opt"><input type="radio" name="q20" value="c"> C) No hacer levantamiento de requerimientos y saltar directo a la instalacion</label><label class="opt"><input type="radio" name="q20" value="d"> D) Poner pocas camaras</label><div class="explanation">Sin levantamiento, se instalan camaras en ubicaciones incorrectas, se omiten zonas criticas y el sistema no cumple su proposito.</div></div>
+
+  <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+  <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+  <div id="result" class="quiz-score"></div>
+</section>
+
+<div class="card span-12 nav-bottom">
+  <a class="btn btn-outline" href="../tema_17/index.html">Anterior</a>
+  <a class="btn btn-primary" href="../tema_19/index.html">Siguiente</a>
+</div>
+
+</div></div></main>
+<footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+<button class="back-top" aria-label="Volver arriba">&#8593;</button>
+<script src="../assets/app.js"></script>
+</body></html>

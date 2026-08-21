@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 11 - Introduccion a los sistemas de videovigilancia CCTV</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 11/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Introduccion a los sistemas de videovigilancia CCTV</h1>
+    <p>Fundamentos de sistemas de circuito cerrado de television: componentes, arquitecturas analogicas e IP, conceptos de resolucion y cobertura, y marco legal para instalaciones profesionales.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra <b>comprender y diferenciar</b> los componentes y arquitecturas de sistemas CCTV analogicos e IP, calcular cobertura y resolucion adecuadas para un escenario dado, y aplicar criterios legales basicos para el diseno de un sistema de videovigilancia.</p>
+      <div class="callout"><b>Meta:</b> disenar un sistema basico de 4 camaras para un local comercial pequeno, especificando tipo de camara, DVR/NVR, cableado y alcance de cobertura.</div>
+    </section>
+
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>45 min - conceptos y historia<br>75 min - practica de diseno<br>20 min - caso aplicado<br>10 min - evaluacion</p>
+      <div class="callout callout-success" style="margin-top:14px"><b>Prerrequisitos:</b> Tema 10 y conceptos basicos de IP.</div>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+
+        <div id="tab-concepts" class="tab-content active">
+          <h3>Que es CCTV?</h3>
+          <p>CCTV (Closed-Circuit Television) es un sistema de television en circuito cerrado: las imagenes captadas por las camaras se transmiten a un numero limitado de monitores y grabadores dentro de una red privada, a diferencia de la television abierta que se difunde publicamente.</p>
+
+          <div class="callout callout-info"><b>Dato historico:</b> El primer sistema CCTV se instalo en 1942 en Peenemunde, Alemania, para observar el lanzamiento de cohetes V-2. En 1949, Vericon inicio el primer sistema CCTV comercial en EE.UU.</div>
+
+          <h3>Evolucion de la videovigilancia</h3>
+          <table class="info-table">
+            <thead><tr><th>Epoca</th><th>Tecnologia</th><th>Caracteristicas</th></tr></thead>
+            <tbody>
+              <tr><td>1940-1960</td><td>Analogico B/N</td><td>Imagen blanco y negro, cintas VHS, ~330 lineas TVL</td></tr>
+              <tr><td>1970-1990</td><td>Analogico color</td><td>Video a color, multiplexores, cintas VHS/Hi8</td></tr>
+              <tr><td>1990-2005</td><td>DVR digital</td><td>Grabacion en disco duro, busqueda por fecha, MPEG, CIF/D1</td></tr>
+              <tr><td>2005-2015</td><td>CCTV IP</td><td>Megapixel, PoE, video analitico, integracion con IT</td></tr>
+              <tr><td>2015-hoy</td><td>IP + IA</td><td>4K/8MP, IA (deteccion personas/vehiculos), nube, cifrado</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Objetivos de un sistema CCTV</h3>
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-value">D</span><span class="spec-label">Disuasion<br>Efecto psicologico preventivo</span></div>
+            <div class="spec-item"><span class="spec-value">D</span><span class="spec-label">Deteccion<br>Identificacion temprana de amenazas</span></div>
+            <div class="spec-item"><span class="spec-value">E</span><span class="spec-label">Evidencia<br>Grabacion para investigaciones</span></div>
+            <div class="spec-item"><span class="spec-value">M</span><span class="spec-label">Monitoreo<br>Vigilancia en tiempo real</span></div>
+          </div>
+
+          <h3>Sistema analogico vs. IP</h3>
+          <div class="compare-grid">
+            <div class="compare-card pro">
+              <h4>Analogico (CVBS)</h4>
+              <ul>
+                <li>Cable coaxial RG59/RG6 simple</li>
+                <li>Compatibilidad universal entre marcas</li>
+                <li>Latencia minima (~0 ms)</li>
+                <li>Costo menor por camara</li>
+                <li>Resolucion maxima: 960H (~1000 TVL)</li>
+                <li>Distancia: hasta 300m coaxial</li>
+                <li>Grabacion via DVR H.264/H.265</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>IP (Red)</h4>
+              <ul>
+                <li>Requiere infraestructura de red</li>
+                <li>Resolucion 1MP a 8MP+ (4K)</li>
+                <li>PoE: datos y energia en un cable</li>
+                <li>Video analitico integrado</li>
+                <li>Escalabilidad: agregar camaras sin mas cables</li>
+                <li>Cifrado y autenticacion</li>
+                <li>Mayor costo, mayor valor a largo plazo</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Componentes principales</h3>
+          <div class="accordion">
+            <div class="accordion-item open">
+              <button class="accordion-header"><span class="acc-icon">C</span>Camaras<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Dispositivos de captura de imagen. Analogicas (salida coaxial) o IP (salida de red). Se clasifican por forma (bullet, dome, turret, PTZ) y capacidad (resolucion, vision nocturna, WDR). Las camaras IP integran codificacion internamente.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">D</span>DVR / NVR<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p><b>DVR:</b> Recibe senales analogicas por coaxial, las codifica y almacena en disco duro. <b>NVR:</b> Recibe flujos digitales por red, trabaja solo con camaras IP. Capacidad de almacenamiento depende de camaras, resolucion, bitrate y dias de retencion.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">M</span>Monitores<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Pantallas dedicadas 24/7 para visualizacion en tiempo real. 19" para estaciones de operador, 32"-55" para muros de monitoreo en centros de seguridad.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">C</span>Cableado<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p><b>Analogico:</b> Coaxial RG59 (300m) o RG6 (500m) + BNC + cable 12V DC. <b>IP:</b> UTP Cat5e/Cat6 (100m) + RJ-45 + PoE. Distancias mayores: fibra optica monomodo.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header"><span class="acc-icon">A</span>Almacenamiento<span class="arrow">&#9662;</span></button>
+              <div class="accordion-body">
+                <p>Discos duros de surveillance (WD Purple, Seagate SkyHawk) para escritura continua 24/7. H.265 reduce 50% el tamaño vs H.264. Formula: Bitrate x 86400 x dias x camaras / 8 / 1024 = GB.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>Conceptos de resolucion</h3>
+          <table class="info-table">
+            <thead><tr><th>Resolucion</th><th>Pixeles</th><th>Uso comun</th><th>Pixeles por metro (2.5m alto)</th></tr></thead>
+            <tbody>
+              <tr><td>720p (1MP)</td><td>1280 x 720</td><td>Vigilancia basica interior</td><td>~512 px/m</td></tr>
+              <tr><td>1080p (2MP)</td><td>1920 x 1080</td><td>Estandar actual, comercio</td><td>~768 px/m</td></tr>
+              <tr><td>2K (3MP)</td><td>2048 x 1536</td><td>Detalle mejorado, parqueaderos</td><td>~819 px/m</td></tr>
+              <tr><td>4MP</td><td>2560 x 1440</td><td>Alto detalle, reconocimiento</td><td>~1024 px/m</td></tr>
+              <tr><td>4K (8MP)</td><td>3840 x 2160</td><td>Cobertura amplia con zoom digital</td><td>~1536 px/m</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout-warning"><b>Regla PPM (Pixels Per Meter):</b> Para identificar una persona se necesitan al menos 250 px/m en la imagen. Para reconocerla (saber quien es), se necesitan 400+ px/m. Para leer placas de vehiculos, 80+ px/m sobre la placa.</div>
+
+          <h3>Campo de vision y cobertura</h3>
+          <p>El angulo de vision de una camara determina su area de cobertura. Una lente de 3.6mm ofrece ~90 grados (vista panoramica corta). Una lente de 12mm ofrece ~30 grados (vista tele, mayor distancia). La relacion es: a mayor angulo, menor distancia de identificacion.</p>
+          <p><b>Distancias tipicas:</b> Camara 2MP con lente 3.6mm: identificacion hasta 5m, deteccion hasta 15m. Camara 4MP con lente 8mm: identificacion hasta 12m, deteccion hasta 30m.</p>
+
+          <h3>Consideraciones legales</h3>
+          <ol class="steps">
+            <li><b>Aviso obligatorio:</b> Debe colocar carteles visibles indicando que el area esta bajo videovigilancia (Ley organica de proteccion de datos).</li>
+            <li><b>Finalidad明确:</b> La camara debe perseguir un fin legitimo (seguridad, prevencion de delitos) y no puede captar areas privadas como baños.</li>
+            <li><b>Retencion limitada:</b> Las grabaciones no pueden conservarse indefinidamente. El plazo maximo tipico es de 30 dias.</li>
+            <li><b>Derecho de acceso:</b> Los afectados pueden solicitar copia de las grabaciones que les involucren.</li>
+            <li><b>Responsabilidad:</b> Debe designarse un responsable del tratamiento y registrar el sistema ante la autoridad de proteccion de datos.</li>
+          </ol>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Arquitectura basica de un sistema CCTV IP</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#26a69a"/><stop offset="100%" stop-color="#00695c"/></linearGradient>
+                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d1b3e"/></marker>
+              </defs>
+
+              <!-- Camaras -->
+              <rect x="20" y="20" width="100" height="55" rx="10" fill="url(#gTeal)"/>
+              <text x="70" y="42" text-anchor="middle" font-weight="700" font-size="11" fill="white">CCTV 1</text>
+              <text x="70" y="58" text-anchor="middle" font-size="9" fill="#e0f2f1">Entrada</text>
+
+              <rect x="20" y="90" width="100" height="55" rx="10" fill="url(#gTeal)"/>
+              <text x="70" y="112" text-anchor="middle" font-weight="700" font-size="11" fill="white">CCTV 2</text>
+              <text x="70" y="128" text-anchor="middle" font-size="9" fill="#e0f2f1">Caja</text>
+
+              <rect x="20" y="160" width="100" height="55" rx="10" fill="url(#gTeal)"/>
+              <text x="70" y="182" text-anchor="middle" font-weight="700" font-size="11" fill="white">CCTV 3</text>
+              <text x="70" y="198" text-anchor="middle" font-size="9" fill="#e0f2f1">Almacen</text>
+
+              <rect x="20" y="230" width="100" height="55" rx="10" fill="url(#gTeal)"/>
+              <text x="70" y="252" text-anchor="middle" font-weight="700" font-size="11" fill="white">CCTV 4</text>
+              <text x="70" y="268" text-anchor="middle" font-size="9" fill="#e0f2f1">Parking</text>
+
+              <!-- Switch PoE -->
+              <rect x="200" y="80" width="140" height="160" rx="12" fill="#1565c0"/>
+              <text x="270" y="110" text-anchor="middle" font-weight="800" font-size="13" fill="white">Switch PoE</text>
+              <text x="270" y="130" text-anchor="middle" font-size="10" fill="#bbdefb">8 puertos</text>
+              <text x="270" y="148" text-anchor="middle" font-size="9" fill="#bbdefb">IEEE 802.3af/at</text>
+              <line x1="220" y1="160" x2="320" y2="160" stroke="#42a5f5" stroke-width="1" stroke-dasharray="4,3"/>
+              <text x="270" y="178" text-anchor="middle" font-size="9" fill="#e3f2fd">PoE: datos + energia</text>
+              <text x="270" y="195" text-anchor="middle" font-size="9" fill="#e3f2fd">Max 30W por puerto</text>
+              <text x="270" y="215" text-anchor="middle" font-size="9" fill="#e3f2fd">100m max. UTP</text>
+
+              <!-- NVR -->
+              <rect x="410" y="60" width="140" height="100" rx="12" fill="#0d1b3e"/>
+              <text x="480" y="88" text-anchor="middle" font-weight="800" font-size="13" fill="white">NVR</text>
+              <text x="480" y="106" text-anchor="middle" font-size="10" fill="#90a4ae">Network Video Recorder</text>
+              <text x="480" y="122" text-anchor="middle" font-size="9" fill="#90a4ae">4TB surveillance HDD</text>
+              <text x="480" y="138" text-anchor="middle" font-size="9" fill="#90a4ae">H.265 / 30 dias retencion</text>
+
+              <!-- Monitor -->
+              <rect x="410" y="180" width="140" height="60" rx="12" fill="#37474f"/>
+              <text x="480" y="205" text-anchor="middle" font-weight="700" font-size="12" fill="white">Monitor 24/7</text>
+              <text x="480" y="222" text-anchor="middle" font-size="9" fill="#90a4ae">Vista 2x2 grid</text>
+
+              <!-- Router -->
+              <rect x="410" y="270" width="140" height="60" rx="12" fill="#6a1b9a"/>
+              <text x="480" y="295" text-anchor="middle" font-weight="700" font-size="12" fill="white">Router/Firewall</text>
+              <text x="480" y="312" text-anchor="middle" font-size="9" fill="#f3e5f5">Acceso remoto VPN</text>
+
+              <!-- Conexiones -->
+              <line x1="120" y1="47" x2="200" y2="120" stroke="#0d1b3e" stroke-width="1.5" marker-end="url(#arr)"/>
+              <line x1="120" y1="117" x2="200" y2="140" stroke="#0d1b3e" stroke-width="1.5" marker-end="url(#arr)"/>
+              <line x1="120" y1="187" x2="200" y2="160" stroke="#0d1b3e" stroke-width="1.5" marker-end="url(#arr)"/>
+              <line x1="120" y1="257" x2="200" y2="200" stroke="#0d1b3e" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <line x1="340" y1="140" x2="410" y2="105" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+              <text x="375" y="115" text-anchor="middle" font-size="8" fill="#1565c0" font-weight="600">1 Gbps trunk</text>
+
+              <line x1="340" y1="170" x2="410" y2="200" stroke="#37474f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <line x1="410" y1="280" x2="410" y2="160" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+              <!-- Leyenda -->
+              <rect x="580" y="20" width="105" height="120" rx="8" fill="#f0f4f8" stroke="#e0e7ee" stroke-width="1"/>
+              <text x="632" y="40" text-anchor="middle" font-weight="700" font-size="9" fill="#0d1b3e">LEYENDA</text>
+              <line x1="590" y1="55" x2="615" y2="55" stroke="#0d1b3e" stroke-width="1.5"/>
+              <text x="620" y="58" font-size="8" fill="#37474f">Datos video</text>
+              <line x1="590" y1="75" x2="615" y2="75" stroke="#1565c0" stroke-width="2"/>
+              <text x="620" y="78" font-size="8" fill="#37474f">Trunk PoE</text>
+              <line x1="590" y1="95" x2="615" y2="95" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="620" y="98" font-size="8" fill="#37474f">Acceso remoto</text>
+              <rect x="590" y="110" width="15" height="10" rx="2" fill="#1565c0"/>
+              <text x="615" y="119" font-size="8" fill="#37474f">Switch PoE</text>
+            </svg>
+          </div>
+          <p style="color:var(--muted);margin-top:10px">Arquitectura basica de 4 camaras IP alimentadas por PoE, conectadas a un NVR a traves de un switch PoE con uplink trunk.</p>
+
+          <h3 style="margin-top:20px">Comparacion visual: sistema analogico vs IP</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- Analogico -->
+              <rect x="10" y="10" width="320" height="180" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="170" y="35" text-anchor="middle" font-weight="800" font-size="12" fill="#1b5e20">SISTEMA ANALOGICO</text>
+
+              <rect x="25" y="50" width="60" height="35" rx="6" fill="#2e7d32"/>
+              <text x="55" y="72" text-anchor="middle" font-weight="700" font-size="9" fill="white">Camara</text>
+
+              <line x1="85" y1="67" x2="120" y2="67" stroke="#1b5e20" stroke-width="2"/>
+              <text x="102" y="62" font-size="7" fill="#1b5e20">Coaxial</text>
+
+              <rect x="120" y="50" width="50" height="35" rx="6" fill="#1b5e20"/>
+              <text x="145" y="72" text-anchor="middle" font-weight="700" font-size="8" fill="white">DVR</text>
+
+              <line x1="170" y1="67" x2="200" y2="67" stroke="#1b5e20" stroke-width="1.5"/>
+              <rect x="200" y="50" width="65" height="35" rx="6" fill="#37474f"/>
+              <text x="232" y="72" text-anchor="middle" font-weight="700" font-size="8" fill="white">Monitor</text>
+
+              <text x="25" y="115" font-size="8" fill="#37474f">Coaxial + BNC: datos</text>
+              <text x="25" y="130" font-size="8" fill="#37474f">Cable 12V DC: energia</text>
+              <text x="25" y="145" font-size="8" fill="#37474f">Max 300m por camara</text>
+              <text x="25" y="160" font-size="8" fill="#37474f">2 cables por camara</text>
+              <text x="25" y="175" font-size="8" fill="#2e7d32" font-weight="700">+ Simple, - Escalable</text>
+
+              <!-- IP -->
+              <rect x="370" y="10" width="320" height="180" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="530" y="35" text-anchor="middle" font-weight="800" font-size="12" fill="#0d1b3e">SISTEMA IP</text>
+
+              <rect x="385" y="50" width="60" height="35" rx="6" fill="#1565c0"/>
+              <text x="415" y="72" text-anchor="middle" font-weight="700" font-size="9" fill="white">Camara</text>
+
+              <line x1="445" y1="67" x2="480" y2="67" stroke="#1565c0" stroke-width="2"/>
+              <text x="462" y="62" font-size="7" fill="#1565c0">UTP</text>
+
+              <rect x="480" y="50" width="50" height="35" rx="6" fill="#1565c0"/>
+              <text x="505" y="72" text-anchor="middle" font-weight="700" font-size="8" fill="white">NVR</text>
+
+              <line x1="530" y1="67" x2="560" y2="67" stroke="#1565c0" stroke-width="1.5"/>
+              <rect x="560" y="50" width="65" height="35" rx="6" fill="#37474f"/>
+              <text x="592" y="72" text-anchor="middle" font-weight="700" font-size="8" fill="white">Monitor</text>
+
+              <text x="385" y="115" font-size="8" fill="#37474f">UTP Cat5e/6: datos</text>
+              <text x="385" y="130" font-size="8" fill="#37474f">PoE: energia por el mismo cable</text>
+              <text x="385" y="145" font-size="8" fill="#37474f">100m UTP, fibra para mas</text>
+              <text x="385" y="160" font-size="8" fill="#37474f">1 solo cable por camara</text>
+              <text x="385" y="175" font-size="8" fill="#1565c0" font-weight="700">- Complejo, + Escalable</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Ejemplo 1: Diseno para tienda de 60 m2</h3>
+          <div class="callout callout-info"><b>Requerimiento:</b> Vigilar entrada, zona de cajas y almacen en una tienda de 60 m2 con un solo acceso.</div>
+          <p><b>Solucion propuesta:</b></p>
+          <ul>
+            <li><b>Camara 1 - Dome 2MP:</b> Sobre la entrada, lente 2.8mm (105 grados), cubre rostros de clientes al entrar.</li>
+            <li><b>Camara 2 - Dome 2MP:</b> Sobre las cajas, lente 3.6mm (90 grados), cubre area de cobro y posible confrontacion.</li>
+            <li><b>Camara 3 - Bullet 4MP:</b> En el almacen, lente 6mm (52 grados), vision nocturna IR 30m para vigilancia nocturna.</li>
+            <li><b>Camara 4 - Dome 2MP:</b> En la esquina posterior, lente 2.8mm, vista general del local.</li>
+          </ul>
+          <p><b>Equipo:</b> NVR de 8 canales con 2TB, switch PoE de 8 puertos, monitor 19". Cableado UTP Cat6 desde NVR hasta cada punto.</p>
+
+          <h3 style="margin-top:20px">Ejemplo 2: Calculo de almacenamiento</h3>
+          <div class="callout"><b>Problema:</b> 4 camaras de 2MP (1080p), bitrate 4096 kbps, retencion 30 dias. Cuanto espacio se necesita?</div>
+          <p><b>Calculo con H.264:</b></p>
+          <p>4096 kbps x 3600 x 24 x 30 = 4,246,732,800 Kbits = 530,841 MB = ~518 GB por camara</p>
+          <p>4 camaras = 2,072 GB = <b>~2.1 TB</b></p>
+          <p><b>Con H.265 (50% reduccion):</b> ~1.1 TB. Se recomienda disco de 2TB con margen.</p>
+
+          <h3 style="margin-top:20px">Ejemplo 3: Distancia de identificacion</h3>
+          <p><b>Escenario:</b> Se necesita identificar personas a 20 metros en un estacionamiento.</p>
+          <p>Con una camara de 2MP y lente de 3.6mm, la resolucion a 20m es de apenas ~50 px/m, insuficiente para identificar.</p>
+          <p><b>Solucion:</b> Camara de 4MP con lente varifocal 8-32mm ajustada a 12mm. A 20m se obtienen ~200 px/m, suficiente para deteccion. Para identificacion real se necesita camara 4K con lente de 12mm o camara PTZ con zoom optico 30x.</p>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Practica: Diseno de sistema 4 camaras para local comercial</h3>
+          <ol class="steps">
+            <li><b>Levantamiento:</b> Dibujar el plano del local indicando entradas, salidas, puntos de caja, almacen y zonas criticas. Medir dimensiones.</li>
+            <li><b>Definir puntos de camara:</b> Para cada zona, decidir tipo de camara (dome/bullet), resolucion, lente y altura de montaje.</li>
+            <li><b>Calcular cobertura:</b> Verificar que cada camara cubre la zona objetivo con la resolucion minima necesaria (250 px/m para identificacion).</li>
+            <li><b>Seleccionar equipo:</b> Elegir NVR con capacidad suficiente (8 canales minimos para crecimiento), disco HDD de surveillance con TB adecuado.</li>
+            <li><b>Diseno de cableado:</b> Dibujar la ruta del cableado UTP desde el rack/NVR hasta cada punto de camara. Verificar que ninguna ruta excede 100m.</li>
+            <li><b>Documentacion:</b> Elaborar planos, lista de materiales, presupuesto estimado y cronograma de instalacion.</li>
+          </ol>
+
+          <div class="callout callout-success"><b>Criterio de exito:</b> El plano debe mostrar claramente los 4 puntos de camara con sus especificaciones, la ruta de cableado, la ubicacion del rack con NVR/switch, y una tabla de materiales con cantidades y costos estimados.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Situacion</h4>
+          <p>Un supermercado de 200 m2 con 3 entradas, 8 cajas y un almacen requiere un sistema CCTV que cumpla con la normativa local. El presupuesto maximo es de $3,000 USD.</p>
+          <h4>Diseno propuesto</h4>
+          <ol class="steps">
+            <li><b>3 bullet 4MP IP</b> en cada entrada: vision nocturna IR 30m, WDR 120dB, lente 3.6mm. Cubren rostros de clientes que entran.</li>
+            <li><b>4 dome 2MP IP</b> sobre las cajas (2 por zona de 4 cajas): lente 2.8mm, vision general de operaciones de cobro.</li>
+            <li><b>1 bullet 2MP</b> en el almacen: IR 50m, lente 6mm para cubrir la bodega completa.</li>
+            <li><b>NVR 16 canales</b> con 4TB (retencion 30 dias H.265), switch PoE 16 puertos Gigabit.</li>
+            <li><b>2 monitores 22"</b> en la oficina del gerente y en la entrada de seguridad.</li>
+          </ol>
+          <h4>Presupuesto estimado</h4>
+          <p>Camaras (8 x $120) = $960, NVR 16ch = $350, Switch PoE = $200, HDD 4TB = $120, Monitores (2 x $180) = $360, Cableado e instalacion = $400. <b>Total: ~$2,390 USD</b> (dentro del presupuesto).</p>
+          <div class="callout callout-success"><b>Resultado:</b> El sistema cubre todas las zonas criticas con resolucion suficiente para identificacion, cumple con 30 dias de retencion, y deja margen para agregar 8 camaras adicionales en el futuro.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h4>
+      <p>Disena un sistema CCTV para una residencia de 2 niveles con garaje, jardin y 2 entradas. Debes especificar: numero y tipo de camaras, ubicacion exacta, resolucion, tipo de cableado, equipo de grabacion y justificar cada decision tecnica. Considera que no todas las camaras necesitan la misma resolucion.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>1. Que significa CCTV?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> A) Central Camera Control Technology</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> B) Closed-Circuit Television</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> C) Computer Camera Transmission Video</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> D) Cable Camera Television Transfer</label>
+        <div class="explanation">CCTV significa Closed-Circuit Television, es decir, television en circuito cerrado donde el video se transmite a un numero limitado de monitores dentro de una red privada.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>2. Cual es el principal objetivo de disuasion de un sistema CCTV?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> A) Grabar en la mejor calidad posible</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> B) Reemplazar a los guardias de seguridad</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> C) Generar un efecto psicologico que disuada conductas indebidas</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> D) Reducir el costo de la electricidad</label>
+        <div class="explanation">La disuasion es el efecto psicologico que genera la presencia visible de camaras, disuadiendo a posibles delincuentes de actuar en el area vigilada.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>3. En un sistema analogico, que tipo de cable se usa para transmitir video?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> A) Coaxial RG59 o RG6 con conectores BNC</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> B) UTP Cat5e con conectores RJ-45</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> C) Cable de fibra optica multimodo</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> D) Cable HDMI de alta definicion</label>
+        <div class="explanation">Los sistemas analogicos utilizan cable coaxial RG59 (hasta 300m) o RG6 (hasta 500m) con conectores BNC para la transmision de senales de video.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>4. Que ventaja principal ofrece PoE sobre sistemas de alimentacion separada?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> A) Mayores velocidades de transmision</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> B) Mejor calidad de imagen</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> C) Menor latencia en el video</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> D) Un solo cable transporta datos y energia simultaneamente</label>
+        <div class="explanation">PoE (Power over Ethernet) permite alimentar la camara a traves del mismo cable de red UTP, eliminando la necesidad de cableado de alimentacion separado y reduciendo costos de instalacion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>5. Para identificar una persona en una imagen CCTV, se necesitan minimamente:</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> A) 50 pixeles por metro</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> B) 250 pixeles por metro</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> C) 10 pixeles por metro</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> D) 1000 pixeles por metro</label>
+        <div class="explanation">La regla PPM establece que 250 px/m son necesarios para identificar a una persona (distinguir rasgos faciales). Para reconocerla se necesitan 400+ px/m.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>6. Que es un DVR?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> A) Un dispositivo de red para transmision de video</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> B) Un monitor de alta resolucion</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> C) Un grabador de video digital que recibe senales analogicas</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> D) Un tipo de camara PTZ</label>
+        <div class="explanation">El DVR (Digital Video Recorder) recibe senales analogicas de las camaras por cable coaxial, las codifica digitalmente y las almacena en disco duro interno.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>7. La compresion H.265 ofrece aproximadamente que reduccion de tamaño respecto a H.264?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> A) 50% menos tamaño con misma calidad</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> B) 10% menos tamaño</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> C) 90% menos tamaño</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> D) No hay diferencia significativa</label>
+        <div class="explanation">H.265 (HEVC) ofrece compresion 50% mas eficiente que H.264, lo que permite reducir a la mitad el espacio de almacenamiento manteniendo la misma calidad visual.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>8. Que signifies que una camara tiene WDR 120dB?</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> A) Que tiene 120 grados de angulo de vision</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> B) Que su alcance nocturno es 120 metros</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> C) Que consume 120 vatios de potencia</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> D) Que puede manejar diferencias extremas de iluminacion</label>
+        <div class="explanation">WDR (Wide Dynamic Range) permite a la camara capturar detalle tanto en zonas muy iluminadas como en zonas oscuras en la misma imagen. 120dB es un rango dinamico amplio.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>9. La distancia maxima de un cable UTP Cat5e sin repetidor es:</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> A) 50 metros</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> B) 100 metros</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> C) 300 metros</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> D) 500 metros</label>
+        <div class="explanation">El estandar Ethernet (IEEE 802.3) establece un maximo de 100 metros para cable UTP entre dos dispositivos. Para distancias mayores se usa fibra optica o repetidores.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>10. Segun la normativa de proteccion de datos, las grabaciones de CCTV deben:</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> A) Conservarse indefinidamente como respaldo</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> B) Almacenarse en servidores en el extranjero</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> C) Tener un plazo limitado de retencion (tipicamente 30 dias)</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> D) Compartirse libremente con cualquier persona</label>
+        <div class="explanation">La legislacion de proteccion de datos establece que las grabaciones deben tener un plazo maximo de retencion (tipicamente 30 dias) y no pueden conservarse indefinidamente.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>11. Que tipo de disco duro se recomienda para un NVR de videovigilancia?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> A) Disco de surveillance (ej: WD Purple) disenado para 24/7</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> B) Disco SSD de gaming de alta velocidad</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> C) Disco de escritorio normal de 5400 RPM</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> D) Cualquier disco funciona igual</label>
+        <div class="explanation">Los discos de surveillance (WD Purple, Seagate SkyHawk) estan disenados para escritura continua 24/7 con ciclos de trabajo mas intensos que un disco normal de escritorio.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>12. Un NVR de 8 canales puede conectar simultaneamente:</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> A) Hasta 4 camaras</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> B) Hasta 8 camaras IP</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> C) Hasta 16 camaras</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> D) Un numero ilimitado</label>
+        <div class="explanation">El numero de canales de un NVR indica la cantidad maxima de camaras IP que puede gestionar y grabar simultaneamente. Un NVR de 8 canales soporta hasta 8 camaras.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>13. Que lente se debe usar para una camara que debe cubrir una entrada amplia a corta distancia?</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> A) Lente 12mm (teleobjetivo)</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> B) Lente 25mm (super tele)</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> C) Lente 8mm (semi-tele)</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> D) Lente 2.8mm (gran angulo)</label>
+        <div class="explanation">Una lente de 2.8mm ofrece un angulo de vision de aproximadamente 105 grados, ideal para cubrir entradas amplias a corta distancia con un campo de vision panoramico.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>14. Que componentes conforman un sistema CCTV basico analogico?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> A) Solo camaras IP y NVR</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> B) Camaras, switch de red y servidor</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> C) Camaras analogicas, DVR, cable coaxial y monitor</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> D) Camaras y telefono movil</label>
+        <div class="explanation">Un sistema CCTV analogico basico consta de camaras con salida coaxial, un DVR para grabacion, cable coaxial RG59/RG6 con conectores BNC, y monitores para visualizacion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>15. La resolucion 4K (8MP) en CCTV corresponde a:</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> A) 3840 x 2160 pixeles</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> B) 1920 x 1080 pixeles</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> C) 1280 x 720 pixeles</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> D) 640 x 480 pixeles</label>
+        <div class="explanation">La resolucion 4K (tambien llamada Ultra HD) corresponde a 3840 x 2160 pixeles, equivalente a aproximadamente 8 megapixeles. Ofrece 4 veces la detalle de 1080p.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>16. Un cartel de "Zona bajo videovigilancia" es requerido porque:</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> A) Es una recomendacion opcional</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> B) La ley exige informar a las personas que estan siendo grabadas</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> C) Solo es necesario en edificios gubernamentales</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> D) Evita que se desactiven las camaras</label>
+        <div class="explanation">La legislacion de proteccion de datos exige que las personas sean informadas de que estan siendo grabadas por CCTV. Los carteles visibles son un requisito legal obligatorio.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>17. Que sucede si se conecta una camara IP a un switch sin soporte PoE?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> A) La camara funciona normalmente</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> B) La camara envia video pero no recibe datos</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> C) La camara no recibe alimentacion y no enciende</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> D) Se quema el puerto del switch</label>
+        <div class="explanation">Si la camara depende de PoE para su alimentacion y el switch no lo soporta, la camara simplemente no encendera. Se necesita un inyector PoE o un switch con soporte PoE.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>18. La vision nocturna IR (Infrarroja) en una camara funciona porque:</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> A) Amplifica la luz ambiental existente</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> B) Usa un flash visible de alta potencia</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> C) Convierte el calor en imagen</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> D) Emite luz infrarroja invisible que el sensor de la camara puede captar</label>
+        <div class="explanation">Los LEDs IR emiten luz en el espectro infrarrojo (invisible al ojo humano) que ilumina la escena. El sensor de la camara es sensible a esta longitud de onda y puede captar imagen en completa oscuridad.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>19. Para calcular el almacenamiento necesario, que factores son determinantes?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> A) Numero de camaras, resolucion, bitrate, tipo de compresion y dias de retencion</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> B) Solo el tamaño del disco duro disponible</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> C) El color de la carcasa de las camaras</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> D) La marca del NVR</label>
+        <div class="explanation">El almacenamiento depende de: numero de camaras x bitrate x horas por dia x dias de retencion x factor de compresion. Estos 5 factores determinan el espacio total requerido.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>20. En un sistema CCTV, el primer paso para disenar la cobertura es:</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> A) Comprar las camaras mas caras disponibles</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> B) Realizar un levantamiento topografico del area a vigilar</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> C) Instalar el NVR primero</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> D) Conectar todas las camaras en un solo punto</label>
+        <div class="explanation">El levantamiento topografico (plano del area con dimensiones, puntos de interes, obstaculos y fuentes de luz) es el paso inicial para determinar cuantas camaras se necesitan, donde colocarlas y que lentes usar.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_10/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_12/index.html">Siguiente</a>
+    </div>
+
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

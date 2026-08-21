@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tema 08 - Switches, PoE y organizacion de una red</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header><div class="nav">
+<img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+<div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+<div class="spacer"></div>
+<a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+</div></header>
+<section class="hero"><div class="wrap">
+<div class="chips"><span class="chip">Tema 08/19</span><span class="chip">2 h 30 min</span><span class="chip">Teorico-practico</span></div>
+<h1>Switches, PoE y organizacion de una red</h1>
+<p>Comprende el funcionamiento de switches de red, la tecnologia PoE para alimentar dispositivos de videovigilancia, configuracion de VLANs y criterios para seleccionar el equipo adecuado en instalaciones CCTV.</p>
+</div></section>
+<main><div class="wrap"><div class="grid">
+<section class="card span-8">
+<h2>Proposito de aprendizaje</h2>
+<p>El estudiante debera comprender como funciona un switch a nivel de trama y direccion MAC, distinguir entre switches administrables y no administrables, calcular presupuestos de potencia PoE para un sistema de camaras, y disenar una red con VLANs para separar el trafico de videovigilancia.</p>
+<div class="callout"><b>Meta:</b> Seleccionar y configurar un switch PoE adecuado para un sistema de 8 camaras IP, crear VLANs para separar CCTV del trafico general, y verificar que el presupuesto de potencia PoE cubra todos los dispositivos.</div>
+</section>
+<aside class="card span-4">
+<h3>Distribucion sugerida</h3>
+<p>45 min conceptos<br>75 min practica<br>20 min caso<br>10 min evaluacion</p>
+</aside>
+<section class="card span-12">
+<h2>Contenido del tema</h2>
+<div class="tabs" data-tabs="tc08">
+<button class="tab-btn active" data-tab="t08c">Conceptos</button>
+<button class="tab-btn" data-tab="t08d">Diagrama</button>
+<button class="tab-btn" data-tab="t08e">Ejemplos</button>
+<button class="tab-btn" data-tab="t08p">Practica</button>
+</div>
+<div id="tc08">
+
+<div id="t08c" class="tab-content active">
+<h3>1. Funcion del switch y tabla MAC</h3>
+<p>El switch opera en la <b>capa 2 (Enlace de datos)</b> del modelo OSI. Su funcion principal es reenviar tramas solo por el puerto de destino, a diferencia del hub que las envia a todos los puertos.</p>
+<p>Cuando una trama llega a un puerto, el switch:</p>
+<ol>
+<li>Aprende la <b>direccion MAC origen</b> y la asocia al puerto de entrada.</li>
+<li>Almacena esta informacion en su <b>tabla de direccion MAC</b> (CAM table).</li>
+<li>Busca la MAC destino en la tabla.</li>
+<li>Si la encuentra, reenvia la trama solo por el puerto correspondiente.</li>
+<li>Si no la encuentra, envia la trama por todos los puertos (flooding) excepto el origen.</li>
+</ol>
+<div class="callout callout-info"><b>Diferencia con el hub:</b> Un hub reenvia todas las tramas por todos los puertos generando colisiones. Un switch crea dominios de colision separados por puerto, eliminando colisiones.</div>
+
+<h3>2. Switch administrable vs no administrable</h3>
+<div class="compare-grid">
+<div class="compare-card pro">
+<h4>Switch no administrable</h4>
+<ul>
+<li>Plug and play, sin configuracion</li>
+<li>No permite VLANs ni QoS</li>
+<li>Sin monitoreo de trafico</li>
+<li>Mas economico</li>
+<li>Ideal para redes simples (hogar, tiendas pequenas)</li>
+</ul></div>
+<div class="compare-card" style="border-color:var(--purple);background:var(--purple-soft)">
+<h4>Switch administrable</h4>
+<ul>
+<li>Configuracion via web, CLI o SNMP</li>
+<li>Soporta VLANs, QoS, port mirroring</li>
+<li>Monitoreo y logging de eventos</li>
+<li>Mayor costo pero control total</li>
+<li>Ideal para CCTV, empresas, datos criticos</li>
+</ul></div></div>
+
+<h3>3. Tipos de puertos</h3>
+<table class="info-table">
+<thead><tr><th>Tipo de puerto</th><th>Velocidad</th><th>Uso tipico</th><th>Cable</th></tr></thead>
+<tbody>
+<tr><td>10/100 Mbps (Fast Ethernet)</td><td>Hasta 100 Mbps</td><td>Camaras IP SD/HD</td><td>Cat5e</td></tr>
+<tr><td>10/100/1000 Mbps (Gigabit)</td><td>Hasta 1 Gbps</td><td>NVR, servidores, uplinks</td><td>Cat5e/Cat6</td></tr>
+<tr><td>SFP / SFP+</td><td>1-10 Gbps</td><td>Uplinks entre switches, enlaces troncales</td><td>Fibra optica o DAC</td></tr>
+<tr><td>PoE (802.3af/at/bt)</td><td>Hasta 1 Gbps + potencia</td><td>Camaras IP, APs WiFi, Telefonos VoIP</td><td>Cat5e/Cat6</td></tr>
+</tbody></table>
+
+<h3>4. VLAN (Virtual LAN)</h3>
+<p>Una VLAN permite crear <b>redes logicas separadas</b> dentro del mismo switch fisico. Los dispositivos en diferentes VLANs no se comunican entre si a menos que pase por un router o L3 switch.</p>
+<table class="info-table">
+<thead><tr><th>VLAN</th><th>Nombre</th><th>Rango IP</th><th>Puertos asignados</th></tr></thead>
+<tbody>
+<tr class="highlight"><td>10</td><td>CCTV</td><td>192.168.10.0/24</td><td>Puertos 1-8</td></tr>
+<tr><td>20</td><td>Empleados</td><td>192.168.20.0/24</td><td>Puertos 9-16</td></tr>
+<tr><td>30</td><td>Invitados</td><td>192.168.30.0/24</td><td>Puertos 17-20</td></tr>
+<tr><td>99</td><td>Management</td><td>192.168.99.0/24</td><td>VLAN de administracion</td></tr>
+</tbody></table>
+<div class="callout callout-success"><b>Beneficios de VLAN en CCTV:</b> Seguridad (aislamiento del trafico de video), rendimiento (broadcast domain reducido), gestion (monitoreo independiente por VLAN), cumplimiento de normativas.</div>
+
+<h3>5. PoE (Power over Ethernet)</h3>
+<p>PoE permite enviar <b>energia electrica y datos</b> por el mismo cable Ethernet, eliminando la necesidad de fuentes de poder separadas para cada camara IP.</p>
+<table class="info-table">
+<thead><tr><th>Estadar</th><th>Nombre</th><th>Potencia max</th><th>Voltage</th><th>Dispositivos tipicos</th></tr></thead>
+<tbody>
+<tr><td>802.3af</td><td>PoE</td><td>15.4 W por puerto</td><td>44-57V DC</td><td>Camaras IP fijas, telefonos VoIP, sensores</td></tr>
+<tr class="highlight"><td>802.3at</td><td>PoE+</td><td>30 W por puerto</td><td>50-57V DC</td><td>Camaras PTZ, camaras con IR, APs WiFi</td></tr>
+<tr><td>802.3bt Tipo 3</td><td>PoE++</td><td>60 W por puerto</td><td>50-57V DC</td><td>Camaras 4K con calefaccion, displays</td></tr>
+<tr><td>802.3bt Tipo 4</td><td>PoE++</td><td>90 W por puerto</td><td>50-57V DC</td><td>PCs瘦客户端, displays interactivos</td></tr>
+</tbody></table>
+<div class="callout callout-warning"><b>Presupuesto PoE:</b> Un switch con 24 puertos PoE+ de 30W tiene un presupuesto total de 720W. Si cada camara consume 12W, puede alimentar hasta 60 camaras, pero si cada una consume 25W (camara PTZ con IR), solo puede alimentar 28.</div>
+
+<h3>6. Switch para CCTV vs switch regular</h3>
+<div class="compare-grid">
+<div class="compare-card" style="border-color:var(--teal);background:var(--teal-soft)">
+<h4>Switch para CCTV</h4>
+<ul>
+<li>Puertos PoE dedicados con presupuesto alto</li>
+<li>QoS prioriza trafico de video</li>
+<li>Guard time elevado (switching fabric robusto)</li>
+<li>Almacenamiento de tabla MAC amplio</li>
+<li>Fabricante especializado: Hikvision, Dahua, Ubiquiti</li>
+</ul></div>
+<div class="compare-card">
+<h4>Switch regular (oficina)</h4>
+<ul>
+<li>Puertos PoE limitados o sin PoE</li>
+<li>QoS generico para datos</li>
+<li>Diseñado para trafico burst de oficina</li>
+<li>Tabla MAC estandar</li>
+<li>Marcas generales: TP-Link, Netgear, Cisco</li>
+</ul></div></div>
+
+<div class="accordion">
+<div class="accordion-item">
+<button class="accordion-header"><span class="acc-icon">A</span>Ancho de banda y throughput<span class="arrow">&#9660;</span></button>
+<div class="accordion-body">
+<p><b>Ancho de banda</b> es la capacidad teorica total de los puertos. <b>Throughput</b> es la capacidad real de reenvio de tramas.</p>
+<ul>
+<li>Un switch de 24 puertos Gigabit tiene 48 Gbps de ancho de banda (backplane).</li>
+<li>El throughput efectivo es menor por overhead de tramas, IFG y collisions.</li>
+<li>Para CCTV: una camara H.265 a 4 Mbps consume ~0.4% de un puerto Gigabit.</li>
+<li>8 camaras a 4 Mbps = 32 Mbps total, facilmente soportado por un switch de 8 puertos Gigabit.</li>
+<li>Si hay 64 camaras a 8 Mbps = 512 Mbps, se necesita un uplink de 10 Gbps o troncal distribuida.</li>
+</ul>
+<table class="info-table">
+<thead><tr><th>Numero de camaras</th><th>Bitrate promedio</th><th>Total requerido</th><th>Uplink recomendado</th></tr></thead>
+<tbody>
+<tr><td>8 camaras</td><td>4 Mbps (H.265)</td><td>32 Mbps</td><td>1 Gbps</td></tr>
+<tr><td>16 camaras</td><td>4 Mbps</td><td>64 Mbps</td><td>1 Gbps</td></tr>
+<tr><td>32 camaras</td><td>6 Mbps (mix H.264/H.265)</td><td>192 Mbps</td><td>1 Gbps</td></tr>
+<tr><td>64 camaras</td><td>8 Mbps (HD/4K)</td><td>512 Mbps</td><td>10 Gbps</td></tr>
+</tbody></table>
+</div></div>
+<div class="accordion-item">
+<button class="accordion-header"><span class="acc-icon">B</span>Criterios de seleccion de switch<span class="arrow">&#9660;</span></button>
+<div class="accordion-body">
+<p>Al seleccionar un switch para un sistema CCTV, evaluar:</p>
+<ol>
+<li><b>Numero de puertos:</b> Puertos camaras + puertos uplink + 20% expansion.</li>
+<li><b>PoE:</b> Verificar que el presupuesto PoE total cubra todas las camaras (potencia por camara x numero de camaras).</li>
+<li><b>Velocidad:</b> Fast Ethernet (100 Mbps) basta para camaras individuales; Gigabit para uplinks y NVR.</li>
+<li><b>Administrable:</b> Para sistemas de 8+ camaras siempre se recomienda un switch administrable.</li>
+<li><b>VLAN:</b> Necesario para separar CCTV del trafico general.</li>
+<li><b>QoS:</b> Priorizar trafico de video sobre datos de oficina.</li>
+<li><b>Guard time:</b> Capacidad de almacenamiento de tramas en memoria de respaldo.</li>
+<li><b>Temperatura de operacion:</b> Si el switch estara en cabina sin aire acondicionado, verificar rango -10 a 50 grados C.</li>
+</ol>
+</div></div>
+<div class="accordion-item">
+<button class="accordion-header"><span class="acc-icon">C</span>Uplinks y troncales<span class="arrow">&#9660;</span></button>
+<div class="accordion-body">
+<p>Cuando se conectan multiples switches, el enlace entre ellos se llama <b>uplink</b> o <b>troncal</b> (trunk). En un trunk se transportan multiples VLANs usando etiquetado <b>802.1Q</b>.</p>
+<ul>
+<li>El puerto trunk lleva un tag de 4 bytes que identifica la VLAN de cada trama.</li>
+<li>Un enlace trunk de 1 Gbps puede transportar 8 camaras a 4 Mbps (32 Mbps) facilmente.</li>
+<li>Si el trunk se satura, se bloquean tramas y las camaras pierden calidad.</li>
+<li>Para 32+ camaras, considerar trunk de 10 Gbps (SFP+).</li>
+</ul>
+<div class="callout callout-danger"><b>Error comun:</b> Conectar el NVR a un switch diferente al de las camaras sin un trunk correctamente configurado resulta en que el NVR no puede ver las camaras.</div>
+</div></div>
+</div>
+</div>
+
+<div id="t08d" class="tab-content">
+<h3>Topologia de red CCTV con switch PoE y VLANs</h3>
+<div class="diagram-box">
+<svg class="svg-diagram" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+<rect x="260" y="10" width="180" height="40" rx="10" fill="#1565c0"/>
+<text x="350" y="35" text-anchor="middle" fill="white" font-weight="700" font-size="13">Router / Gateway</text>
+<line x1="350" y1="50" x2="350" y2="80" stroke="#ef6c00" stroke-width="3"/>
+<text x="362" y="68" fill="#37474f" font-size="10">Uplink 1G</text>
+<rect x="230" y="80" width="240" height="50" rx="10" fill="#00695c" stroke="#4db6ac" stroke-width="2"/>
+<text x="350" y="102" text-anchor="middle" fill="white" font-weight="700" font-size="13">Switch PoE Principal</text>
+<text x="350" y="118" text-anchor="middle" fill="#b2dfdb" font-size="10">24 puertos + 4 SFP</text>
+<line x1="290" y1="130" x2="290" y2="170" stroke="#00695c" stroke-width="2"/>
+<line x1="350" y1="130" x2="350" y2="170" stroke="#00695c" stroke-width="2"/>
+<line x1="410" y1="130" x2="410" y2="170" stroke="#00695c" stroke-width="2"/>
+<rect x="230" y="170" width="120" height="30" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="290" y="189" text-anchor="middle" fill="#00695c" font-weight="600" font-size="10">VLAN 10: CCTV</text>
+<rect x="290" y="170" width="120" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="350" y="189" text-anchor="middle" fill="#2e7d32" font-weight="600" font-size="10">VLAN 20: Empleados</text>
+<rect x="350" y="170" width="120" height="30" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+<text x="410" y="189" text-anchor="middle" fill="#6a1b9a" font-weight="600" font-size="10">VLAN 30: Invitados</text>
+<line x1="290" y1="200" x2="140" y2="230" stroke="#00695c" stroke-width="2"/>
+<line x1="290" y1="200" x2="220" y2="230" stroke="#00695c" stroke-width="2"/>
+<line x1="290" y1="200" x2="300" y2="230" stroke="#00695c" stroke-width="2"/>
+<line x1="350" y1="200" x2="380" y2="230" stroke="#2e7d32" stroke-width="2"/>
+<line x1="350" y1="200" x2="460" y2="230" stroke="#2e7d32" stroke-width="2"/>
+<line x1="410" y1="200" x2="540" y2="230" stroke="#6a1b9a" stroke-width="2"/>
+<rect x="100" y="230" width="80" height="28" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+<text x="140" y="248" text-anchor="middle" fill="#00695c" font-size="9" font-weight="600">Cam #1</text>
+<rect x="180" y="230" width="80" height="28" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+<text x="220" y="248" text-anchor="middle" fill="#00695c" font-size="9" font-weight="600">Cam #2</text>
+<rect x="260" y="230" width="80" height="28" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+<text x="300" y="248" text-anchor="middle" fill="#00695c" font-size="9" font-weight="600">NVR</text>
+<rect x="340" y="230" width="80" height="28" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1"/>
+<text x="380" y="248" text-anchor="middle" fill="#2e7d32" font-size="9" font-weight="600">PC #1</text>
+<rect x="420" y="230" width="80" height="28" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1"/>
+<text x="460" y="248" text-anchor="middle" fill="#2e7d32" font-size="9" font-weight="600">PC #2</text>
+<rect x="500" y="230" width="80" height="28" rx="5" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1"/>
+<text x="540" y="248" text-anchor="middle" fill="#6a1b9a" font-size="9" font-weight="600">Laptop Vis.</text>
+<rect x="60" y="280" width="580" height="85" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="350" y="298" text-anchor="middle" fill="#e65100" font-weight="700" font-size="12">Presupuesto PoE del Switch</text>
+<rect x="80" y="310" width="120" height="40" rx="6" fill="white" stroke="#00695c" stroke-width="1.5"/>
+<text x="140" y="328" text-anchor="middle" fill="#00695c" font-weight="600" font-size="10">Camaras: 8 x 12W</text>
+<text x="140" y="342" text-anchor="middle" fill="#37474f" font-size="9">= 96 W consumidos</text>
+<rect x="220" y="310" width="120" height="40" rx="6" fill="white" stroke="#1565c0" stroke-width="1.5"/>
+<text x="280" y="328" text-anchor="middle" fill="#1565c0" font-weight="600" font-size="10">Switch budget</text>
+<text x="280" y="342" text-anchor="middle" fill="#37474f" font-size="9">= 192 W (24x8W)</text>
+<rect x="360" y="310" width="120" height="40" rx="6" fill="white" stroke="#66bb6a" stroke-width="1.5"/>
+<text x="420" y="328" text-anchor="middle" fill="#1b5e20" font-weight="600" font-size="10">Sobrante: 96 W</text>
+<text x="420" y="342" text-anchor="middle" fill="#37474f" font-size="9">= 8 camaras mas</text>
+<rect x="500" y="310" width="130" height="40" rx="6" fill="white" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="565" y="328" text-anchor="middle" fill="#e65100" font-weight="600" font-size="10">Margen: 50%</text>
+<text x="565" y="342" text-anchor="middle" fill="#37474f" font-size="9">siempre reservar</text>
+</svg></div>
+
+<h3 style="margin-top:20px">Estandares PoE comparados</h3>
+<div class="diagram-box">
+<svg class="svg-diagram" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="10" width="660" height="180" rx="12" fill="#f8fafc" stroke="#e0e7ee"/>
+<text x="350" y="35" text-anchor="middle" fill="#0d1b3e" font-weight="700" font-size="14">Comparacion de estandares PoE</text>
+<rect x="50" y="55" width="150" height="110" rx="8" fill="white" stroke="#42a5f5" stroke-width="2"/>
+<text x="125" y="78" text-anchor="middle" fill="#1565c0" font-weight="700" font-size="12">802.3af</text>
+<text x="125" y="95" text-anchor="middle" fill="#37474f" font-size="10">PoE estandar</text>
+<text x="125" y="115" text-anchor="middle" fill="#1565c0" font-weight="800" font-size="18">15.4W</text>
+<text x="125" y="135" text-anchor="middle" fill="#37474f" font-size="9">Camaras fijas</text>
+<text x="125" y="150" text-anchor="middle" fill="#37474f" font-size="9">Telefonos VoIP</text>
+<rect x="230" y="55" width="150" height="110" rx="8" fill="white" stroke="#66bb6a" stroke-width="2"/>
+<text x="305" y="78" text-anchor="middle" fill="#2e7d32" font-weight="700" font-size="12">802.3at</text>
+<text x="305" y="95" text-anchor="middle" fill="#37474f" font-size="10">PoE+</text>
+<text x="305" y="115" text-anchor="middle" fill="#2e7d32" font-weight="800" font-size="18">30W</text>
+<text x="305" y="135" text-anchor="middle" fill="#37474f" font-size="9">Camaras PTZ</text>
+<text x="305" y="150" text-anchor="middle" fill="#37474f" font-size="9">APs WiFi</text>
+<rect x="410" y="55" width="150" height="110" rx="8" fill="white" stroke="#ef6c00" stroke-width="2"/>
+<text x="485" y="78" text-anchor="middle" fill="#e65100" font-weight="700" font-size="12">802.3bt T3</text>
+<text x="485" y="95" text-anchor="middle" fill="#37474f" font-size="10">PoE++ Tipo 3</text>
+<text x="485" y="115" text-anchor="middle" fill="#e65100" font-weight="800" font-size="18">60W</text>
+<text x="485" y="135" text-anchor="middle" fill="#37474f" font-size="9">Camaras 4K</text>
+<text x="485" y="150" text-anchor="middle" fill="#37474f" font-size="9">Displays</text>
+<rect x="570" y="55" width="110" height="110" rx="8" fill="white" stroke="#c62828" stroke-width="2"/>
+<text x="625" y="78" text-anchor="middle" fill="#c62828" font-weight="700" font-size="12">802.3bt T4</text>
+<text x="625" y="95" text-anchor="middle" fill="#37474f" font-size="10">PoE++ Tipo 4</text>
+<text x="625" y="115" text-anchor="middle" fill="#c62828" font-weight="800" font-size="18">90W</text>
+<text x="625" y="135" text-anchor="middle" fill="#37474f" font-size="9">PCs thin client</text>
+<text x="625" y="150" text-anchor="middle" fill="#37474f" font-size="9">Pantallas</text>
+</svg></div>
+</div>
+
+<div id="t08e" class="tab-content">
+<h3>Ejemplo 1: Seleccion de switch para 8 camaras IP</h3>
+<div class="tip-box tip-blue"><div class="tip-icon">E1</div><div><b>Escenario:</b> Sistema de 8 camaras IP de 12W cada una (H.265, 4MP), 1 NVR, y 2 PC de monitoreo.</div></div>
+<table class="info-table">
+<thead><tr><th>Criterio</th><th>Calculo</th><th>Seleccion</th></tr></thead>
+<tbody>
+<tr><td>Numero de puertos</td><td>8 camaras + 1 NVR + 2 PCs + 1 uplink = 12 puertos</td><td>Switch 16 puertos</td></tr>
+<tr><td>Presupuesto PoE</td><td>8 x 12W = 96W + margen 50% = 144W</td><td>Minimo 150W PoE budget</td></tr>
+<tr><td>Velocidad puertos</td><td>Camaras en 100 Mbps, NVR y PCs en Gigabit</td><td>8x 10/100 PoE + 8x Gigabit</td></tr>
+<tr><td>Administrable</td><td>Necesario para VLAN y QoS</td><td>Switch administrable L2</td></tr>
+<tr><td>VLAN</td><td>Separar CCTV de PCs de monitoreo</td><td>802.1Q VLAN support</td></tr>
+<tr><td>QoS</td><td>Priorizar trafico de video</td><td>802.1p QoS con 4 colas</td></tr>
+<tr><td>Modelo sugerido</td><td>Hikvision DS-3E0110P-SI o similar</td><td>8 PoE + 2 Gigabit uplink</td></tr>
+</tbody></table>
+
+<h3 style="margin-top:24px">Ejemplo 2: Configuracion de VLANs en switch administrable</h3>
+<div class="tip-box tip-green"><div class="tip-icon">E2</div><div><b>Escenario:</b> Oficina con 8 camaras CCTV, 12 PCs de empleados y red de invitados.</div></div>
+<ol class="steps">
+<li><b>Crear VLANs:</b> Acceda a la interfaz del switch. Cree VLAN 10 (CCTV), VLAN 20 (Empleados), VLAN 30 (Invitados).</li>
+<li><b>Asignar puertos:</b> Puertos 1-8 en VLAN 10 (camaras), puertos 9-16 en VLAN 20 (PCs), puertos 17-20 en VLAN 30 (invitados).</li>
+<li><b>Configurar trunk:</b> Puerto 24 como trunk para transportar VLAN 10 y 20 hacia el router.</li>
+<li><b>PVID:</b> Asigne PVID=10 a puertos 1-8, PVID=20 a puertos 9-16, PVID=30 a puertos 17-20.</li>
+<li><b>QoS:</b> Active 802.1p y asigne prioridad 5 a VLAN 10 (CCTV), prioridad 3 a VLAN 20, prioridad 1 a VLAN 30.</li>
+<li><b>Guardar:</b> Guarde la configuracion y verifique con ping entre dispositivos de la misma VLAN.</li>
+</ol>
+
+<h3 style="margin-top:24px">Ejemplo 3: Calculo de presupuesto PoE para sistema grande</h3>
+<div class="tip-box tip-orange"><div class="tip-icon">E3</div><div><b>Escenario:</b> 32 camaras mixtas: 24 fijas (12W cada una) + 8 PTZ (25W cada una).</div></div>
+<table class="info-table">
+<thead><tr><th>Tipo de camara</th><th>Cantidad</th><th>Potencia unitaria</th><th>Subtotal</th></tr></thead>
+<tbody>
+<tr><td>Camara fija H.265 4MP</td><td>24</td><td>12W</td><td>288W</td></tr>
+<tr><td>Camara PTZ 4MP con IR</td><td>8</td><td>25W</td><td>200W</td></tr>
+<tr><td colspan="3"><b>Total consumo</b></td><td><b>488W</b></td></tr>
+<tr><td colspan="3"><b>Margen 50% para picos</b></td><td><b>732W</b></td></tr>
+<tr class="highlight"><td colspan="3"><b>Switch PoE recomendado</b></td><td><b>Minimo 750W PoE</b></td></tr>
+</tbody></table>
+<p style="margin-top:12px">Se recomienda un switch de 48 puertos PoE+ con 740W de presupuesto (ej: Hikvision DS-3E1552P o Ubiquiti USW-Industrial) o dividir en 2 switches de 24 puertos.</p>
+</div>
+
+<div id="t08p" class="tab-content">
+<h3>Guia Practica: Seleccionar y configurar switch para 8 camaras</h3>
+<div class="callout callout-purple"><b>Equipo necesario:</b> Switch PoE administrable (8+ puertos), computadora con navegador, cable Cat5e, camara IP PoE (para prueba).</div>
+<ol class="steps">
+<li><b>Evaluacion de requisitos:</b> Conteo de camaras, potencia de cada una, uplinks necesarios.</li>
+<li><b>Seleccion del switch:</b> Elija un switch con suficientes puertos PoE y margen de potencia.</li>
+<li><b>Conexion fisica:</b> Conecte el switch a la red via puerto de management o uplink.</li>
+<li><b>Acceso a interfaz:</b> Navegue a la IP del switch (consulte manual). Credenciales por defecto segun marca.</li>
+<li><b>Configurar VLANs:</b> Cree VLAN 10 para CCTV. Asigne puertos PoE a esta VLAN.</li>
+<li><b>Configurar QoS:</b> Priorice el trafico de la VLAN de CCTV con 802.1p.</li>
+<li><b>Verificar presupuesto PoE:</b> En el panel, verifique que la potencia disponible supera el consumo total.</li>
+<li><b>Conectar camaras:</b> Conecte las 8 camaras por Ethernet. Verifique que encienden (PoE activo).</li>
+<li><b>Verificar conectividad:</b> Haga ping desde una PC a cada camara. Verifique que el NVR detecta todas las camaras.</li>
+<li><b>Documentacion:</b> Registre puertos, VLANs, IPs y potencia asignada.</li>
+</ol>
+<div class="spec-grid">
+<div class="spec-item"><span class="spec-value">15.4W</span><span class="spec-label">802.3af PoE</span></div>
+<div class="spec-item"><span class="spec-value">30W</span><span class="spec-label">802.3at PoE+</span></div>
+<div class="spec-item"><span class="spec-value">60W</span><span class="spec-label">802.3bt PoE++</span></div>
+<div class="spec-item"><span class="spec-value">100m</span><span class="spec-label">Distancia max por cable</span></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="card span-12">
+<div class="case-box">
+<div class="case-header">Caso Practico Resuelto</div>
+<div class="case-body">
+<h4>Enunciado</h4>
+<p>Una bodega de 2,000 m2 necesita 12 camaras IP PoE (8 fijas de 12W y 4 PTZ de 22W). Actualmente tienen un switch no administrable de 16 puertos sin PoE. El NVR esta en una oficina separada a 80 metros.</p>
+<h4>Problemas identificados</h4>
+<ul>
+<li>El switch actual no tiene PoE, cada camara necesita un inyector de poder o fuente externa.</li>
+<li>Sin administracion, no hay VLANs ni QoS para priorizar video.</li>
+<li>Las camaras PTZ necesitan 22W, por encima del limite de 802.3af (15.4W).</li>
+<li>El enlace al NVR a 80m esta en el limite del cable Cat5e.</li>
+</ul>
+<h4>Solucion implementada</h4>
+<ol>
+<li><b>Switch seleccionado:</b> Hikvision DS-3E1528P, 24 puertos Gigabit PoE+ (802.3at, 30W/puerto) con 370W de presupuesto.</li>
+<li><b>Presupuesto:</b> 8x12W + 4x22W = 96W + 88W = 184W. Sobran 186W para expansion.</li>
+<li><b>VLANs:</b> VLAN 10 (camaras), VLAN 20 (PCs de monitoreo), VLAN 99 (management del switch).</li>
+<li><b>Uplink:</b> Puerto SFP con fibra multimodo al NVR (distancia segura hasta 500m).</li>
+<li><b>QoS:</b> VLAN 10 con prioridad maxima para evitar perdida de paquetes de video.</li>
+<li><b>Seguridad:</b> Deshabilitado puertos no usados, habilitado port security (max 2 MAC por puerto).</li>
+</ol>
+<h4>Resultado</h4>
+<p>Las 12 camaras operan con PoE sin inyectores. Las PTZ funcionan sin cortes. El NVR recibe todas las streams sin perdida. La red queda preparada para agregar 12 camaras mas (186W disponibles).</p>
+</div></div>
+</section>
+
+<section class="card span-12">
+<h2>Reto del estudiante</h2>
+<p>Disene una red CCTV para un estacionamiento con 20 camaras (16 fijas a 8W, 4 PTZ a 25W) usando 2 switches PoE interconectados por enlace trunk. Defina las VLANs, calcule el presupuesto PoE de cada switch y documente la topologia con los rangos IP de cada VLAN.</p>
+</section>
+
+<section class="card span-12 quiz-section" id="quiz08">
+<h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+<p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+<div class="progress-bar"><span></span></div>
+
+<div class="quiz-q" data-answer="2">
+<strong>1. En que capa del modelo OSI opera un switch de red?</strong>
+<label class="opt"><input type="radio" name="q08_1" value="1"> Capa 1 (Fisica)</label>
+<label class="opt"><input type="radio" name="q08_1" value="2"> Capa 2 (Enlace de datos)</label>
+<label class="opt"><input type="radio" name="q08_1" value="3"> Capa 3 (Red)</label>
+<label class="opt"><input type="radio" name="q08_1" value="4"> Capa 4 (Transporte)</label>
+<div class="explanation">Un switch opera en la capa 2 (Enlace de datos) usando direcciones MAC para reenviar tramas. Los L3 switch operan hasta la capa 3.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>2. Que almacena el switch en su tabla MAC (CAM table)?</strong>
+<label class="opt"><input type="radio" name="q08_2" value="1"> Direcciones IP de los dispositivos</label>
+<label class="opt"><input type="radio" name="q08_2" value="2"> Direcciones de puertos Fisicos</label>
+<label class="opt"><input type="radio" name="q08_2" value="3"> Relacion entre direcciones MAC y puertos</label>
+<label class="opt"><input type="radio" name="q08_2" value="4"> Contrasenas de los dispositivos</label>
+<div class="explanation">La tabla MAC almacena la relacion MAC origen -> puerto, permitiendo al switch reenviar tramas solo por el puerto destino correcto.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>3. Cuantos vatios proporciona el estandar 802.3af (PoE) por puerto?</strong>
+<label class="opt"><input type="radio" name="q08_3" value="1"> 15.4W</label>
+<label class="opt"><input type="radio" name="q08_3" value="2"> 30W</label>
+<label class="opt"><input type="radio" name="q08_3" value="3"> 60W</label>
+<label class="opt"><input type="radio" name="q08_3" value="4"> 90W</label>
+<div class="explanation">802.3af proporciona hasta 15.4W por puerto. En la practica, la potencia disponible en el dispositivo es ~12.95W por las perdidas en el cable.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>4. Que hace una VLAN (Virtual LAN)?</strong>
+<label class="opt"><input type="radio" name="q08_4" value="1"> Aumenta la velocidad de los puertos</label>
+<label class="opt"><input type="radio" name="q08_4" value="2"> Agrega mas puertos fisicos al switch</label>
+<label class="opt"><input type="radio" name="q08_4" value="3"> Conecta switches a larga distancia</label>
+<label class="opt"><input type="radio" name="q08_4" value="4"> Crea redes logicas separadas en el mismo switch fisico</label>
+<div class="explanation">Una VLAN separa el dominio de broadcast logicamente. Dispositivos en diferentes VLANs no se comunican directamente sin un router.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>5. Un switch de 24 puertos PoE+ a 30W cada uno tiene un presupuesto de:</strong>
+<label class="opt"><input type="radio" name="q08_5" value="1"> 30W</label>
+<label class="opt"><input type="radio" name="q08_5" value="2"> 360W</label>
+<label class="opt"><input type="radio" name="q08_5" value="3"> 720W</label>
+<label class="opt"><input type="radio" name="q08_5" value="4"> 1440W</label>
+<div class="explanation">24 puertos x 30W = 720W de presupuesto total PoE. Es el maximo teorico; en la practica el presupuesto puede ser menor segun el modelo.</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>6. Cual es la diferencia principal entre un hub y un switch?</strong>
+<label class="opt"><input type="radio" name="q08_6" value="1"> El hub es mas rapido</label>
+<label class="opt"><input type="radio" name="q08_6" value="2"> El switch envia tramas solo por el puerto de destino</label>
+<label class="opt"><input type="radio" name="q08_6" value="3"> El hub tiene mas puertos</label>
+<label class="opt"><input type="radio" name="q08_6" value="4"> El switch no necesita electricidad</label>
+<div class="explanation">El switch es inteligente: aprende MACs y envia cada trama solo al puerto destino. El hub hace flooding de todas las tramas por todos los puertos.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>7. Que estandar define el etiquetado de VLAN en tramas Ethernet?</strong>
+<label class="opt"><input type="radio" name="q08_7" value="1"> 802.3af</label>
+<label class="opt"><input type="radio" name="q08_7" value="2"> 802.11ac</label>
+<label class="opt"><input type="radio" name="q08_7" value="3"> 802.3at</label>
+<label class="opt"><input type="radio" name="q08_7" value="4"> 802.1Q</label>
+<div class="explanation">802.1Q es el estandar IEEE para etiquetado de VLAN. Inserta un tag de 4 bytes en la trama Ethernet para identificar la VLAN.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>8. Cuantos vatios necesita tipicamente una camara IP fija con IR?</strong>
+<label class="opt"><input type="radio" name="q08_8" value="1"> 8 - 15W</label>
+<label class="opt"><input type="radio" name="q08_8" value="2"> 30 - 50W</label>
+<label class="opt"><input type="radio" name="q08_8" value="3"> 60 - 90W</label>
+<label class="opt"><input type="radio" name="q08_8" value="4"> 1 - 3W</label>
+<div class="explanation">Una camara IP fija con IR tipicamente consume 8-15W, cubierto por 802.3af (15.4W) o 802.3at (30W) con margen.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>9. Que es un uplink en un switch?</strong>
+<label class="opt"><input type="radio" name="q08_9" value="1"> Un puerto para conectar impresoras</label>
+<label class="opt"><input type="radio" name="q08_9" value="2"> Un puerto de alimentacion PoE</label>
+<label class="opt"><input type="radio" name="q08_9" value="3"> Un puerto de alta velocidad para conectar con otro switch o router</label>
+<label class="opt"><input type="radio" name="q08_9" value="4"> Un puerto reservado para administracion remota</label>
+<div class="explanation">El uplink es un puerto de mayor velocidad (Gigabit o SFP) usado para conectar switches entre si o con el router/gateway.</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>10. Que es QoS (Quality of Service) en un switch?</strong>
+<label class="opt"><input type="radio" name="q08_10" value="1"> Un tipo de encriptacion de datos</label>
+<label class="opt"><input type="radio" name="q08_10" value="2"> Mecanismo para priorizar cierto tipo de trafico sobre otros</label>
+<label class="opt"><input type="radio" name="q08_10" value="3"> Sistema de ventilation del switch</label>
+<label class="opt"><input type="radio" name="q08_10" value="4"> Protocolo de descubrimiento de dispositivos</label>
+<div class="explanation">QoS prioriza paquetes criticos (como video CCTV) sobre trafico menos importante (como navegacion web), garantizando calidad de servicio.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>11. Una camara PTZ con heater y fan necesita que estandar PoE?</strong>
+<label class="opt"><input type="radio" name="q08_11" value="1"> 802.3af (15.4W)</label>
+<label class="opt"><input type="radio" name="q08_11" value="2"> No necesita PoE</label>
+<label class="opt"><input type="radio" name="q08_11" value="3"> 802.3bt Tipo 4 (90W)</label>
+<label class="opt"><input type="radio" name="q08_11" value="4"> 802.3at (30W)</label>
+<div class="explanation">Una camara PTZ con heater puede consumir hasta 25-30W. 802.3at (PoE+ a 30W) es el estandar mas comun para estas camaras.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>12. Si 16 camaras consumen 4 Mbps cada una, el ancho de banda total es:</strong>
+<label class="opt"><input type="radio" name="q08_12" value="1"> 64 Mbps</label>
+<label class="opt"><input type="radio" name="q08_12" value="2"> 16 Mbps</label>
+<label class="opt"><input type="radio" name="q08_12" value="3"> 256 Mbps</label>
+<label class="opt"><input type="radio" name="q08_12" value="4"> 4 Mbps</label>
+<div class="explanation">16 camaras x 4 Mbps = 64 Mbps total. Esto es facilmente soportado por un enlace Gigabit (1000 Mbps).</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>13. Que tipo de puerto se usa para enlaces de fibra optica entre switches?</strong>
+<label class="opt"><input type="radio" name="q08_13" value="1"> RJ-45</label>
+<label class="opt"><input type="radio" name="q08_13" value="2"> USB</label>
+<label class="opt"><input type="radio" name="q08_13" value="3"> SFP / SFP+</label>
+<label class="opt"><input type="radio" name="q08_13" value="4"> HDMI</label>
+<div class="explanation">Los puertos SFP (Small Form-factor Pluggable) permiten conectar modulos de fibra optica o cables DAC para enlaces de alta velocidad.</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>14. Que es el flooding en un switch?</strong>
+<label class="opt"><input type="radio" name="q08_14" value="1"> Un ataque de denegacion de servicio</label>
+<label class="opt"><input type="radio" name="q08_14" value="2"> Enviar una trama por todos los puertos cuando la MAC destino no esta en la tabla</label>
+<label class="opt"><input type="radio" name="q08_14" value="3"> Sobre-cargar los puertos PoE</label>
+<label class="opt"><input type="radio" name="q08_14" value="4"> Resetear el switch automaticamente</label>
+<div class="explanation">Flooding ocurre cuando el switch no conoce la MAC destino: envia la trama por todos los puertos excepto el origen, esperando respuesta.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>15. Cual es la distancia maxima de un cable Cat5e para 1000BASE-T?</strong>
+<label class="opt"><input type="radio" name="q08_15" value="1"> 50 metros</label>
+<label class="opt"><input type="radio" name="q08_15" value="2"> 150 metros</label>
+<label class="opt"><input type="radio" name="q08_15" value="3"> 200 metros</label>
+<label class="opt"><input type="radio" name="q08_15" value="4"> 100 metros</label>
+<div class="explanation">El estandar IEEE 802.3ab limita la distancia maxima de cable de par trenzado a 100 metros para Gigabit Ethernet.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>16. Que ventaja ofrece un switch administrable sobre uno no administrable para CCTV?</strong>
+<label class="opt"><input type="radio" name="q08_16" value="1"> Soporte de VLANs, QoS y monitoreo de trafico</label>
+<label class="opt"><input type="radio" name="q08_16" value="2"> Mayor velocidad en los puertos</label>
+<label class="opt"><input type="radio" name="q08_16" value="3"> Menor consumo de energia</label>
+<label class="opt"><input type="radio" name="q08_16" value="4"> Puertos con mayor vida util</label>
+<div class="explanation">Un switch administrable permite VLANs (separacion de trafico), QoS (priorizacion de video) y monitoreo, esenciales para CCTV profesional.</div>
+</div>
+
+<div class="quiz-q" data-answer="3">
+<strong>17. Que es un trunk port en un switch?</strong>
+<label class="opt"><input type="radio" name="q08_17" value="1"> Un puerto para conectar el trunk de fibra</label>
+<label class="opt"><input type="radio" name="q08_17" value="2"> Un puerto dedicado para PoE</label>
+<label class="opt"><input type="radio" name="q08_17" value="3"> Un puerto que transporta trafico de multiples VLANs con etiquetado 802.1Q</label>
+<label class="opt"><input type="radio" name="q08_17" value="4"> Un puerto de administracion remota</label>
+<div class="explanation">Un trunk transporta trafico de multiples VLANs entre switches usando etiquetas 802.1Q que identifican la VLAN de cada trama.</div>
+</div>
+
+<div class="quiz-q" data-answer="2">
+<strong>18. Si tiene 24 camaras a 15W cada una, necesita un switch con al menos:</strong>
+<label class="opt"><input type="radio" name="q08_18" value="1"> 240W PoE budget</label>
+<label class="opt"><input type="radio" name="q08_18" value="2"> 540W PoE budget (con margen 50%)</label>
+<label class="opt"><input type="radio" name="q08_18" value="3"> 180W PoE budget</label>
+<label class="opt"><input type="radio" name="q08_18" value="4"> 360W PoE budget</label>
+<div class="explanation">24 x 15W = 360W. Con margen del 50% para picos de arranque y expansion: 360 x 1.5 = 540W de presupuesto PoE minimo.</div>
+</div>
+
+<div class="quiz-q" data-answer="4">
+<strong>19. Que es el IGMP Snooping en un switch para CCTV?</strong>
+<label class="opt"><input type="radio" name="q08_19" value="1"> Un tipo de ataque de red</label>
+<label class="opt"><input type="radio" name="q08_19" value="2"> Un protocolo de encriptacion</label>
+<label class="opt"><input type="radio" name="q08_19" value="3"> Un sistema de backup de configuracion</label>
+<label class="opt"><input type="radio" name="q08_19" value="4"> Optimiza el trafico multicast enviando streaming solo a puertos que lo solicitan</label>
+<div class="explanation">IGMP Snooping filtra el trafico multicast (usado por RTSP) para que solo llegue a los puertos donde hay suscriptores, evitando inundar puertos innecesarios.</div>
+</div>
+
+<div class="quiz-q" data-answer="1">
+<strong>20. Que significa PVID en la configuracion de un switch con VLANs?</strong>
+<label class="opt"><input type="radio" name="q08_20" value="1"> VLAN ID por defecto que se asigna a tramas sin etiquetar en un puerto</label>
+<label class="opt"><input type="radio" name="q08_20" value="2"> Clave de acceso al switch</label>
+<label class="opt"><input type="radio" name="q08_20" value="3"> Potencia maxima del puerto PoE</label>
+<label class="opt"><input type="radio" name="q08_20" value="4"> Velocidad del puerto en Mbps</label>
+<div class="explanation">PVID (Port VLAN ID) indica a que VLAN pertenece un puerto cuando recibe tramas sin etiquetar (untagged), essential para configurar el acceso por puerto.</div>
+</div>
+
+<button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+<button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+<div id="result" class="quiz-score"></div>
+</section>
+
+<div class="card span-12 nav-bottom">
+<a class="btn btn-outline" href="../tema_07/index.html">Anterior</a>
+<a class="btn btn-primary" href="../tema_09/index.html">Siguiente</a>
+</div>
+</div></div></main>
+<footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+<button class="back-top" aria-label="Volver arriba">&#8593;</button>
+<script src="../assets/app.js"></script>
+</body></html>

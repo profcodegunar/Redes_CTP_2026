@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 14 - Camaras IP y sistemas NVR</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 14/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Camaras IP y sistemas NVR</h1>
+    <p>Estudio profundo de las camaras de protocolo de Internet, los grabadores de video en red (NVR) y los conceptos clave de ancho de banda, compresion y almacenamiento en sistemas de videovigilancia digitales.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra comprender la arquitectura de sistemas IP de videovigilancia, calcular ancho de banda y almacenamiento, configurar camaras IP con protocolos estandar y administrar un NVR en una red de datos.</p>
+      <div class="callout">
+        <b>Meta:</b> Ser capaz de disenar un sistema de videovigilancia IP, calcular los requerimientos de red y almacenamiento, seleccionar equipamiento adecuado y configurar un NVR con camaras IP para un proyecto real.
+      </div>
+    </section>
+
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>
+        45 min conceptos<br>
+        75 min practica<br>
+        20 min caso<br>
+        10 min evaluacion
+      </p>
+      <div class="callout callout-success" style="margin-top:12px">
+        <b>Prerequisito:</b> Tema 13 - Sistemas DVR, XVR y camaras analogicas HD.
+      </div>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+
+        <div id="tab-concepts" class="tab-content active">
+          <h3>1. Camara IP - Como funciona</h3>
+          <p>Una camara IP (Internet Protocol) es un dispositivo de videovigilancia que captura video, lo comprime internamente y lo transmite como datos digitales a traves de una red IP (Ethernet o inalambrica). A diferencia de las camaras analogicas, cada camara IP contiene un procesador integrado (SoC) que realiza la codificacion de video directamente en la camara.</p>
+
+          <h4>Componentes internos de una camara IP</h4>
+          <table class="info-table">
+            <thead><tr><th>Componente</th><th>Funcion</th></tr></thead>
+            <tbody>
+              <tr><td><b>Sensor de imagen (CMOS)</b></td><td>Captura la luz y la convierte en senal electrica digital</td></tr>
+              <tr><td><b>Lente (varifocal/fijo)</b></td><td>Enfoque y angulo de vision de la escena</td></tr>
+              <tr><td><b>Procesador SoC</b></td><td>Codifica video (H.264/H.265), ejecuta deteccion de movimiento, analytics</td></tr>
+              <tr><td><b>Memoria RAM</b></td><td>Buffer de procesamiento de frames y datos de red</td></tr>
+              <tr><td><b>Chip de red Ethernet</b></td><td>Transmision de datos digitales via protocolo TCP/IP</td></tr>
+              <tr><td><b>Puerto RJ-45</b></td><td>Conexion fisica a la red y receiving de energia PoE</td></tr>
+              <tr><td><b>Microfono integrado</b></td><td>Captura de audio (en modelos con esta funcion)</td></tr>
+              <tr><td><b>IR / LED blanco</b></td><td>Iluminacion nocturna para visibilidad en oscuridad</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2. NVR - Network Video Recorder</h3>
+          <p>El NVR (Grabador de Video en Red) es el equipo que recibe los flujos de video digitales de las camaras IP a traves de la red, los almacena y proporciona interfaz de administracion. A diferencia del DVR, el NVR no realiza conversion analogica-digital, ya que la senal ya viene digital desde la camara.</p>
+
+          <div class="callout callout-info">
+            <b>Diferencia clave DVR vs NVR:</b> En un sistema DVR, la codificacion ocurre en el grabador. En un sistema NVR, la codificacion ocurre en cada camara IP. El NVR solo recibe, almacena y administra los flujos de video ya codificados.
+          </div>
+
+          <h3>3. Ventajas de camaras IP sobre analogicas</h3>
+          <div class="compare-grid">
+            <div class="compare-card pro">
+              <h4>Ventajas de camaras IP</h4>
+              <ul>
+                <li>Mayor resolucion disponible (hasta 12MP y mas)</li>
+                <li>Transmision de video, audio y datos por un solo cable</li>
+                <li>Alimentacion por PoE (Power over Ethernet)</li>
+                <li>Escalabilidad ilimitada segun la red</li>
+                <li>Analytics integrados (linea virtual, intrusion, reconocimiento facial)</li>
+                <li>Cifrado de datos (HTTPS, TLS) para seguridad</li>
+                <li>Estandar abierto ONVIF para compatibilidad</li>
+                <li>Acceso remoto nativo desde cualquier lugar</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>Desventajas de camaras IP</h4>
+              <ul>
+                <li>Mayor costo unitario por camara</li>
+                <li>Requiere conocimientos de redes TCP/IP</li>
+                <li>Dependencia del ancho de banda de la red</li>
+                <li>Mayor consumo de almacenamiento en altas resoluciones</li>
+                <li>Posible latencia en redes congestionadas</li>
+                <li>Requiere configuracion de IP, subredes, VLAN</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>4. Protocolos de videovigilancia IP</h3>
+          <table class="info-table">
+            <thead><tr><th>Protocolo</th><th>Descripcion</th><th>Uso principal</th></tr></thead>
+            <tbody>
+              <tr><td><b>ONVIF</b></td><td>Open Network Video Interface Forum. Estandar abierto que permite la interoperabilidad entre camaras y NVR de diferentes fabricantes.</td><td>Descubrimiento, configuracion y streaming de video</td></tr>
+              <tr><td><b>RTSP</b></td><td>Real Time Streaming Protocol. Protocolo para establecer y controlar sesiones de streaming multimedia en tiempo real.</td><td>Streaming de video en vivo desde la camara</td></tr>
+              <tr><td><b>CGI</b></td><td>Common Gateway Interface. API propietaria de cada fabricante para controlar la camara via HTTP.</td><td>Configuracion avanzada, snapshots, control PTZ</td></tr>
+              <tr><td><b>HTTP/HTTPS</b></td><td>Acceso a la interfaz web de la camara para configuracion y visualizacion.</td><td>Administracion via navegador web</td></tr>
+            </tbody>
+          </table>
+
+          <h3>5. Calculo de ancho de banda por camara</h3>
+          <p>El ancho de banda necesario para una camara IP depende de: resolucion, velocidad de cuadros (fps), tipo de compresion y nivel de detalle de la escena.</p>
+
+          <table class="info-table">
+            <thead><tr><th>Resolucion</th><th>H.264 (Mbps)</th><th>H.265 (Mbps)</th><th>Ahorro H.265</th></tr></thead>
+            <tbody>
+              <tr><td>2MP (1080p)</td><td>4 - 6</td><td>2 - 3</td><td>~50%</td></tr>
+              <tr><td>4MP (1440p)</td><td>6 - 10</td><td>3 - 5</td><td>~50%</td></tr>
+              <tr><td>5MP (1944p)</td><td>8 - 12</td><td>4 - 6</td><td>~50%</td></tr>
+              <tr><td>8MP (4K)</td><td>12 - 20</td><td>6 - 10</td><td>~50%</td></tr>
+              <tr class="highlight"><td>12MP</td><td>18 - 30</td><td>9 - 15</td><td>~50%</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout-warning">
+            <b>Nota importante:</b> Los valores son aproximados y varian segun la escena (escenas con mucho movimiento o detalles finos consumen mas ancho de banda). Siempre calcular con un margen de seguridad del 30-40%.
+          </div>
+
+          <h3>6. Resolucion vs Ancho de banda vs Almacenamiento</h3>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-value">2MP</span>
+              <span class="spec-label">Full HD - Uso general</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">4MP</span>
+              <span class="spec-label">2K - Comercios</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">8MP</span>
+              <span class="spec-label">4K - Identificacion</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">12MP</span>
+              <span class="spec-label">Panoramica - Grandes areas</span>
+            </div>
+          </div>
+
+          <h3>7. Compresion: H.264 vs H.265</h3>
+          <table class="info-table">
+            <thead><tr><th>Caracteristica</th><th>H.264 (AVC)</th><th>H.265 (HEVC)</th></tr></thead>
+            <tbody>
+              <tr><td>Nombre completo</td><td>Advanced Video Coding</td><td>High Efficiency Video Coding</td></tr>
+              <tr><td>Eficiencia de compresion</td><td>Base</td><td>~50% mejor que H.264</td></tr>
+              <tr><td>Ancho de banda requerido</td><td>Mayor</td><td>Menor</td></tr>
+              <tr><td>Espacio de almacenamiento</td><td>Mayor</td><td>Menor</td></tr>
+              <tr><td>Complejidad de procesamiento</td><td>Menor</td><td>Mayor</td></tr>
+              <tr><td>Costo de equipamiento</td><td>Menor</td><td>Ligeramente mayor</td></tr>
+              <tr><td>Disponibilidad actual</td><td>Universal</td><td>Estandar en equipos nuevos</td></tr>
+              <tr class="highlight"><td>Recomendacion</td><td>Sistemas antiguos</td><td>Nuevos proyectos (preferido)</td></tr>
+            </tbody>
+          </table>
+
+          <h3>8. Power over Ethernet (PoE)</h3>
+          <p>PoE permite enviar alimentacion electrica junto con los datos por el mismo cable Ethernet (UTP Cat5e/Cat6), eliminando la necesidad de cables de alimentacion separados para cada camara IP.</p>
+
+          <div class="callout callout-success">
+            <b>Beneficio principal:</b> Con PoE, una sola camara IP se conecta con un unico cable Ethernet que transporta video, audio, datos y energia electrica. Esto simplifica enormemente la instalacion y reduce costos de cableado.
+          </div>
+
+          <h3>9. Canales NVR y puertos PoE</h3>
+          <table class="info-table">
+            <thead><tr><th>NVR Canales</th><th>Puertos PoE</th><th>Uso tipico</th><th>Almacenamiento sugerido</th></tr></thead>
+            <tbody>
+              <tr><td>4 canales</td><td>4 PoE</td><td>Casas, tiendas pequenas</td><td>1 - 2 TB</td></tr>
+              <tr><td>8 canales</td><td>8 PoE</td><td>Oficinas, locales</td><td>2 - 4 TB</td></tr>
+              <tr><td>16 canales</td><td>8-16 PoE</td><td>Edificios, comercios</td><td>4 - 8 TB</td></tr>
+              <tr><td>32 canales</td><td>16-24 PoE</td><td>Industrias, complejos</td><td>8 - 16 TB</td></tr>
+              <tr><td>64 canales</td><td>Sin PoE (switch ext.)</td><td>Grandes instalaciones</td><td>16+ TB</td></tr>
+            </tbody>
+          </table>
+
+          <h3>10. Calculo de almacenamiento: formulas y ejemplos</h3>
+          <p>La formula basica para calcular el almacenamiento necesario es:</p>
+
+          <div class="callout">
+            <b>Formula:</b> Almacenamiento (GB) = (Velocidad de bits promedio en Mbps x 3600 x 24 x dias x num_camaras) / 8000
+            <br><br>
+            O simplificado: <b>Espacio (GB) = Bitrate (Mbps) x 0.1125 x 24 x horas x dias x camaras / 1000</b>
+          </div>
+
+          <h4>Ejemplo practico:</h4>
+          <div class="tip-box tip-blue">
+            <div class="tip-icon">Ej</div>
+            <div>
+              <b>Sistema:</b> 8 camaras IP de 4MP, H.265, bitrate promedio 4 Mbps, grabacion continua por 30 dias.<br>
+              <b>Calculo:</b> 4 Mbps x 3600 x 24 x 30 x 8 = 82,944,000 Mb = 10,368 GB = ~10.4 TB.<br>
+              <b>Redondeo con margen:</b> Se recomienda un disco de 12 TB o dos de 6 TB en RAID 1 para redundancia.
+            </div>
+          </div>
+
+          <h4>Ejemplo con grabacion por movimiento (30% activa):</h4>
+          <div class="tip-box tip-green">
+            <div class="tip-icon">Ej</div>
+            <div>
+              <b>Los mismos 8 camaras pero con movimiento al 30%:</b><br>
+              <b>Calculo:</b> 10,368 GB x 0.30 = 3,110 GB = ~3.1 TB.<br>
+              <b>Resultado:</b> Un disco de 4 TB es suficiente para 30 dias de grabacion por movimiento.
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Arquitectura de un sistema NVR con camaras IP</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Camaras IP -->
+              <g>
+                <rect x="20" y="20" width="110" height="55" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="75" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">Camara IP 1</text>
+                <text x="75" y="58" text-anchor="middle" font-size="8" fill="#607d8b">4MP H.265 + PoE</text>
+              </g>
+              <g>
+                <rect x="20" y="90" width="110" height="55" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="75" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">Camara IP 2</text>
+                <text x="75" y="128" text-anchor="middle" font-size="8" fill="#607d8b">4MP H.265 + PoE</text>
+              </g>
+              <g>
+                <rect x="20" y="160" width="110" height="55" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="75" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">Camara IP 3</text>
+                <text x="75" y="198" text-anchor="middle" font-size="8" fill="#607d8b">8MP H.265 + PoE</text>
+              </g>
+              <g>
+                <rect x="20" y="230" width="110" height="55" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="75" y="252" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">Camara IP 4</text>
+                <text x="75" y="268" text-anchor="middle" font-size="8" fill="#607d8b">2MP H.265 + PoE</text>
+              </g>
+
+              <!-- Cables UTP -->
+              <line x1="130" y1="47" x2="220" y2="115" stroke="#00695c" stroke-width="2"/>
+              <line x1="130" y1="117" x2="220" y2="130" stroke="#00695c" stroke-width="2"/>
+              <line x1="130" y1="187" x2="220" y2="150" stroke="#00695c" stroke-width="2"/>
+              <line x1="130" y1="257" x2="220" y2="170" stroke="#00695c" stroke-width="2"/>
+              <text x="165" y="78" font-size="7" fill="#00695c" font-weight="600">UTP Cat6</text>
+              <text x="165" y="108" font-size="7" fill="#00695c" font-weight="600">+ PoE</text>
+
+              <!-- Switch PoE -->
+              <rect x="220" y="90" width="160" height="110" rx="12" fill="#1565c0" stroke="#0d1b3e" stroke-width="2"/>
+              <text x="300" y="118" text-anchor="middle" font-size="13" font-weight="900" fill="white">Switch PoE</text>
+              <text x="300" y="138" text-anchor="middle" font-size="9" fill="#bbdefb">8 puertos PoE+</text>
+              <text x="300" y="155" text-anchor="middle" font-size="9" fill="#90caf9">120W budget total</text>
+              <text x="300" y="172" text-anchor="middle" font-size="8" fill="#90caf9">Gigabit uplink</text>
+
+              <!-- NVR -->
+              <rect x="420" y="50" width="160" height="110" rx="12" fill="#0d1b3e" stroke="#1565c0" stroke-width="2"/>
+              <text x="500" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="white">NVR 8ch</text>
+              <text x="500" y="100" text-anchor="middle" font-size="9" fill="#42a5f5">ONVIF / RTSP</text>
+              <text x="500" y="118" text-anchor="middle" font-size="9" fill="#90caf9">H.265+ | 8MP</text>
+              <text x="500" y="136" text-anchor="middle" font-size="9" fill="#90caf9">HDMI 4K | VGA</text>
+
+              <!-- Linea Switch a NVR -->
+              <line x1="380" y1="145" x2="420" y2="105" stroke="#1565c0" stroke-width="3"/>
+              <text x="395" y="115" font-size="7" fill="#1565c0" font-weight="600">Gigabit</text>
+
+              <!-- HDD en NVR -->
+              <rect x="440" y="175" width="120" height="35" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+              <text x="500" y="190" text-anchor="middle" font-size="9" font-weight="600" fill="#1565c0">HDD SATA 6TB</text>
+              <text x="500" y="202" text-anchor="middle" font-size="7" fill="#607d8b">Grabacion continua</text>
+              <line x1="500" y1="160" x2="500" y2="175" stroke="#1565c0" stroke-width="1.5"/>
+
+              <!-- Monitor -->
+              <rect x="620" y="50" width="90" height="60" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <rect x="628" y="57" width="74" height="38" rx="3" fill="#bbdefb"/>
+              <text x="665" y="80" text-anchor="middle" font-size="8" font-weight="600" fill="#1565c0">Monitor 4K</text>
+              <text x="665" y="122" text-anchor="middle" font-size="7" fill="#607d8b">HDMI</text>
+              <line x1="580" y1="80" x2="620" y2="80" stroke="#1565c0" stroke-width="2"/>
+
+              <!-- Red / Internet -->
+              <rect x="420" y="240" width="160" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="500" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d32">Router / Internet</text>
+              <text x="500" y="278" text-anchor="middle" font-size="8" fill="#607d8b">Acceso remoto P2P</text>
+              <line x1="500" y1="160" x2="500" y2="240" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+              <!-- PC / Movil -->
+              <rect x="620" y="200" width="90" height="45" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="665" y="218" text-anchor="middle" font-size="8" font-weight="700" fill="#6a1b9a">PC / Movil</text>
+              <text x="665" y="232" text-anchor="middle" font-size="7" fill="#607d8b">App NVR</text>
+              <line x1="580" y1="260" x2="620" y2="230" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+              <!-- Etiqueta datos+energia -->
+              <rect x="120" y="310" width="260" height="40" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+              <text x="250" y="328" text-anchor="middle" font-size="9" font-weight="700" fill="#ef6c00">PoE: Video + Audio + Datos + Energia</text>
+              <text x="250" y="342" text-anchor="middle" font-size="8" fill="#607d8b">Un solo cable UTP Cat5e/Cat6 por camara</text>
+            </svg>
+          </div>
+
+          <h3>Comparacion: Sistema DVR (analogico) vs Sistema NVR (IP)</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+              <!-- DVR Side -->
+              <rect x="10" y="10" width="320" height="240" rx="14" fill="white" stroke="#ef6c00" stroke-width="2"/>
+              <rect x="10" y="10" width="320" height="35" rx="14" fill="#ef6c00"/>
+              <text x="170" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="white">Sistema DVR (Analogico)</text>
+              <!-- Camaras -->
+              <rect x="25" y="60" width="60" height="40" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+              <text x="55" y="78" text-anchor="middle" font-size="8" font-weight="600" fill="#ef6c00">Cam 1</text>
+              <text x="55" y="90" text-anchor="middle" font-size="7" fill="#607d8b">Analogica</text>
+              <rect x="95" y="60" width="60" height="40" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+              <text x="125" y="78" text-anchor="middle" font-size="8" font-weight="600" fill="#ef6c00">Cam 2</text>
+              <text x="125" y="90" text-anchor="middle" font-size="7" fill="#607d8b">Analogica</text>
+              <text x="170" y="68" font-size="9" fill="#607d8b" text-anchor="middle">+ mas camaras...</text>
+              <!-- Coaxial -->
+              <line x1="55" y1="100" x2="125" y2="130" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6,3"/>
+              <line x1="125" y1="100" x2="145" y2="130" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6,3"/>
+              <text x="90" y="118" font-size="7" fill="#ef6c00" font-weight="600">BNC/Coaxial</text>
+              <!-- DVR -->
+              <rect x="90" y="130" width="160" height="55" rx="8" fill="#ef6c00" stroke="#e65100" stroke-width="2"/>
+              <text x="170" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="white">DVR / XVR</text>
+              <text x="170" y="168" text-anchor="middle" font-size="8" fill="#fff3e0">Codifica + Almacena</text>
+              <!-- disco -->
+              <rect x="120" y="200" width="100" height="30" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="1"/>
+              <text x="170" y="219" text-anchor="middle" font-size="8" font-weight="600" fill="#ef6c00">HDD SATA</text>
+              <line x1="170" y1="185" x2="170" y2="200" stroke="#ef6c00" stroke-width="1.5"/>
+
+              <!-- NVR Side -->
+              <rect x="370" y="10" width="320" height="240" rx="14" fill="white" stroke="#1565c0" stroke-width="2"/>
+              <rect x="370" y="10" width="320" height="35" rx="14" fill="#1565c0"/>
+              <text x="530" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="white">Sistema NVR (IP)</text>
+              <!-- Camaras -->
+              <rect x="385" y="60" width="60" height="40" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="415" y="78" text-anchor="middle" font-size="8" font-weight="600" fill="#1565c0">Cam IP 1</text>
+              <text x="415" y="90" text-anchor="middle" font-size="7" fill="#607d8b">Digital + PoE</text>
+              <rect x="455" y="60" width="60" height="40" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="485" y="78" text-anchor="middle" font-size="8" font-weight="600" fill="#1565c0">Cam IP 2</text>
+              <text x="485" y="90" text-anchor="middle" font-size="7" fill="#607d8b">Digital + PoE</text>
+              <text x="530" y="68" font-size="9" fill="#607d8b" text-anchor="middle">+ mas camaras...</text>
+              <!-- UTP -->
+              <line x1="415" y1="100" x2="485" y2="130" stroke="#1565c0" stroke-width="2"/>
+              <line x1="485" y1="100" x2="505" y2="130" stroke="#1565c0" stroke-width="2"/>
+              <text x="450" y="118" font-size="7" fill="#1565c0" font-weight="600">UTP + PoE</text>
+              <!-- Switch -->
+              <rect x="440" y="130" width="120" height="40" rx="6" fill="#1565c0" stroke="#0d1b3e" stroke-width="1.5"/>
+              <text x="500" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="white">Switch PoE</text>
+              <text x="500" y="162" text-anchor="middle" font-size="7" fill="#bbdefb">Datos + Energia</text>
+              <!-- NVR -->
+              <rect x="430" y="185" width="140" height="40" rx="8" fill="#0d1b3e" stroke="#1565c0" stroke-width="2"/>
+              <text x="500" y="202" text-anchor="middle" font-size="10" font-weight="800" fill="white">NVR</text>
+              <text x="500" y="216" text-anchor="middle" font-size="7" fill="#42a5f5">Solo almacena</text>
+              <line x1="500" y1="170" x2="500" y2="185" stroke="#1565c0" stroke-width="1.5"/>
+              <!-- disco -->
+              <rect x="455" y="235" width="90" height="18" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+              <text x="500" y="248" text-anchor="middle" font-size="7" font-weight="600" fill="#1565c0">HDD SATA</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Ejemplo 1: Disenio de sistema IP para oficina corporativa</h3>
+          <div class="tip-box tip-blue">
+            <div class="tip-icon">E1</div>
+            <div>
+              <b>Requisitos:</b> Oficina de 3 pisos con 12 puntos de vigilancia (4 por piso). Se requiere resolucion minima 4MP, grabacion por 45 dias, acceso remoto desde smartphones.
+              <br><br>
+              <b>Disenio:</b> Se selecciona un NVR de 16 canales con 8 puertos PoE+. Se instalan dos switches PoE adicionales (8 puertos cada uno) para cubrir los 12 puntos. Cada camara IP de 4MP con H.265 consume ~4 Mbps. Total: 12 x 4 = 48 Mbps de ancho de banda. Switch principal Gigabit soporta hasta 1000 Mbps, margen amplio.
+              <br><br>
+              <b>Almacenamiento:</b> 4 Mbps x 12 camaras x 3600 x 24 x 45 = 18,662,400 Mb = 2,333 GB = ~2.4 TB. Se instala un disco de 4 TB con margen. El NVR tiene 16 canales PoE pero 4 puertos sin usar permiten expansion futura.
+            </div>
+          </div>
+
+          <h3>Ejemplo 2: Comparacion de costos DVR vs NVR</h3>
+          <div class="tip-box tip-green">
+            <div class="tip-icon">E2</div>
+            <div>
+              <b>Proyecto:</b> Tienda con 8 camaras de 4MP, grabacion 30 dias.
+              <br><br>
+              <b>Opcion DVR (XVR):</b> XVR 8ch ($150) + 8 camaras AHD 4MP ($40 c/u = $320) + 8 cables coaxiales RG59 ($15 c/u = $120) + 8 conectores BNC ($2 c/u = $16). Total cableado: ~$136. Costo total equipo: ~$606.
+              <br><br>
+              <b>Opcion NVR:</b> NVR 8ch con PoE ($200) + 8 camaras IP 4MP ($80 c/u = $640) + 8 cables UTP Cat6 ($10 c/u = $80). Total cableado: ~$80. Costo total equipo: ~$920.
+              <br><br>
+              <b>Analisis:</b> El NVR cuesta ~50% mas inicialmente, pero ofrece mejor resolucion, PoE (sin cables de alimentacion), analytics integrados, cifrado y escalabilidad. El DVR es mas economico pero limitado en funcionalidades avanzadas.
+            </div>
+          </div>
+
+          <h3>Ejemplo 3: Calculo de ancho de banda para 20 camaras</h3>
+          <div class="tip-box tip-orange">
+            <div class="tip-icon">E3</div>
+            <div>
+              <b>Datos:</b> 20 camaras mixtas: 12 x 4MP (H.265, 4 Mbps c/u) + 8 x 8MP (H.265, 8 Mbps c/u).
+              <br><br>
+              <b>Calculo:</b> 12 x 4 = 48 Mbps + 8 x 8 = 64 Mbps. Total = 112 Mbps.
+              <br><br>
+              <b>Recomendaciones de red:</b> Se requiere un switch principal de capa 2 con al menos 4 puertos Gigabit (1000 Mbps) y backplane de 2000+ Mbps. Los NVR deben conectarse al switch via puerto Gigabit. Se recomienda crear una VLAN dedicada para el trafico de videovigilancia, separado del trafico de datos corporativos.
+            </div>
+          </div>
+
+          <h3>Ejemplo 4: Configuracion ONVIF entre marcas</h3>
+          <div class="tip-box tip-red">
+            <div class="tip-icon">E4</div>
+            <div>
+              <b>Escenario:</b> Un cliente tiene un NVR Hikvision y quiere agregar 2 camaras Dahua y 1 camara Axis.
+              <br><br>
+              <b>Solucion:</b> Todos los dispositivos soportan ONVIF Profile S. Pasos: 1) Activar ONVIF en cada camara desde su interfaz web. 2) Crear un usuario ONVIF en cada camara. 3) En el NVR Hikvision, ir a Menu > Configuracion de canales > Añadir camara manual. 4) Seleccionar protocolo ONVIF, ingresar la IP, puerto ONVIF (80 o 8080), usuario y contrasena. 5) El NVR descubre automaticamente el stream de video y lo asigna a un canal. Prueba de imagen en tiempo real.
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Practica: Configuracion de sistema de 4 camaras IP con NVR</h3>
+          <p>En esta practica, el estudiante configurara un sistema completo de videovigilancia IP con un NVR de 8 canales con 4 puertos PoE y 4 camaras IP.</p>
+
+          <h4>Materiales necesarios</h4>
+          <ul>
+            <li>NVR de 8 canales con 4 puertos PoE integrados</li>
+            <li>4 camaras IP de 4MP con soporte PoE (802.3af)</li>
+            <li>4 cables UTP Cat6 (longitud maxima 100 m por camara)</li>
+            <li>1 disco duro SATA de 2 TB para el NVR</li>
+            <li>1 monitor con entrada HDMI</li>
+            <li>1 raton USB</li>
+            <li>1 switch Gigabit adicional (para red de administracion)</li>
+            <li>1 PC portatil con software de configuracion</li>
+          </ul>
+
+          <h4>Pasos de configuracion</h4>
+          <ol class="steps">
+            <li><b>Preparacion del NVR:</b> Instalar el disco SATA en el NVR. Conectar el monitor HDMI, raton USB y cable de red al puerto LAN (no PoE). Encender el NVR y completar el asistente inicial: contrasena admin, idioma, fecha/hora, resolucion de salida.</li>
+            <li><b>Configuracion de red del NVR:</b> Ir a Menu > Red > Configuracion TCP/IP. Establecer IP estatica: 192.168.1.10 (NVR), mascara 255.255.255.0, gateway 192.168.1.1. Configurar el servidor DHCP del NVR para asignar IPs automaticamente a las camaras en el rango 192.168.1.100-199.</li>
+            <li><b>Conexion fisica de camaras:</b> Conectar cada camara IP a un puerto PoE del NVR usando cable UTP Cat6. Encender las camaras. El NVR asignara automaticamente IPs via DHCP y las camaras apareceran en el menu de canales.</li>
+            <li><b>Deteccion automatica ONVIF:</b> Ir a Menu > Configuracion de canales > Añadir camara. El NVR escanea la red y muestra las 4 camaras detectadas. Seleccionar cada una y añadirla al canal correspondiente. Verificar que el protocolo sea ONVIF.</li>
+            <li><b>Configuracion de cada camara:</b> Acceder a la interfaz web de cada camara (via PC en la misma red). Configurar: resolucion a 4MP (2560x1440), compresion H.265, bitrate variable (VBR) con maximo 8 Mbps, fps a 20, calidad de imagen, nombre del canal (Ej: "Entrada Principal").</li>
+            <li><b>Configuracion de grabacion en NVR:</b> Ir a Menu > Grabacion > Configuracion. Establecer: grabacion continua para canales 1-4, resolucion principal (4MP) y sub-stream (D1) para vista movil. Programar horario de grabacion segun necesidades del cliente.</li>
+            <li><b>Configuracion de almacenamiento:</b> Ir a Menu > Disco > Gestion. Formatear el disco, verificar capacidad. Configurar politica de sobrescritura: cuando el disco este lleno, borrar las grabaciones mas antiguas automaticamente (ciclo). Estimar espacio disponible segun bitrate configurado.</li>
+            <li><b>Prueba de acceso remoto:</b> Configurar el servidor DDNS del NVR o usar servicio P2P del fabricante. Desde un smartphone, instalar la app del fabricante (ej: Hik-Connect o DMSS). Escanear el QR code del NVR. Verificar acceso a las 4 camaras en tiempo real desde la red movil.</li>
+          </ol>
+
+          <div class="callout callout-success">
+            <b>Resultado esperado:</b> Un sistema de videovigilancia IP con 4 camaras de 4MP operando a 20fps con compresion H.265, grabando continuamente en un NVR con disco de 2 TB. El sistema es accesible via red local y remotamente desde smartphones mediante la app del fabricante.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Planteamiento</h4>
+          <p>Una cadena de supermercados con 5 sucursales necesita implementar un sistema centralizado de videovigilancia IP. Cada sucursal tiene entre 16 y 24 puntos de vigilancia. La oficina central requiere monitoreo en tiempo real de todas las sucursales con almacenamiento de evidencia por 60 dias.</p>
+
+          <h4>Analisis del problema</h4>
+          <p>El desafio incluye: alta cantidad de camaras (80-120 total), necesidad de ancho de banda elevado, almacenamiento masivo, acceso centralizado y ciberseguridad de los dispositivos IP.</p>
+
+          <h4>Solucion propuesta</h4>
+          <ol>
+            <li><b>Disenio por sucursal:</b> Cada sucursal opera con un NVR de 32 canales con 16 puertos PoE+ y 2 switches PoE adicionales. Camaras IP de 4MP (interior) y 8MP (entradas y estacionamiento). Compresion H.265+ para optimizar almacenamiento.</li>
+            <li><b>Red dedicada:</b> Se crea una VLAN dedicada para videovigilancia en cada sucursal, separada de la red corporativa. Ancho de banda dedicado de 200 Mbps por sucursal hacia la oficina central via VPN.</li>
+            <li><b>Almacenamiento:</b> En cada sucursal, NVR con disco de 10 TB (60 dias a grabacion por movimiento). En la oficina central, servidor VMS con 50 TB de almacenamiento para grabaciones de eventos criticos exportados desde cada sucursal.</li>
+            <li><b>Ciberseguridad:</b> Cada camara IP con contrasena unica (no default), firmware actualizado, HTTPS habilitado, puerto RTSP cerrado al exterior. Acceso remoto via VPN con autenticacion de dos factores.</li>
+            <li><b>Monitoreo central:</b> Software VMS en la oficina central con muro de video (video wall) mostrando las 5 sucursales. Alertas automatizadas por deteccion de movimiento en horarios no laborales.</li>
+          </ol>
+
+          <h4>Resultado</h4>
+          <p>La cadena opera con un sistema centralizado de alta definicion. El costo total fue optimizado al estandarizar equipos y usar el mismo fabricante en todas las sucursales. La evidencia se almacena localmente (60 dias) y los eventos criticos se replican a la oficina central para respaldo. El acceso remoto desde la app movil permite a los gerentes verificar cada sucursal en tiempo real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Disena un sistema de videovigilancia IP para una escuela con 20 puntos de vigilancia distribuidos en 3 edificios. Incluye: calculo detallado de ancho de banda total, seleccion de NVR y switches PoE, calculo de almacenamiento para 30 dias con grabacion por movimiento al 40%, y diagrama de red con IPs asignadas. Presenta un presupuesto estimado con al menos 2 opciones de fabricantes.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>1. Que es una camara IP?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> a) Una camara que solo funciona con cable coaxial</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> b) Una camara con procesador integrado que transmite video digital por red IP</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> c) Una camara sin cableado fisico</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> d) Una camara exclusiva para internet inalambrica</label>
+        <div class="explanation">Una camara IP contiene un procesador integrado (SoC) que codifica el video directamente en la camara y lo transmite como datos digitales a traves de una red IP (Ethernet), a diferencia de las analogicas que envien senal sin procesar.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>2. Que significa NVR?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> a) Network Video Recorder</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> b) New Video Router</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> c) Network Video Receiver</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> d) Next Video Resolution</label>
+        <div class="explanation">NVR significa Network Video Recorder (Grabador de Video en Red). Es el equipo que recibe los flujos de video digitales de las camaras IP a traves de la red, los almacena y proporciona interfaz de administracion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>3. Que protocolo permite la interoperabilidad entre camaras y NVR de diferentes fabricantes?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> a) HTTP</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> b) FTP</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> c) ONVIF</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> d) SMTP</label>
+        <div class="explanation">ONVIF (Open Network Video Interface Forum) es un estandar abierto que permite que camaras y NVR de diferentes fabricantes se comuniquen entre si, facilitando la interoperabilidad en sistemas de videovigilancia IP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>4. Que protocolo se utiliza para el streaming de video en tiempo real desde una camara IP?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> a) FTP</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> b) RTSP</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> c) SMTP</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> d) DHCP</label>
+        <div class="explanation">RTSP (Real Time Streaming Protocol) es el protocolo utilizado para establecer y controlar sesiones de streaming multimedia en tiempo real, permitiendo la transmision de video en vivo desde una camara IP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>5. Que codec de compresion es mas eficiente actualmente para videovigilancia IP?</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> a) MPEG-2</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> b) MJPEG</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> c) H.264</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> d) H.265 (HEVC)</label>
+        <div class="explanation">H.265 (High Efficiency Video Coding) es actualmente el codec mas eficiente para videovigilancia IP, ofreciendo una compresion hasta 50% mejor que H.264, reduciendo ancho de banda y almacenamiento necesarios.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>6. Que es PoE en el contexto de camaras IP?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> a) Power over Ethernet - envia energia por el cable de red</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> b) Protocol over Ethernet - protocolo de red</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> c) Protection over Ethernet - proteccion contra sobrecarga</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> d) Performance over Ethernet - rendimiento de red</label>
+        <div class="explanation">PoE (Power over Ethernet) es una tecnologia que permite enviar alimentacion electrica junto con datos por el mismo cable Ethernet, eliminando la necesidad de cables de alimentacion separados para las camaras IP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>7. Cuantos megapixeles tiene un sensor 4K?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> a) 4 megapixeles</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> b) 5 megapixeles</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> c) 8 megapixeles</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> d) 12 megapixeles</label>
+        <div class="explanation">Un sensor 4K (3840 x 2160) tiene aproximadamente 8.3 megapixeles (3840 x 2160 = 8,294,400 pixeles), lo que se redondea a 8MP como medida estandar en videovigilancia.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>8. Que tipo de cable se recomienda para camaras IP con PoE?</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> a) Coaxial RG59</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> b) UTP Cat6 o superior</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> c) Cable de fibra optica</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> d) Cable de aluminio</label>
+        <div class="explanation">Se recomienda UTP Cat6 o superior para camaras IP con PoE porque soporta velocidades Gigabit hasta 100 metros y tiene capacidad para transportar la corriente electrica de PoE de forma segura.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>9. Cual es la distancia maxima de un cable Ethernet para PoE?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> a) 50 metros</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> b) 150 metros</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> c) 200 metros</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> d) 100 metros</label>
+        <div class="explanation">La distancia maxima estandar para cable Ethernet (UTP) es 100 metros, tanto para datos como para PoE. Mas alla de esta distancia, la atenuacion afecta tanto la senal de datos como la entrega de potencia.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>10. Que diferencia principal existe entre DVR y NVR?</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> a) El DVR es mas nuevo tecnologicamente</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> b) El NVR es mas economico</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> c) En DVR la codificacion la hace el grabador; en NVR la hace la camara</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> d) No hay diferencia significativa</label>
+        <div class="explanation">En un sistema DVR, las camaras analogicas envian senal sin codificar y el DVR realiza la conversion A/D y codificacion. En un sistema NVR, las camaras IP ya codifican el video internamente y el NVR solo recibe, almacena y administra los flujos digitales.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>11. Cuanto ancho de banda necesita una camara IP de 4MP con H.265 promedio?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> a) 3 - 5 Mbps</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> b) 10 - 15 Mbps</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> c) 20 - 25 Mbps</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> d) 1 - 2 Mbps</label>
+        <div class="explanation">Una camara IP de 4MP con compresion H.265 consume entre 3 y 5 Mbps de ancho de banda promedio, lo cual es significativamente menor que los 6-10 Mbps que requeriria con H.264.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>12. Que significa H.265/HEVC?</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> a) High Definition 265</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> b) High Efficiency Video Coding</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> c) High Encoder Video Compression</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> d) Hybrid Electronic Video Codec</label>
+        <div class="explanation">H.265 significa High Efficiency Video Coding (tambien conocido como HEVC - High Efficiency Video Coding), que es el sucesor de H.264 con mejor eficiencia de compresion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>13. Que estandar PoE entrega hasta 30W por puerto?</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> a) 802.3af (PoE)</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> b) 802.3bt (PoE++)</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> c) 802.3ab</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> d) 802.3at (PoE+)</label>
+        <div class="explanation">El estandar 802.3at, tambien conocido como PoE+, entrega hasta 30W de potencia por puerto, suficiente para la mayoria de camaras IP incluyendo las con IR potente y heaters.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>14. Que bitrate promedio consume una camara de 8MP con H.265?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> a) 1 - 2 Mbps</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> b) 3 - 5 Mbps</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> c) 6 - 10 Mbps</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> d) 15 - 20 Mbps</label>
+        <div class="explanation">Una camara de 8MP (4K) con compresion H.265 consume entre 6 y 10 Mbps de bitrate promedio, comparado con los 12-20 Mbps que requeriria con H.264.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>15. Cual es la principal ventaja de grabar con H.265 sobre H.264?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> a) Reduce a la mitad el almacenamiento y ancho de banda requeridos</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> b) Produce video de mayor resolucion</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> c) Requiere menos procesamiento en la camara</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> d) Es compatible con todos los dispositivos antiguos</label>
+        <div class="explanation">La principal ventaja de H.265 sobre H.264 es que ofrece la misma calidad de imagen usando aproximadamente la mitad del ancho de banda y almacenamiento, lo que permite grabar mas dias o usar menos discos duros.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>16. QueProtocolo se usa para controlar camaras PTZ en sistemas IP?</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> a) FTP</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> b) ONVIF (Profile S/T) o CGI</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> c) SMTP</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> d) DNS</label>
+        <div class="explanation">El control PTZ (Pan-Tilt-Zoom) en camaras IP se realiza a traves de ONVIF Profile S/T o mediante la API CGI propietaria de cada fabricante, que permite enviar comandos de movimiento a la camara via la red.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>17. Para que sirve una VLAN dedicada a videovigilancia?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> a) Para aumentar la velocidad de las camaras</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> b) Para reducir el costo de la red</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> c) Para separar el trafico de CCTV del trafico corporativo y mejorar seguridad</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> d) Para que las camaras funcionen sin NVR</label>
+        <div class="explanation">Una VLAN dedicada a videovigilancia separa el trafico de video del resto del trafico de la red corporativa, mejorando la seguridad (aislamiento), el rendimiento (sin competencia de ancho de banda) y la administracion de la red.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>18. Cuantos dias de grabacion se obtienen con 1TB para 4 camaras de 2MP a 4Mbps H.265?</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> a) 5 dias</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> b) 10 dias</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> c) 20 dias</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> d) Aproximadamente 13 dias</label>
+        <div class="explanation">Calculo: 4Mbps x 4 camaras = 16 Mbps = 2 MB/s. En 24 horas: 2 x 3600 x 24 = 172,800 MB = 168.75 GB/dia. Con 1TB (1000 GB): 1000 / 168.75 = ~5.9 dias. Nota: los valores exactos dependen del bitrate real y la eficiencia de compresion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>19. Que sucede si se supera la capacidad de un switch PoE?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> a) Las camaras con menor prioridad se apagan o funcionan intermitentemente</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> b) El switch se destruye</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> c) No pasa nada, la corriente se adapta automaticamente</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> d) Se reduce automaticamente la resolucion de todas las camaras</label>
+        <div class="explanation">Si se supera el budget de potencia PoE de un switch, este apaga los puertos que excedan la capacidad o reduce la entrega de potencia, causando que las camaras se reinicien o funcionen de forma intermitente. Por eso es fundamental calcular el budget PoE total antes de la instalacion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>20. Que es el sub-stream en una camara IP?</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> a) Un segundo stream de alta resolucion para grabacion</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> b) Un stream cifrado para acceso seguro</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> c) Un stream de baja resolucion para vista movil y previsualizacion</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> d) Un stream de audio exclusivamente</label>
+        <div class="explanation">El sub-stream es un flujo de video de menor resolucion (tipicamente D1 o VGA) y menor bitrate que se genera simultaneamente con el main-stream. Se utiliza para previsualizacion en la interfaz del NVR, acceso movil y visualizacion de multiples canales en pantalla dividida, reduciendo el consumo de ancho de banda.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_13/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_15/index.html">Siguiente</a>
+    </div>
+
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

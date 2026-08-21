@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 15 - Instalacion de camaras mediante PoE</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 15/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Instalacion de camaras mediante PoE</h1>
+    <p>Estudio completo de las normativas Power over Ethernet, calculo de presupuesto de potencia, seleccion de equipos PoE, buenas practicas de instalacion y solucion de problemas en sistemas de videovigilancia con alimentacion por Ethernet.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra comprender y aplicar las normativas de PoE, calcular el presupuesto de potencia para un sistema de videovigilancia, seleccionar los equipos adecuados (switches PoE, inyectores, NVR con PoE) y realizar la instalacion y troubleshooting correcto de camaras IP alimentadas por Ethernet.</p>
+      <div class="callout">
+        <b>Meta:</b> Ser capaz de disenar, instalar y mantener un sistema de videovigilancia IP con PoE, incluyendo calculo de potencia, seleccion de equipo, tendido de cableado y diagnostico de problemas comunes.
+      </div>
+    </section>
+
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>
+        45 min conceptos<br>
+        75 min practica<br>
+        20 min caso<br>
+        10 min evaluacion
+      </p>
+      <div class="callout callout-success" style="margin-top:12px">
+        <b>Prerequisito:</b> Tema 14 - Camaras IP y sistemas NVR.
+      </div>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+
+        <div id="tab-concepts" class="tab-content active">
+          <h3>1. Que es Power over Ethernet (PoE)?</h3>
+          <p>Power over Ethernet es una tecnologia estandarizada por el IEEE que permite enviar alimentacion electrica de corriente continua (DC) junto con datos de red a traves de un cable Ethernet UTP convencional (Cat5e, Cat6 o superior). Esto elimina la necesidad de instalar cables de alimentacion electrica separados para cada camara IP, simplificando enormemente la instalacion de sistemas de videovigilancia.</p>
+
+          <h4>Como funciona PoE electricamente</h4>
+          <p>El modulo PoE en el switch o inyectador inyecta corriente de 48V DC a traves de los pares de cobre del cable Ethernet. La camara IP tiene un modulo receptor PoE que extrae la corriente y la convierte a los voltajes internos necesarios (12V, 5V, 3.3V). Los datos y la energia viajan simultaneamente sin interferirse gracias a la separacion de frecuencias.</p>
+
+          <div class="callout callout-info">
+            <b>Seguridad:</b> Antes de enviar potencia, el equipo PoE (switch o inyectador) realiza una negociacion con el dispositivo conectado para verificar que es compatible con PoE. Si el dispositivo no es PoE, no se envia corriente, evitando danos al equipo.
+          </div>
+
+          <h3>2. Estandares IEEE PoE</h3>
+          <table class="info-table">
+            <thead><tr><th>Estandar</th><th>Nombre comun</th><th>Potencia max por puerto</th><th>Alcance</th><th>Uso en CCTV</th></tr></thead>
+            <tbody>
+              <tr class="highlight"><td><b>IEEE 802.3af</b></td><td>PoE</td><td>15.4W</td><td>100 m</td><td>Camaras basicas 2MP, domos pequeños</td></tr>
+              <tr class="highlight"><td><b>IEEE 802.3at</b></td><td>PoE+</td><td>30W</td><td>100 m</td><td>Camaras 4-8MP, IR potente, heaters</td></tr>
+              <tr class="highlight"><td><b>IEEE 802.3bt Tipo 3</b></td><td>PoE++</td><td>60W</td><td>100 m</td><td>Camaras PTZ, multi-sensor, iluminacion</td></tr>
+              <tr><td><b>IEEE 802.3bt Tipo 4</b></td><td>PoE++ (Ultra)</td><td>100W</td><td>100 m</td><td>Camaras especializadas, displays, masivos</td></tr>
+            </tbody>
+          </table>
+
+          <h4>Detalle de cada estandar</h4>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>802.3af - PoE basico (15.4W)</h4>
+              <p>El estandar original. Entrega 15.4W en el puerto del equipo fuente y 12.95W en el extremo de la camara (despues de perdida en cable). Suficiente para camaras IP basicas sin funciones de alto consumo.</p>
+              <ul>
+                <li>Camaras fijas 2MP con IR bajo</li>
+                <li>Deducciones por cable: 2.45W en 100m</li>
+                <li>Compatible con equipos antiguos</li>
+                <li>Menor costo de infraestructura</li>
+              </ul>
+            </div>
+            <div class="compare-card pro">
+              <h4>802.3at - PoE+ (30W)</h4>
+              <p>El estandar mas utilizado actualmente en videovigilancia. Entrega 30W en el puerto, suficiente para la mayoria de camaras IP modernas incluyendo las de alta resolucion con IR potente.</p>
+              <ul>
+                <li>Camaras 4-8MP con IR de largo alcance</li>
+                <li>Camaras con heaters para frio extremo</li>
+                <li>Deducciones por cable: 3.6W en 100m</li>
+                <li>Estandar recomendado para nuevos proyectos</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>802.3bt Tipo 3 - PoE++ (60W)</h4>
+              <p>Para dispositivos de mayor consumo. Utiliza los 4 pares del cable para transmitir potencia. Adecuado para camaras PTZ con todas las funciones activas.</p>
+              <ul>
+                <li>Camaras PTZ con zoom optico potente</li>
+                <li>Camaras multi-sensor (2-4 sensores)</li>
+                <li>Iluminadores IR externos PoE</li>
+                <li>Requiere cable Cat6 o superior</li>
+              </ul>
+            </div>
+            <div class="compare-card con">
+              <h4>802.3bt Tipo 4 - PoE++ Ultra (100W)</h4>
+              <p>El estandar de mayor potencia. Para dispositivos muy especificos. Poco comun en videovigilancia tradicional pero util para estaciones de trabajo completas o dispositivos industriales.</p>
+              <ul>
+                <li>Dispositivos industriales especiales</li>
+                <li>Estaciones con PC integrada y monitor</li>
+                <li>Requiere cable Cat6a o superior</li>
+                <li>Costo elevado de infraestructura</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>3. Switch PoE vs Inyector PoE vs NVR con PoE</h3>
+          <table class="info-table">
+            <thead><tr><th>Equipo</th><th>Descripcion</th><th>Ventaja</th><th>Desventaja</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>Switch PoE</b></td>
+                <td>Switch de red con puertos PoE integrados. Alimenta multiples camaras simultaneamente.</td>
+                <td>Soluciones centralizadas, administracion remota, gestion de potencia</td>
+                <td>Mayor costo, requiere rack o gabinete</td>
+              </tr>
+              <tr>
+                <td><b>Inyector PoE</b></td>
+                <td>Dispositivo individual que inyecta PoE a un solo cable. Se conecta entre el switch normal y la camara.</td>
+                <td>Economico, ideal para 1-2 camaras adicionales, portatil</td>
+                <td>Sin administracion, sin monitoreo, un inyector por camara</td>
+              </tr>
+              <tr>
+                <td><b>NVR con PoE</b></td>
+                <td>NVR que incluye puertos PoE integrados para conectar camaras directamente.</td>
+                <td>Solucion todo-en-uno, simple de configurar, sin switch adicional</td>
+                <td>Limitado a los puertos integrados, menos flexible</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>4. Limitacion de distancia: 100 metros</h3>
+          <p>La distancia maxima para PoE (y datos Ethernet) es de 100 metros en el estandar IEEE 802.3. Esto se debe a la atenuacion de la senal electrica y de datos en el cable de cobre. Mas alla de 100 metros, tanto los datos como la potencia se degradan significativamente.</p>
+
+          <div class="callout callout-warning">
+            <b>Importante:</b> Los 100 metros son la distancia maxima del estandar. En la practica, se recomienda no exceder los 80-90 metros para garantizar un suministro estable de potencia y datos, especialmente cuando se usan cables de menor calidad o en entornos con interferencia electrica.
+          </div>
+
+          <h3>5. Requisitos de calidad de cable para PoE</h3>
+          <table class="info-table">
+            <thead><tr><th>Caracteristica</th><th>Requisito minimo</th><th>Recomendado</th></tr></thead>
+            <tbody>
+              <tr><td>Categoria de cable</td><td>Cat5e</td><td>Cat6 o Cat6a</td></tr>
+              <tr><td>Material del conductor</td><td>Cobre (CCA no recomendado)</td><td>Cobre puro 100%</td></tr>
+              <tr><td>Calibre del conductor</td><td>24 AWG</td><td>23 AWG</td></tr>
+              <tr><td>Tipo de par</td><td>Sin apantallar (UTP)</td><td>ScTP o STP para exteriores</td></tr>
+              <tr><td>Calidad del conector RJ-45</td><td>Cat5e</td><td>Cat6 con pins de cobre</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout-danger">
+            <b>Advertencia - CCA (Copper Clad Aluminum):</b> El cable CCA tiene un conductor de aluminio recubierto de una capa delgada de cobre. Es mas barato pero NO es recomendado para PoE porque: 1) El aluminio tiene mayor resistencia electrica, generando mas calor. 2) El conector RJ-45 no hace buen contacto con el aluminio. 3) Se reduce significativamente la potencia entregada a la camara.
+          </div>
+
+          <h3>6. Calculo de presupuesto de potencia PoE</h3>
+          <p>El presupuesto de potencia es la cantidad total de vatios (W) que un switch, NVR o inyector puede entregar simultaneamente a todos los dispositivos PoE conectados.</p>
+
+          <div class="callout">
+            <b>Formula de calculo:</b><br>
+            Potencia total requerida = Suma de consumo de todas las camaras + margen de seguridad (20-30%)<br><br>
+            <b>Verificacion:</b> Potencia total requerida debe ser menor o igual al presupuesto PoE del equipo.<br><br>
+            <b>Ejemplo:</b> 8 camaras de 12W cada una = 96W. Con margen 30% = 124.8W. Se necesita un switch con budget PoE >= 125W.
+          </div>
+
+          <h3>7. PoE para diferentes tipos de camaras</h3>
+          <table class="info-table">
+            <thead><tr><th>Tipo de camara</th><th>Consumo tipico</th><th>Estandar PoE recomendado</th></tr></thead>
+            <tbody>
+              <tr><td>Camara fija interior 2MP</td><td>5 - 8W</td><td>802.3af (15.4W)</td></tr>
+              <tr><td>Camara fija exterior 4MP con IR</td><td>10 - 15W</td><td>802.3af o 802.3at</td></tr>
+              <tr><td>Camara bullet 8MP con IR largo alcance</td><td>15 - 25W</td><td>802.3at (30W)</td></tr>
+              <tr><td>Camara PTZ con zoom 30x</td><td>20 - 35W</td><td>802.3at o 802.3bt Tipo 3</td></tr>
+              <tr><td>Camara multi-sensor (2-4 sensores)</td><td>30 - 60W</td><td>802.3bt Tipo 3 (60W)</td></tr>
+              <tr><td>Camara termica con iluminacion</td><td>25 - 50W</td><td>802.3at o 802.3bt Tipo 3</td></tr>
+            </tbody>
+          </table>
+
+          <h3>8. Buenas practicas de instalacion PoE</h3>
+          <ol class="steps">
+            <li><b>Planificacion del cableado:</b> Diseñar el tendido de cables antes de la instalacion. Identificar rutas, puntos de empalme, longitudes y necesidad de proteccion mecanica (tubo, canal).</li>
+            <li><b>Calidad del cable:</b> Usar siempre cable Cat6 o superior con conductor de cobre puro (no CCA). Verificar que los conectores RJ-45 esten correctamente crimpados con pins de cobre.</li>
+            <li><b>Respetar los 100 metros:</b> Medir la longitud de cada tramo de cable. Si supera los 80 metros, considerar un punto de retransmision (switch intermedio o extensor PoE).</li>
+            <li><b>Proteccion contra picos:</b> En exteriores, instalar proteccion contra descargas electricas (SPD) en los puntos de entrada. Usar PSE (Power Sourcing Equipment) con proteccion contra sobrecorriente.</li>
+            <li><b>Etiquetado:</b> Etiquetar cada extremo del cable con el numero de canal, la camara asignada y la ubicacion. Facilita mantenimiento futuro.</li>
+            <li><b>Presupuesto de potencia:</b> Calcular el consumo total de todas las camaras y agregar un margen del 20-30%. No conectar mas dispositivos de los que el equipo PoE puede alimentar simultaneamente.</li>
+            <li><b>Ventilacion del equipo:</b> Los switches PoE generan calor al convertir la energia. Asegurar ventilacion adecuada en el rack o gabinete donde se instalen.</li>
+            <li><b>Prueba de conectividad:</b> Despues de la instalacion, verificar con un probador de cable que cada tramo cumple con los estandares Cat6 y que la longitud no excede 100 metros.</li>
+          </ol>
+
+          <h3>9. Solucion de problemas (Troubleshooting) PoE</h3>
+          <table class="info-table">
+            <thead><tr><th>Sintoma</th><th>Causa probable</th><th>Solucion</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>La camara no enciende</td>
+                <td>Cable danado, conector mal crimpado, presupuesto PoE excedido</td>
+                <td>Verificar cable con probador, revisar crimpado, verificar budget PoE del switch</td>
+              </tr>
+              <tr>
+                <td>La camara se reinicia intermitentemente</td>
+                <td>Potencia insuficiente, cable largo o de mala calidad</td>
+                <td>Reducir longitud del cable, usar Cat6 puro cobre, verificar 802.3at</td>
+              </tr>
+              <tr>
+                <td>La camara funciona pero no hay datos</td>
+                <td>Par de datos cortado o mal crimpado</td>
+                <td>Recrimgar conectores RJ-45, verificar continuidad de los 4 pares</td>
+              </tr>
+              <tr>
+                <td>Imagen con interferencia o lineas</td>
+                <td>Cable junto a cables de alta tension, cable CCA</td>
+                <td>Alejar el cable de fuentes de interferencia, reemplazar cable CCA por cobre puro</td>
+              </tr>
+              <tr>
+                <td>Switch PoE se apaga o se reinicia</td>
+                <td>Sobrecalentamiento o sobrecarga de potencia</td>
+                <td>Mejorar ventilacion, reducir dispositivos conectados, verificar presupuesto PoE</td>
+              </tr>
+              <tr>
+                <td>La camara no aparece en la red</td>
+                <td>VLAN incorrecta, DHCP agotado, conflicto de IP</td>
+                <td>Verificar configuracion de VLAN, ampliar rango DHCP, asignar IP estatica manual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Arquitectura PoE para videovigilancia</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Switch PoE Principal -->
+              <rect x="230" y="20" width="260" height="100" rx="14" fill="#1565c0" stroke="#0d1b3e" stroke-width="2"/>
+              <text x="360" y="50" text-anchor="middle" font-size="14" font-weight="900" fill="white">Switch PoE+ Managed</text>
+              <text x="360" y="70" text-anchor="middle" font-size="10" fill="#bbdefb">802.3at | Budget: 240W</text>
+              <text x="360" y="88" text-anchor="middle" font-size="9" fill="#90caf9">16 puertos PoE+ | 4 uplinks Gigabit</text>
+              <text x="360" y="105" text-anchor="middle" font-size="8" fill="#90caf9">VLAN 100: CCTV | QoS habilitado</text>
+
+              <!-- Puertos PoE representados -->
+              <g>
+                <rect x="245" y="30" width="18" height="12" rx="2" fill="#42a5f5"/>
+                <rect x="268" y="30" width="18" height="12" rx="2" fill="#42a5f5"/>
+                <rect x="291" y="30" width="18" height="12" rx="2" fill="#42a5f5"/>
+                <rect x="314" y="30" width="18" height="12" rx="2" fill="#42a5f5"/>
+                <rect x="337" y="30" width="18" height="12" rx="2" fill="#66bb6a"/>
+                <rect x="360" y="30" width="18" height="12" rx="2" fill="#66bb6a"/>
+                <rect x="383" y="30" width="18" height="12" rx="2" fill="#66bb6a"/>
+                <rect x="406" y="30" width="18" height="12" rx="2" fill="#66bb6a"/>
+              </g>
+
+              <!-- Camaras - Fila superior -->
+              <g>
+                <rect x="40" y="160" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="90" y="182" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 1 - 12W</text>
+                <text x="90" y="198" text-anchor="middle" font-size="7" fill="#607d8b">4MP + PoE+</text>
+                <line x1="140" y1="170" x2="245" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="160" y="160" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="210" y="182" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 2 - 12W</text>
+                <text x="210" y="198" text-anchor="middle" font-size="7" fill="#607d8b">4MP + PoE+</text>
+                <line x1="210" y1="160" x2="268" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="280" y="160" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="330" y="182" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 3 - 20W</text>
+                <text x="330" y="198" text-anchor="middle" font-size="7" fill="#607d8b">8MP + IR + PoE+</text>
+                <line x1="330" y1="160" x2="291" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="400" y="160" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="450" y="182" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 4 - 15W</text>
+                <text x="450" y="198" text-anchor="middle" font-size="7" fill="#607d8b">4MP Bullet + PoE+</text>
+                <line x1="450" y1="160" x2="314" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+
+              <!-- Camaras - Fila inferior -->
+              <g>
+                <rect x="40" y="240" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="90" y="262" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 5 - 12W</text>
+                <text x="90" y="278" text-anchor="middle" font-size="7" fill="#607d8b">4MP Dome + PoE+</text>
+                <line x1="140" y1="255" x2="337" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="160" y="240" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="210" y="262" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 6 - 30W</text>
+                <text x="210" y="278" text-anchor="middle" font-size="7" fill="#607d8b">PTZ 30x + PoE++</text>
+                <line x1="210" y1="240" x2="360" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="280" y="240" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="330" y="262" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 7 - 10W</text>
+                <text x="330" y="278" text-anchor="middle" font-size="7" fill="#607d8b">2MP Mini + PoE</text>
+                <line x1="330" y1="240" x2="383" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="400" y="240" width="100" height="50" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="450" y="262" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">Cam 8 - 12W</text>
+                <text x="450" y="278" text-anchor="middle" font-size="7" fill="#607d8b">4MP Exterior + PoE+</text>
+                <line x1="450" y1="240" x2="406" y2="60" stroke="#00695c" stroke-width="2"/>
+              </g>
+
+              <!-- NVR -->
+              <rect x="560" y="160" width="140" height="90" rx="12" fill="#0d1b3e" stroke="#1565c0" stroke-width="2"/>
+              <text x="630" y="190" text-anchor="middle" font-size="12" font-weight="900" fill="white">NVR 16ch</text>
+              <text x="630" y="210" text-anchor="middle" font-size="9" fill="#42a5f5">H.265+ | 8TB</text>
+              <text x="630" y="228" text-anchor="middle" font-size="8" fill="#90caf9">IP: 192.168.1.10</text>
+              <line x1="490" y1="70" x2="560" y2="195" stroke="#1565c0" stroke-width="2"/>
+
+              <!-- Monitor -->
+              <rect x="560" y="50" width="120" height="70" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <rect x="568" y="58" width="104" height="40" rx="4" fill="#bbdefb"/>
+              <text x="620" y="82" text-anchor="middle" font-size="8" font-weight="600" fill="#1565c0">Monitor 4K</text>
+              <text x="620" y="132" text-anchor="middle" font-size="7" fill="#607d8b">HDMI</text>
+              <line x1="630" y1="140" x2="630" y2="160" stroke="#1565c0" stroke-width="1.5"/>
+
+              <!-- Resumen potencia -->
+              <rect x="560" y="280" width="140" height="80" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+              <text x="630" y="302" text-anchor="middle" font-size="10" font-weight="800" fill="#ef6c00">Balance PoE</text>
+              <text x="630" y="320" text-anchor="middle" font-size="8" fill="#37474f">Total camaras: 123W</text>
+              <text x="630" y="335" text-anchor="middle" font-size="8" fill="#37474f">Budget switch: 240W</text>
+              <text x="630" y="350" text-anchor="middle" font-size="9" font-weight="700" fill="#2e7d32">Disponible: 117W</text>
+            </svg>
+          </div>
+
+          <h3>Topologias de PoE en videovigilancia</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+              <!-- Opcion A: NVR con PoE -->
+              <rect x="10" y="10" width="210" height="260" rx="12" fill="white" stroke="#1565c0" stroke-width="2"/>
+              <rect x="10" y="10" width="210" height="30" rx="12" fill="#1565c0"/>
+              <text x="115" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="white">A: NVR con PoE integrado</text>
+              <!-- NVR -->
+              <rect x="55" y="55" width="120" height="45" rx="8" fill="#0d1b3e" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="115" y="75" text-anchor="middle" font-size="9" font-weight="700" fill="white">NVR 8ch PoE</text>
+              <text x="115" y="90" text-anchor="middle" font-size="7" fill="#42a5f5">8 puertos PoE+</text>
+              <!-- Camaras -->
+              <rect x="25" y="120" width="55" height="28" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+              <text x="52" y="138" text-anchor="middle" font-size="7" font-weight="600" fill="#00695c">Cam 1-8</text>
+              <line x1="82" y1="134" x2="85" y2="100" stroke="#00695c" stroke-width="1.5"/>
+              <text x="55" y="175" font-size="7" fill="#37474f">Ventaja: simple</text>
+              <text x="55" y="190" font-size="7" fill="#37474f">Limitacion: 8 puertos</text>
+              <text x="55" y="205" font-size="7" fill="#37474f">Costo: bajo</text>
+              <text x="55" y="225" font-size="7" fill="#2e7d32" font-weight="600">Ideal: 1-8 camaras</text>
+
+              <!-- Opcion B: Switch PoE + NVR -->
+              <rect x="245" y="10" width="210" height="260" rx="12" fill="white" stroke="#00695c" stroke-width="2"/>
+              <rect x="245" y="10" width="210" height="30" rx="12" fill="#00695c"/>
+              <text x="350" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="white">B: Switch PoE + NVR</text>
+              <!-- Switch -->
+              <rect x="280" y="55" width="140" height="40" rx="8" fill="#1565c0" stroke="#0d1b3e" stroke-width="1.5"/>
+              <text x="350" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="white">Switch PoE+ 16ch</text>
+              <text x="350" y="85" text-anchor="middle" font-size="7" fill="#bbdefb">Budget: 240W</text>
+              <!-- NVR -->
+              <rect x="310" y="110" width="80" height="30" rx="6" fill="#0d1b3e" stroke="#1565c0" stroke-width="1"/>
+              <text x="350" y="128" text-anchor="middle" font-size="7" font-weight="600" fill="white">NVR (sin PoE)</text>
+              <line x1="350" y1="95" x2="350" y2="110" stroke="#1565c0" stroke-width="1.5"/>
+              <!-- Camaras -->
+              <rect x="260" y="160" width="55" height="25" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+              <text x="287" y="177" text-anchor="middle" font-size="7" font-weight="600" fill="#00695c">Cam 1-8</text>
+              <rect x="340" y="160" width="55" height="25" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+              <text x="367" y="177" text-anchor="middle" font-size="7" font-weight="600" fill="#00695c">Cam 9-16</text>
+              <line x1="287" y1="160" x2="305" y2="95" stroke="#00695c" stroke-width="1"/>
+              <line x1="367" y1="160" x2="385" y2="95" stroke="#00695c" stroke-width="1"/>
+              <text x="295" y="215" font-size="7" fill="#37474f">Ventaja: escalable</text>
+              <text x="295" y="230" font-size="7" fill="#37474f">Hasta 16+ camaras</text>
+              <text x="295" y="245" font-size="7" fill="#37474f">Costo: medio</text>
+              <text x="295" y="260" font-size="7" fill="#2e7d32" font-weight="600">Ideal: 8-24 camaras</text>
+
+              <!-- Opcion C: Inyectores -->
+              <rect x="480" y="10" width="210" height="260" rx="12" fill="white" stroke="#ef6c00" stroke-width="2"/>
+              <rect x="480" y="10" width="210" height="30" rx="12" fill="#ef6c00"/>
+              <text x="585" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="white">C: Switch + Inyectores</text>
+              <!-- Switch normal -->
+              <rect x="525" y="55" width="120" height="35" rx="6" fill="#607d8b" stroke="#37474f" stroke-width="1.5"/>
+              <text x="585" y="72" text-anchor="middle" font-size="8" font-weight="600" fill="white">Switch sin PoE</text>
+              <text x="585" y="83" text-anchor="middle" font-size="6" fill="#ccc">Gigabit</text>
+              <!-- Inyectores -->
+              <rect x="500" y="110" width="45" height="25" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="1"/>
+              <text x="522" y="126" text-anchor="middle" font-size="6" font-weight="600" fill="#ef6c00">Inyec.</text>
+              <rect x="555" y="110" width="45" height="25" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="1"/>
+              <text x="577" y="126" text-anchor="middle" font-size="6" font-weight="600" fill="#ef6c00">Inyec.</text>
+              <rect x="610" y="110" width="45" height="25" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="1"/>
+              <text x="632" y="126" text-anchor="middle" font-size="6" font-weight="600" fill="#ef6c00">Inyec.</text>
+              <line x1="545" y1="90" x2="522" y2="110" stroke="#ef6c00" stroke-width="1"/>
+              <line x1="565" y1="90" x2="577" y2="110" stroke="#ef6c00" stroke-width="1"/>
+              <line x1="585" y1="90" x2="632" y2="110" stroke="#ef6c00" stroke-width="1"/>
+              <!-- Camaras -->
+              <rect x="500" y="155" width="45" height="25" rx="4" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+              <text x="522" y="171" text-anchor="middle" font-size="6" fill="#00695c">Cam 1</text>
+              <rect x="555" y="155" width="45" height="25" rx="4" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+              <text x="577" y="171" text-anchor="middle" font-size="6" fill="#00695c">Cam 2</text>
+              <rect x="610" y="155" width="45" height="25" rx="4" fill="#e0f2f1" stroke="#00695c" stroke-width="1"/>
+              <text x="632" y="171" text-anchor="middle" font-size="6" fill="#00695c">Cam 3</text>
+              <line x1="522" y1="135" x2="522" y2="155" stroke="#00695c" stroke-width="1"/>
+              <line x1="577" y1="135" x2="577" y2="155" stroke="#00695c" stroke-width="1"/>
+              <line x1="632" y1="135" x2="632" y2="155" stroke="#00695c" stroke-width="1"/>
+              <text x="530" y="210" font-size="7" fill="#37474f">Ventaja: flexible</text>
+              <text x="530" y="225" font-size="7" fill="#37474f">Sin switch PoE</text>
+              <text x="530" y="240" font-size="7" fill="#37474f">Costo: variable</text>
+              <text x="530" y="255" font-size="7" fill="#ef6c00" font-weight="600">Ideal: 1-4 camaras</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Ejemplo 1: Calculo de PoE para edificio de oficinas</h3>
+          <div class="tip-box tip-blue">
+            <div class="tip-icon">E1</div>
+            <div>
+              <b>Proyecto:</b> Edificio de 3 pisos con 18 camaras IP distribuidas: 6 por piso. Camaras: 12 x dome 4MP (12W cada una) + 6 x bullet 8MP con IR largo alcance (22W cada una).
+              <br><br>
+              <b>Calculo:</b> (12 x 12W) + (6 x 22W) = 144W + 132W = 276W. Con margen 30%: 276 x 1.30 = 358.8W.<br>
+              <b>Solucion:</b> Se instalan 2 switches PoE+ de 24 puertos (budget 370W cada uno). Un switch por piso para pisos 1 y 2, el segundo switch para piso 3 y uplinks. Se crea una VLAN 100 para CCTV en ambos switches. Los switches se conectan via enlace troncal Gigabit al NVR y al router principal.
+            </div>
+          </div>
+
+          <h3>Ejemplo 2: Distancia maxima y soluciones</h3>
+          <div class="tip-box tip-green">
+            <div class="tip-icon">E2</div>
+            <div>
+              <b>Problema:</b> Una camara esta ubicada a 120 metros del switch PoE, excediendo los 100 metros del estandar.
+              <br><br>
+              <b>Soluciones posibles:</b>
+              <br>1) <b>Switch intermedio:</b> Instalar un switch PoE no administrable a 80 metros del switch principal. La camara se conecta al switch intermedio (20 metros restantes). Total: 80 + 20 = 100 metros maximo.
+              <br>2) <b>Extensor PoE:</b> Usar un extensor de video y datos que regenera la senal a los 100 metros.
+              <br>3) <b>Fibra optica:</b> Para distancias mayores a 200 metros, usar convertidores de cobre a fibra.
+              <br><br>
+              <b>Recomendacion:</b> La mejor solucion para 120 metros es el switch intermedio, ya que es economico y no requiere equipamiento especial.
+            </div>
+          </div>
+
+          <h3>Ejemplo 3: Comparativa de costos PoE</h3>
+          <div class="tip-box tip-orange">
+            <div class="tip-icon">E3</div>
+            <div>
+              <b>Sistema con 8 camaras IP de 4MP (12W c/u = 96W total):</b>
+              <br><br>
+              <b>Opcion A - NVR con PoE:</b> NVR 8ch PoE ($200) + 8 camaras ($640) + cables UTP ($80) = $920 total. Sin switch adicional.
+              <br><br>
+              <b>Opcion B - Switch PoE + NVR:</b> NVR 16ch sin PoE ($150) + Switch PoE 8ch ($180) + 8 camaras ($640) + cables ($80) = $1,050 total. Mas flexible, 8 puertos PoE sobran.
+              <br><br>
+              <b>Opcion C - Switch + inyectores:</b> Switch normal ($60) + 8 inyectores PoE ($25 c/u = $200) + NVR ($150) + 8 camaras ($640) + cables ($80) = $1,130 total. La mas costosa y menos elegante.
+              <br><br>
+              <b>Recomendacion:</b> Opcion A (NVR con PoE) para proyectos pequeños de 1-8 camaras. Opcion B para proyectos de 8-24 camaras.
+            </div>
+          </div>
+
+          <h3>Ejemplo 4: Troubleshooting PoE en campo</h3>
+          <div class="tip-box tip-red">
+            <div class="tip-icon">E4</div>
+            <div>
+              <b>Sintoma:</b> Camara en el canal 5 se reinicia cada 30 segundos.
+              <br><br>
+              <b>Diagnostico paso a paso:</b>
+              <br>1) Verificar el LED de estado PoE en el switch: parpadea, indica que intenta negociar.
+              <br>2) Probar la camara en otro puerto: funciona correctamente. Descartar problema con la camara.
+              <br>3) Verificar el cable con probador de red: encuentra que el par 3 no tiene continuidad (cable cortado o conector mal crimpado).
+              <br>4) Recrimgar el conector RJ-45 en ambos extremos.
+              <br>5) Verificar con probador: todos los pares OK.
+              <br>6) Reconectar: camara funciona sin reinicios.
+              <br><br>
+              <b>Causa raiz:</b> Conector RJ-45 mal crimpado que causaba perdida de datos en el par 3, impidiendo la negociacion completa de PoE.
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Practica: Instalacion de 8 camaras con switch PoE</h3>
+          <p>En esta practica, el estudiante instalara un sistema de 8 camaras IP usando un switch PoE de 16 puertos, calculando el presupuesto de potencia, verificando cableado y configurando la red.</p>
+
+          <h4>Materiales necesarios</h4>
+          <ul>
+            <li>Switch PoE+ de 16 puertos (budget minimo 190W)</li>
+            <li>8 camaras IP (4 x dome 4MP/12W + 4 x bullet 8MP/20W)</li>
+            <li>8 cables UTP Cat6 (longitudes entre 20 y 90 metros)</li>
+            <li>NVR de 16 canales (sin PoE, conectado al switch via Gigabit)</li>
+            <li>1 disco SATA de 4 TB para el NVR</li>
+            <li>Probador de cable UTP</li>
+            <li>Herramienta de crimpado RJ-45</li>
+            <li>Etiquetas para cableado</li>
+          </ul>
+
+          <h4>Calculo previo a la instalacion</h4>
+          <div class="callout callout-info">
+            <b>Presupuesto de potencia:</b><br>
+            4 x dome 12W = 48W<br>
+            4 x bullet 20W = 80W<br>
+            <b>Total: 128W</b><br>
+            Margen 30%: 128 x 1.30 = 166.4W<br>
+            Switch seleccionado: 190W budget (suficiente con 23.6W de margen)
+          </div>
+
+          <h4>Pasos de instalacion</h4>
+          <ol class="steps">
+            <li><b>Verificacion del switch PoE:</b> Encender el switch PoE y verificar que los LEDs de PoE estan activos en todos los puertos. Conectar el PC al puerto de administracion y acceder a la interfaz web del switch. Verificar el budget PoE total (190W) y el consumo actual (0W). Habilitar PoE en todos los puertos que seran usados (1-8).</li>
+            <li><b>Preparacion del cableado:</b> Medir y cortar cada cable UTP Cat6 segun las distancias planificadas. Verificar con el probador que cada tramo cumple con los estandares Cat6 (todos los pares con continuidad, sin cruces, sin cortos). Etiquetar cada extremo: "Cam 1 - Entrada" y "SW-PoE-P1".</li>
+            <li><b>Crimpado de conectores:</b> Crimpar conectores RJ-45 Cat6 en cada extremo del cable. Seguir el estandar T568B en ambos extremos. Verificar con probador que la secuencia de pines es correcta. Repetir para los 8 cables.</li>
+            <li><b>Conexion de camaras dome (pisos interiores):</b> Instalar las 4 camaras dome en los puntos designados (techos de oficinas). Conectar cada una a un puerto PoE del switch con su cable etiquetado. Verificar LED de PoE en el switch: debe encenderse solido (verde) indicando negociacion exitosa.</li>
+            <li><b>Conexion de camaras bullet (exterior):</b> Instalar las 4 camaras bullet en los puntos de exterior (entradas, estacionamiento). Usar cajas de proteccion IP66. Conectar cada una a un puerto PoE del switch. Verificar LED de PoE. Nota: las bullet de 8MP consumen 20W, verificando en la interfaz del switch que la potencia asignada es correcta.</li>
+            <li><b>Verificacion de potencia:</b> En la interfaz web del switch, ir a la seccion de PoE. Verificar el consumo total: debe ser 128W (8 camaras activas). Verificar que el presupuesto restante es 62W (190 - 128). Confirmar que no hay errores de bajo voltaje o desconexiones.</li>
+            <li><b>Configuracion de red:</b> En el switch, crear la VLAN 100 para CCTV. Asignar los puertos 1-8 a la VLAN 100 como puertos de acceso (access ports). Configurar el puerto troncal (trunk) hacia el NVR en la VLAN 100. En el NVR, configurar la IP en la VLAN 100 (192.168.100.10/24). Configurar DHCP en el switch o NVR para asignar IPs a las camaras en el rango 192.168.100.100-199.</li>
+            <li><b>Configuracion de camaras:</b> Desde el NVR o PC, detectar las 8 camaras via ONVIF. Asignar nombre descriptivo a cada una (Ej: "Entrada Principal", "Estacionamiento Norte"). Configurar resolucion, compresion H.265, bitrate y grabacion segun el proyecto.</li>
+            <li><b>Pruebas finales:</b> Verificar imagen en vivo de las 8 camaras desde el NVR. Verificar grabacion continua por 1 hora. Verificar acceso remoto desde smartphone. Medir voltaje PoE en la camara mas lejana (debe ser >= 44V DC). Documentar la instalacion con diagrama as-built.</li>
+          </ol>
+
+          <div class="callout callout-success">
+            <b>Resultado esperado:</b> 8 camaras IP funcionando via PoE en un switch de 16 puertos, con presupuesto de potencia verificado (128W de 190W disponibles), grabando en un NVR con acceso remoto habilitado. Todo el cableado etiquetado y documentado.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Planteamiento</h4>
+          <p>Un parque industrial de 5 hectareas necesita 32 camaras IP distribuidas en: 8 puntos de entrada/salida (bullet 8MP IR 100m), 12 puntos en naves industriales (dome 4MP), 8 puntos en oficinas administrativas (dome 2MP) y 4 camaras PTZ en zonas criticas. La infraestructura de red existente tiene switches normales (sin PoE) y los edificios estan separados por 150-300 metros entre si.</p>
+
+          <h4>Analisis del problema</h4>
+          <p>Los retos incluyen: distancias que exceden 100 metros entre edificios, alta demanda de potencia (PTZ necesitan 30W cada una), necesidad de red dedicada CCTV, y proteccion contra descargas electricas en exteriores.</p>
+
+          <h4>Solucion propuesta</h4>
+          <ol>
+            <li><b>Fibra optica entre edificios:</b> Dado que las distancias exceden 100 metros, se instala fibra optica monomodo entre cada edificio y la sala de telecomunicaciones central. Se usan switches con modulos SFP para la conversion. La fibra resuelve el problema de distancia y es inmune a interferencias electricas.</li>
+            <li><b>Switches PoE por edificio:</b> En cada edificio se instala un switch PoE+ de 24 puertos con budget de 370W. En la sala central, un switch de capa 3 con modulos SFP para enlazar los edificios.</li>
+            <li><b>Presupuesto de potencia total:</b> 8 bullets x 25W = 200W. 12 dome x 12W = 144W. 8 dome x 8W = 64W. 4 PTZ x 35W = 140W. <b>Total: 548W.</b> Se requieren al menos 2 switches PoE+ de 370W (total 740W) con margen de 192W.</li>
+            <li><b>Proteccion contra picos:</b> En cada punto de entrada de fibra y cableado exterior, se instalan SPD (Surge Protection Devices) de Categoria 2 para proteger contra descargas atmosfericas.</li>
+            <li><b>Almacenamiento:</b> 32 camaras a bitrate promedio 6 Mbps = 192 Mbps. Con H.265+: ~96 Mbps efectivos. NVR de 64 canales con disco de 20 TB para 30 dias de grabacion por movimiento.</li>
+            <li><b>Monitoreo central:</b> Software VMS con 4 monitores de 27 pulgadas mostrando todas las camaras. Alertas automatizadas configuradas por zona.</li>
+          </ol>
+
+          <h4>Resultado</h4>
+          <p>El parque industrial cuenta con 32 camaras IP de alta definicion, alimentadas via PoE, distribuidas en una red de fibra optica de alta velocidad. El sistema opera con presupuesto de potencia sobrante (740W disponibles vs 548W requeridos), permite expansion de 16 camaras adicionales y esta protegido contra descargas electricas y picos de voltaje. La evidencia se almacena por 30 dias con acceso remoto via VPN corporativa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h2>
+      <p>Disena la red PoE completa para un centro comercial con 40 camaras IP distribuidas en 3 niveles. Incluye: calculo detallado de presupuesto de potencia por nivel, seleccion de switches PoE con justificacion, diagrama de red con IPs y VLANs, calculo de almacenamiento para 45 dias, y plan de cableado con longitudes y protecciones. Presenta el presupuesto de equipos y materiales.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>1. Que significa PoE?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> a) Power over Ethernet</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> b) Protocol over Ethernet</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> c) Packet over Ethernet</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> d) Protection over Ethernet</label>
+        <div class="explanation">PoE significa Power over Ethernet, una tecnologia que permite enviar alimentacion electrica junto con datos a traves del cable Ethernet UTP.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>2. Cual es la distancia maxima estandar para PoE y datos Ethernet?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> a) 50 metros</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> b) 150 metros</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> c) 100 metros</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> d) 200 metros</label>
+        <div class="explanation">La distancia maxima estandar para PoE y datos Ethernet es 100 metros, tanto para la entrega de potencia como para la transmision de datos.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>3. Cuanta potencia maxima entrega el estandar 802.3af (PoE basico)?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> a) 7.5W</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> b) 15.4W</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> c) 30W</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> d) 60W</label>
+        <div class="explanation">El estandar IEEE 802.3af (PoE basico) entrega hasta 15.4W de potencia en el puerto del equipo fuente (PSE) y 12.95W en el dispositivo receptor (PD) despues de las perdidas en el cable.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>4. Que estandar PoE entrega hasta 30W por puerto?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> a) 802.3af</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> b) 802.3ab</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> c) 802.3bt Tipo 3</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> d) 802.3at (PoE+)</label>
+        <div class="explanation">El estandar IEEE 802.3at, conocido como PoE+, entrega hasta 30W de potencia por puerto, suficiente para la mayoria de camaras IP modernas incluyendo las de alta resolucion.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>5. Que tipo de cable NO se recomienda para PoE?</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> a) CCA (Copper Clad Aluminum)</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> b) UTP Cat6 con conductor de cobre puro</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> c) UTP Cat5e con conductor de cobre</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> d) ScTP Cat6a</label>
+        <div class="explanation">El cable CCA (Copper Clad Aluminum) tiene un conductor de aluminio recubierto de cobre. Es mas barato pero tiene mayor resistencia electrica, genera mas calor y el conector RJ-45 no hace buen contacto, reduciendo la potencia entregada.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>6. Cual es la categoria minima de cable recomendada para PoE?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> a) Cat5</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> b) Cat5e</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> c) Cat3</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> d) Cat4</label>
+        <div class="explanation">La categoria minima recomendada para PoE es Cat5e, que soporta velocidades de 100 Mbps y puede transportar la corriente de PoE. Sin embargo, se recomienda Cat6 o superior para nuevos proyectos.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>7. Que sucede si el consumo de las camaras excede el presupuesto PoE del switch?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> a) Las camaras funcionan a menor resolucion automaticamente</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> b) El switch entrega mas potencia sin problemas</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> c) Algunas camaras se apagan o funcionan de forma intermitente</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> d) El switch se destruye</label>
+        <div class="explanation">Si se excede el presupuesto PoE, el switch reduce o corta la entrega de potencia a los puertos que excedan la capacidad, causando que las camaras se apaguen, reinicien o funcionen de forma intermitente.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>8. Que dispositivo se usa para alimentar una camara IP con PoE cuando el switch normal no soporta PoE?</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> a) Router</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> b) Hub</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> c) Firewall</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> d) Inyector PoE</label>
+        <div class="explanation">El inyector PoE es un dispositivo que se conecta entre un switch sin PoE y la camara IP, inyectando la energia necesaria para alimentar la camara a traves del cable Ethernet.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>9. Cuantos vatios de potencia recibe una camara en el extremo de un cable de 100m con 802.3af?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> a) 15.4W</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> b) 12.95W</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> c) 10W</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> d) 8W</label>
+        <div class="explanation">Con 802.3af, la camara recibe 12.95W en el extremo de 100 metros de cable. La diferencia (15.4W - 12.95W = 2.45W) se pierde como calor en el cable debido a la resistencia electrica del conductor.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>10. Para que tipo de camara IP se recomienda el estandar 802.3at (PoE+)?</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> a) Camaras 4-8MP con IR potente o heaters</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> b) Camaras basicas 2MP sin IR</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> c) Cualquier camara, todos los estandares son iguales</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> d) Solo camaras de interior</label>
+        <div class="explanation">El estandar 802.3at (PoE+) con 30W es recomendado para camaras de mayor consumo como las de 4-8MP con IR de largo alcance o camaras con heaters para climas frios.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>11. Que diferencia hay entre un switch PoE y un NVR con PoE integrado?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> a) El switch PoE es mas barato siempre</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> b) El NVR con PoE tiene mas puertos</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> c) El NVR graba y alimenta; el switch solo alimenta y redirige datos</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> d) No hay diferencia</label>
+        <div class="explanation">Un NVR con PoE integra la funcion de grabador de video y el switch PoE en un solo equipo, simplificando la instalacion. Un switch PoE solo alimenta y redirige datos, necesitando un NVR separado para grabar.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>12. Que tipo de conductor es ideal para cable UTP utilizado en PoE?</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> a) Aluminio recubierto de cobre (CCA)</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> b) Cobre puro 100%</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> c) Fibra optica</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> d) Cobre recubierto de aluminio</label>
+        <div class="explanation">El conductor de cobre puro 100% es ideal para PoE porque tiene menor resistencia electrica, genera menos calor y proporciona mejor conductividad que el aluminio o el CCA.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>13. Que estandar PoE es necesario para camaras PTZ de alto consumo?</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> a) 802.3af</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> b) 802.3at</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> c) 802.3ab</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> d) 802.3bt Tipo 3 (60W)</label>
+        <div class="explanation">Las camaras PTZ con zoom optico potente y todas las funciones activas pueden consumir hasta 35-50W, por lo que necesitan el estandar 802.3bt Tipo 3 que entrega hasta 60W por puerto.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>14. Cual es una buena practica antes de la instalacion PoE?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> a) Conectar todas las camaras primero y luego configurar</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> b) Usar cables de cualquier categoria sin verificar</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> c) Calcular el presupuesto de potencia total y verificar con margen</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> d) No es necesario verificar el cableado</label>
+        <div class="explanation">Calcular el presupuesto de potencia total (suma de consumo de todas las camaras + 20-30% de margen) es una buena practica esencial antes de la instalacion para evitar sobrecargas del sistema PoE.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>15. Que instrumento se usa para verificar la calidad del cable UTP en campo?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> a) Probador de cable UTP (cable tester)</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> b) Multimetro digital</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> c) Osciloscopio</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> d) Analizador de espectro</label>
+        <div class="explanation">El probador de cable UTP (cable tester) verifica la continuidad de los 8 conductores, la secuencia de pines, la presencia de cortos o cruces, y mide la longitud del cable.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>16. Que causas pueden hacer que una camara PoE se reinicie intermitentemente?</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> a) La camara tiene buena calidad de imagen</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> b) Cable largo, de mala calidad o presupuesto PoE al limite</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> c) La red tiene muy poco trafico</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> d) El NVR esta apagado</label>
+        <div class="explanation">Las causas mas comunes de reinicios intermitentes en camaras PoE son: cables demasiado largos, cables CCA de mala calidad que no entregan suficiente potencia, o el switch operando al limite de su presupuesto PoE.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>17. Que es el presupuesto PoE (PoE budget) de un switch?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> a) El numero maximo de puertos del switch</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> b) La velocidad de transferencia de datos</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> c) La cantidad total de vatios que el switch puede entregar simultaneamente</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> d) La capacidad de memoria del switch</label>
+        <div class="explanation">El presupuesto PoE es la cantidad total de vatios (W) que un switch puede entregar a todos los dispositivos PoE conectados simultaneamente. Debe ser mayor que la suma de consumo de todas las camaras.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>18. Para que sirve la proteccion contra picos (SPD) en instalaciones PoE exteriores?</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> a) Para aumentar la velocidad de transmision</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> b) Para mejorar la calidad de imagen</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> c) Para reducir el consumo electrico</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> d) Para proteger contra descargas atmosfericas y picos de voltaje</label>
+        <div class="explanation">La proteccion contra picos (SPD - Surge Protection Device) protege los dispositivos PoE contra descargas atmosfericas, picos de voltaje y sobretensiones que pueden danar el switch y las camaras.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>19. Que estandar PoE entrega hasta 100W por puerto?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> a) 802.3bt Tipo 4 (PoE++ Ultra)</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> b) 802.3af</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> c) 802.3at</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> d) 802.3bt Tipo 3</label>
+        <div class="explanation">El estandar 802.3bt Tipo 4, tambien conocido como PoE++ Ultra, entrega hasta 100W de potencia por puerto, el maximo disponible en los estandares PoE actuales.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>20. Cada cuanto tiempo se recomienda revisar el estado de los puertos PoE en un switch administrable?</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> a) Cada 5 minutos</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> b) Solo cuando hay problemas</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> c) Periodicamente como parte del mantenimiento preventivo (mensual o trimestral)</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> d) No es necesario revisarlo</label>
+        <div class="explanation">La revision periodica del estado de puertos PoE (consumo por puerto, errores, voltajes) debe ser parte del mantenimiento preventivo, idealmente mensual o trimestral, para detectar problemas antes de que afecten el servicio.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_14/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_16/index.html">Siguiente</a>
+    </div>
+
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

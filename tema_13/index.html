@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tema 13 - Sistemas DVR, XVR y camaras analogicas HD</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header><div class="nav">
+    <img class="logo" src="../assets/logo_ctp.png" alt="CTP">
+    <div class="brand">CTP<span class="brand-sub">Redes y Videovigilancia</span></div>
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm" href="../index.html">Inicio</a>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="chips">
+      <span class="chip">Tema 13/19</span>
+      <span class="chip">2 h 30 min</span>
+      <span class="chip">Teorico-practico</span>
+    </div>
+    <h1>Sistemas DVR, XVR y camaras analogicas HD</h1>
+    <p>Estudio completo de los grabadores de video digital, las grabadoras universales XVR y los formatos de camaras analogicas de alta definicion que dominan el mercado de videovigilancia CCTV.</p>
+  </div></section>
+
+  <main><div class="wrap"><div class="grid">
+
+    <section class="card span-8">
+      <h2>Proposito de aprendizaje</h2>
+      <p>Al finalizar, el estudiante podra comprender, configurar y mantener sistemas de videovigilancia basados en tecnologia analogica HD, incluyendo DVR, XVR y los formatos de transmision TVI, CVI, AHD y CVBS.</p>
+      <div class="callout">
+        <b>Meta:</b> Ser capaz de seleccionar el equipo DVR/XVR adecuado segun el proyecto, instalar camaras analogicas HD con conectores BNC, configurar modos de grabacion y realizar busqueda y reproduccion de evidencia en grabadores digitales.
+      </div>
+    </section>
+
+    <aside class="card span-4">
+      <h3>Distribucion sugerida</h3>
+      <p>
+        45 min conceptos<br>
+        75 min practica<br>
+        20 min caso<br>
+        10 min evaluacion
+      </p>
+      <div class="callout callout-success" style="margin-top:12px">
+        <b>Prerequisito:</b> Tema 12 - Fundamentos de CCTV y Topologias.
+      </div>
+    </aside>
+
+    <section class="card span-12">
+      <h2>Contenido del tema</h2>
+      <div class="tabs" data-tabs="tab-container">
+        <button class="tab-btn active" data-tab="tab-concepts">Conceptos</button>
+        <button class="tab-btn" data-tab="tab-diagram">Diagrama</button>
+        <button class="tab-btn" data-tab="tab-examples">Ejemplos</button>
+        <button class="tab-btn" data-tab="tab-practice">Practica</button>
+      </div>
+      <div id="tab-container">
+
+        <div id="tab-concepts" class="tab-content active">
+          <h3>1. DVR - Digital Video Recorder</h3>
+          <p>El DVR (Grabador de Video Digital) es el equipo central de un sistema de videovigilancia analogico. Su funcion principal es recibir senales de video en formato analogico desde camaras, convertirlas a formato digital mediante un convertidor A/D (analogico-digital), comprimirlas usando codecs como H.264 o H.265 y almacenarlas en discos duros internos.</p>
+
+          <h4>Componentes internos de un DVR</h4>
+          <table class="info-table">
+            <thead><tr><th>Componente</th><th>Funcion</th></tr></thead>
+            <tbody>
+              <tr><td><b>Procesador principal (SoC)</b></td><td>Codifica y comprime el video de todas las entradas simultaneamente</td></tr>
+              <tr><td><b>Puertos BNC de entrada</b></td><td>Receptores de senal analogica de cada camara conectada</td></tr>
+              <tr><td><b>Convertidor A/D</b></td><td>Transforma la senal analogica a datos digitales para procesamiento</td></tr>
+              <tr><td><b>Disco duro (SATA)</b></td><td>Almacena las grabaciones; capacidad tipica de 1 a 10 TB</td></tr>
+              <tr><td><b>Memoria RAM</b></td><td>Buffer para el procesamiento en tiempo real del video</td></tr>
+              <tr><td><b>Salida VGA / HDMI</b></td><td>Permite conectar un monitor para visualizar los canales</td></tr>
+              <tr><td><b>Puerto de red (RJ-45)</b></td><td>Conexion a la red para acceso remoto via navegador o app</td></tr>
+              <tr><td><b>Puertos USB</b></td><td>Backup de evidencia en dispositivos externos</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2. XVR - eXtended Video Recorder</h3>
+          <p>El XVR es la evolucion del DVR tradicional. La "X" representa la compatibilidad extendida con multiples formatos de senal analogica. Un XVR puede recibir y procesar simultaneamente senales de diferentes tecnologias, eliminando la necesidad de reemplazar todo el sistema al migrar entre formatos.</p>
+
+          <div class="callout callout-info">
+            <b>Compatibilidad XVR:</b> Un XVR moderno acepta senales TVI, CVI, AHD y CVBS (analogico tradicional) en cada uno de sus canales, de forma automatica o configurable.
+          </div>
+
+          <h4>Tabla comparativa: DVR vs XVR</h4>
+          <table class="info-table">
+            <thead><tr><th>Caracteristica</th><th>DVR clasico</th><th>XVR moderno</th></tr></thead>
+            <tbody>
+              <tr><td>Formatos soportados</td><td>Uno solo (ej. solo AHD)</td><td>TVI + CVI + AHD + CVBS</td></tr>
+              <tr><td>Flexibilidad de instalacion</td><td>Limitada al formato</td><td>Alta, multi-formato</td></tr>
+              <tr><td>Migracion de sistema</td><td>Requiere cambio completo</td><td>Compatible con camaras existentes</td></tr>
+              <tr><td>Resolucion maxima</td><td>Depende del modelo</td><td>Hasta 8MP (4K)</td></tr>
+              <tr><td>Costo relativo</td><td>Menor</td><td>Ligeramente mayor</td></tr>
+              <tr><td>Disponibilidad actual</td><td>En desuso</td><td>Estandar del mercado</td></tr>
+            </tbody>
+          </table>
+
+          <h3>3. Formatos de camaras analogicas HD</h3>
+          <p>Los formatos analogicos HD permiten transmitir video de alta definicion por cable coaxial convencional, preservando la infraestructura existente de sistemas CCTV antiguos.</p>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>TVI (Transport Video Interface)</h4>
+              <p>Desarrollado por Hikvision. Transmite senal digital sobre coaxial con separacion de frecuencias para video, datos y audio. Soporta hasta 8MP. Es el formato con mayor presencia en el mercado global.</p>
+              <ul>
+                <li>Distancia maxima: 500 m (cable RG59)</li>
+                <li>Resolucion: hasta 8MP (4K)</li>
+                <li>Control de camara: UTC (Up the Coax)</li>
+                <li>Compatibilidad: DVR TVI y XVR</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>CVI (Composite Video Interface)</h4>
+              <p>Desarrollado por Dahua. Utiliza modulacion de frecuencia para transmitir video de alta definicion. Posee buena inmunidad al ruido y transmision estable a largas distancias.</p>
+              <ul>
+                <li>Distancia maxima: 500 m (coaxial)</li>
+                <li>Resolucion: hasta 8MP (4K)</li>
+                <li>Control de camara: CVI (parecido a UTC)</li>
+                <li>Compatibilidad: DVR CVI y XVR</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>AHD (Analog High Definition)</h4>
+              <p>Tecnologia abierta de Nextchip. No pertenece a un fabricante especifico, lo que lo hace muy versatil y con amplia disponibilidad de dispositivos de multiples marcas.</p>
+              <ul>
+                <li>Distancia maxima: 500 m (coaxial)</li>
+                <li>Resolucion: hasta 8MP (4K)</li>
+                <li>Control de camara: OSD via coaxial</li>
+                <li>Compatibilidad: DVR AHD y XVR</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>CVBS (Analogico tradicional)</h4>
+              <p>Senal analogica clasica (480i/576i). Es el formato original de CCTV. Los XVR lo soportan para retrocompatibilidad con equipos antiguos. Calidad limitada a definicion estandar.</p>
+              <ul>
+                <li>Distancia maxima: 300 m (coaxial)</li>
+                <li>Resolucion: 480i / 576i (D1)</li>
+                <li>Control de camara: Sin control</li>
+                <li>Compatibilidad: Todos los DVR y XVR</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>4. Resoluciones en sistemas analogicos HD</h3>
+          <table class="info-table">
+            <thead><tr><th>Resolucion</th><th>Pixeles</th><th>Nombre comun</th><th>Formatos compatibles</th></tr></thead>
+            <tbody>
+              <tr><td>1920 x 1080</td><td>2 MP</td><td>Full HD 1080p</td><td>TVI, CVI, AHD</td></tr>
+              <tr><td>2304 x 1296</td><td>3 MP</td><td>3 Megapixeles</td><td>TVI, CVI, AHD</td></tr>
+              <tr><td>2560 x 1440</td><td>4 MP</td><td>4 Megapixeles</td><td>TVI, CVI, AHD</td></tr>
+              <tr><td>2592 x 1944</td><td>5 MP</td><td>5 Megapixeles</td><td>TVI, CVI, AHD</td></tr>
+              <tr><td>3840 x 2160</td><td>8 MP</td><td>4K Ultra HD</td><td>TVI, CVI, AHD</td></tr>
+            </tbody>
+          </table>
+
+          <h3>5. Conectores BNC y cable coaxial</h3>
+          <p>El conector BNC (Bayonet Neill-Concelman) es el estandar de conexion en sistemas analogicos. Se conecta mediante un movimiento de media vuelta (bayoneta) que garantiza unaunion segura. El cable coaxial RG59 es el mas utilizado en CCTV con una impedancia de 75 ohmios.</p>
+
+          <div class="callout callout-warning">
+            <b>Tipos de instalacion BNC:</b>
+            - Directo (crimpado): mas profesional, requiere herramienta de crimpado.<br>
+            - Twin-lead (facil): se enrosca sin herramientas pero menos confiable a largo plazo.<br>
+            - Soldado: la conexion mas estable, requiere soldador y esta para external.
+          </div>
+
+          <h3>6. Audio en sistemas analogicos</h3>
+          <p>Los sistemas DVR/XVR modernos admiten entrada de audio de dos formas principales:</p>
+          <ul>
+            <li><b>Audio sobre coaxial (TVI/CVI):</b> La senal de audio se transmite por el mismo cable coaxial que el video, sin necesidad de cables adicionales.</li>
+            <li><b>Entrada de audio RCA dedicada:</b> Canales de audio independientes con conectores RCA en el panel trasero del DVR.</li>
+            <li><b>Audio integrado en camara:</b> Algunas camaras analogicas HD incluyen microfono incorporado que envia audio por el coaxial.</li>
+          </ul>
+
+          <h3>7. Canales DVR: 4, 8, 16, 32 y 64</h3>
+          <p>Los canales representan la cantidad de camaras que el DVR puede grabar simultaneamente. La seleccion depende del numero de puntos de vigilancia del proyecto.</p>
+
+          <table class="info-table">
+            <thead><tr><th>Canales</th><th>Uso tipico</th><th>Puertos BNC</th><th>Capacidad sugerida (TB)</th></tr></thead>
+            <tbody>
+              <tr><td>4 canales</td><td>Tiendas pequenas, casas</td><td>4</td><td>1 - 2 TB</td></tr>
+              <tr><td>8 canales</td><td>Oficinas, locales medianos</td><td>8</td><td>2 - 4 TB</td></tr>
+              <tr><td>16 canales</td><td>Edificios, comercios</td><td>16</td><td>4 - 8 TB</td></tr>
+              <tr><td>32 canales</td><td>Industrias, centros comerciales</td><td>32</td><td>6 - 10 TB</td></tr>
+              <tr><td>64 canales</td><td>Grandes complejos, ciudades</td><td>64</td><td>8 - 16 TB</td></tr>
+            </tbody>
+          </table>
+
+          <h3>8. Modos de grabacion</h3>
+          <div class="compare-grid">
+            <div class="compare-card pro">
+              <h4>Grabacion continua</h4>
+              <p>El DVR graba las 24 horas del dia, los 7 dias de la semana. Garantiza que no se pierda ningun evento pero consume mayor espacio en disco. Ideal para entornos de alta seguridad.</p>
+            </div>
+            <div class="compare-card">
+              <h4>Grabacion por deteccion de movimiento</h4>
+              <p>El DVR graba unicamente cuando detecta movimiento en la zona configurada. Optimiza el espacio de almacenamiento y facilita la busqueda de eventos. Requiere calibracion de sensibilidad.</p>
+            </div>
+            <div class="compare-card con">
+              <h4>Grabacion por horario (schedule)</h4>
+              <p>Se programa una agenda de grabacion por franjas horarias y dias de la semana. Permite configurar diferentes modos (continuo, movimiento o desactivado) segun el horario.</p>
+            </div>
+          </div>
+
+          <h3>9. Reproduccion y busqueda en DVR</h3>
+          <p>Los DVR ofrecen multiples metodos para localizar y reproducir grabaciones:</p>
+          <ul>
+            <li><b>Busqueda por fecha y hora:</b> Seleccionar el canal, la fecha y la hora de inicio/fin.</li>
+            <li><b>Busqueda por eventos:</b> Filtrar grabaciones donde el DVR detecto movimiento en un canal especifico.</li>
+            <li><b>Línea de tiempo visual:</b> Barra grafica que muestra los periodos de grabacion por color (continuo, movimiento, alarmas).</li>
+            <li><b>Busqueda por imagen:</b> Tomar una captura y buscar momentos similares en la grabacion.</li>
+            <li><b>Exportacion:</b> Copiar segmentos a USB en formato AVI o proprietary para evidencia legal.</li>
+          </ul>
+        </div>
+
+        <div id="tab-diagram" class="tab-content">
+          <h3>Arquitectura de un sistema DVR analogico HD</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
+              <!-- Camaras analogicas -->
+              <g>
+                <rect x="20" y="30" width="120" height="60" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="80" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#00695c">Camara 1</text>
+                <text x="80" y="72" text-anchor="middle" font-size="9" fill="#607d8b">TVI 1080p</text>
+              </g>
+              <g>
+                <rect x="20" y="110" width="120" height="60" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="80" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#00695c">Camara 2</text>
+                <text x="80" y="152" text-anchor="middle" font-size="9" fill="#607d8b">CVI 4MP</text>
+              </g>
+              <g>
+                <rect x="20" y="190" width="120" height="60" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="80" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#00695c">Camara 3</text>
+                <text x="80" y="232" text-anchor="middle" font-size="9" fill="#607d8b">AHD 5MP</text>
+              </g>
+              <g>
+                <rect x="20" y="270" width="120" height="60" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+                <text x="80" y="295" text-anchor="middle" font-size="11" font-weight="700" fill="#00695c">Camara 4</text>
+                <text x="80" y="312" text-anchor="middle" font-size="9" fill="#607d8b">CVBS</text>
+              </g>
+
+              <!-- Lineas coaxial -->
+              <line x1="140" y1="60" x2="260" y2="130" stroke="#1565c0" stroke-width="3" stroke-dasharray="8,4"/>
+              <line x1="140" y1="140" x2="260" y2="150" stroke="#1565c0" stroke-width="3" stroke-dasharray="8,4"/>
+              <line x1="140" y1="220" x2="260" y2="170" stroke="#1565c0" stroke-width="3" stroke-dasharray="8,4"/>
+              <line x1="140" y1="300" x2="260" y2="190" stroke="#1565c0" stroke-width="3" stroke-dasharray="8,4"/>
+
+              <!-- Etiquetas coaxial -->
+              <text x="185" y="92" font-size="8" fill="#1565c0" font-weight="600">BNC</text>
+              <text x="185" y="142" font-size="8" fill="#1565c0" font-weight="600">BNC</text>
+              <text x="185" y="190" font-size="8" fill="#1565c0" font-weight="600">BNC</text>
+              <text x="185" y="240" font-size="8" fill="#1565c0" font-weight="600">BNC</text>
+
+              <!-- DVR/XVR -->
+              <rect x="260" y="100" width="200" height="120" rx="14" fill="#1565c0" stroke="#0d1b3e" stroke-width="2"/>
+              <text x="360" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="white">XVR 8ch</text>
+              <text x="360" y="162" text-anchor="middle" font-size="10" fill="#bbdefb">TVI + CVI + AHD + CVBS</text>
+              <text x="360" y="182" text-anchor="middle" font-size="9" fill="#90caf9">SoC | RAM | HDD</text>
+              <text x="360" y="198" text-anchor="middle" font-size="9" fill="#90caf9">4K | H.265+</text>
+
+              <!-- Disco duro -->
+              <rect x="300" y="240" width="120" height="40" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+              <text x="360" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#1565c0">HDD SATA</text>
+              <text x="360" y="272" text-anchor="middle" font-size="8" fill="#607d8b">4 TB - Grabacion</text>
+              <line x1="360" y1="220" x2="360" y2="240" stroke="#1565c0" stroke-width="2"/>
+
+              <!-- Monitor -->
+              <rect x="520" y="50" width="140" height="90" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <rect x="530" y="60" width="120" height="55" rx="4" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+              <text x="590" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#1565c0">Monitor</text>
+              <text x="590" y="128" text-anchor="middle" font-size="8" fill="#607d8b">HDMI / VGA</text>
+              <line x1="460" y1="130" x2="520" y2="90" stroke="#1565c0" stroke-width="2"/>
+
+              <!-- Red -->
+              <rect x="520" y="170" width="140" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="590" y="195" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d32">Red / Router</text>
+              <text x="590" y="212" text-anchor="middle" font-size="9" fill="#607d8b">Acceso remoto</text>
+              <line x1="460" y1="160" x2="520" y2="190" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6,3"/>
+
+              <!-- PC/Movil -->
+              <rect x="520" y="270" width="140" height="50" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+              <text x="590" y="295" text-anchor="middle" font-size="10" font-weight="700" fill="#6a1b9a">PC / Movil</text>
+              <text x="590" y="308" text-anchor="middle" font-size="8" fill="#607d8b">App / Navegador</text>
+              <line x1="590" y1="230" x2="590" y2="270" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+              <!-- USB Backup -->
+              <rect x="270" y="310" width="80" height="35" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+              <text x="310" y="330" text-anchor="middle" font-size="9" font-weight="600" fill="#ef6c00">USB Backup</text>
+              <line x1="320" y1="300" x2="310" y2="310" stroke="#ef6c00" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <h3>Formatos de senal analogica HD</h3>
+          <div class="diagram-box">
+            <svg class="svg-diagram" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+              <!-- TVI -->
+              <rect x="20" y="20" width="150" height="100" rx="12" fill="white" stroke="#1565c0" stroke-width="2"/>
+              <rect x="20" y="20" width="150" height="30" rx="12" fill="#1565c0"/>
+              <text x="95" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="white">TVI</text>
+              <text x="95" y="65" text-anchor="middle" font-size="9" fill="#37474f">Hikvision</text>
+              <text x="95" y="80" text-anchor="middle" font-size="9" fill="#607d8b">Hasta 8MP</text>
+              <text x="95" y="95" text-anchor="middle" font-size="9" fill="#607d8b">500 m coaxial</text>
+              <text x="95" y="110" text-anchor="middle" font-size="8" fill="#1565c0">UTC + Audio</text>
+
+              <!-- CVI -->
+              <rect x="190" y="20" width="150" height="100" rx="12" fill="white" stroke="#00695c" stroke-width="2"/>
+              <rect x="190" y="20" width="150" height="30" rx="12" fill="#00695c"/>
+              <text x="265" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="white">CVI</text>
+              <text x="265" y="65" text-anchor="middle" font-size="9" fill="#37474f">Dahua</text>
+              <text x="265" y="80" text-anchor="middle" font-size="9" fill="#607d8b">Hasta 8MP</text>
+              <text x="265" y="95" text-anchor="middle" font-size="9" fill="#607d8b">500 m coaxial</text>
+              <text x="265" y="110" text-anchor="middle" font-size="8" fill="#00695c">CVI + Audio</text>
+
+              <!-- AHD -->
+              <rect x="360" y="20" width="150" height="100" rx="12" fill="white" stroke="#6a1b9a" stroke-width="2"/>
+              <rect x="360" y="20" width="150" height="30" rx="12" fill="#6a1b9a"/>
+              <text x="435" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="white">AHD</text>
+              <text x="435" y="65" text-anchor="middle" font-size="9" fill="#37474f">Nextchip (abierto)</text>
+              <text x="435" y="80" text-anchor="middle" font-size="9" fill="#607d8b">Hasta 8MP</text>
+              <text x="435" y="95" text-anchor="middle" font-size="9" fill="#607d8b">500 m coaxial</text>
+              <text x="435" y="110" text-anchor="middle" font-size="8" fill="#6a1b9a">OSD via coaxial</text>
+
+              <!-- CVBS -->
+              <rect x="530" y="20" width="150" height="100" rx="12" fill="white" stroke="#ef6c00" stroke-width="2"/>
+              <rect x="530" y="20" width="150" height="30" rx="12" fill="#ef6c00"/>
+              <text x="605" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="white">CVBS</text>
+              <text x="605" y="65" text-anchor="middle" font-size="9" fill="#37474f">Analogico clasico</text>
+              <text x="605" y="80" text-anchor="middle" font-size="9" fill="#607d8b">D1 (480i)</text>
+              <text x="605" y="95" text-anchor="middle" font-size="9" fill="#607d8b">300 m coaxial</text>
+              <text x="605" y="110" text-anchor="middle" font-size="8" fill="#ef6c00">Sin control</text>
+
+              <!-- Cable coaxial central -->
+              <rect x="20" y="150" width="660" height="70" rx="12" fill="#f5f5f5" stroke="#607d8b" stroke-width="1.5"/>
+              <text x="350" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#1a2332">Cable Coaxial RG59 (75 ohmios)</text>
+              <text x="350" y="188" text-anchor="middle" font-size="10" fill="#37474f">Conductor central | Aislante | Malla de cobre | Cubierta</text>
+              <text x="350" y="208" text-anchor="middle" font-size="9" fill="#607d8b">Conector BNC - Transmision de video, datos (UTC/OSD) y audio segun formato</text>
+
+              <!-- Flechas -->
+              <line x1="95" y1="120" x2="95" y2="150" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+              <line x1="265" y1="120" x2="265" y2="150" stroke="#00695c" stroke-width="2" marker-end="url(#arrow-teal)"/>
+              <line x1="435" y1="120" x2="435" y2="150" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrow-purple)"/>
+              <line x1="605" y1="120" x2="605" y2="150" stroke="#ef6c00" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+              <defs>
+                <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1565c0"/></marker>
+                <marker id="arrow-teal" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#00695c"/></marker>
+                <marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6a1b9a"/></marker>
+                <marker id="arrow-orange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#ef6c00"/></marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-examples" class="tab-content">
+          <h3>Ejemplo 1: Seleccion de DVR para un proyecto</h3>
+          <div class="tip-box tip-blue">
+            <div class="tip-icon">E1</div>
+            <div>
+              <b>Escenario:</b> Una tienda de ropa necesita 6 camaras: 4 en el local (interior) y 2 en la entrada (exterior). Se requiere resolucion minima de 4MP y grabacion continua por 30 dias con retention minima.
+              <br><br>
+              <b>Solucion:</b> Se selecciona un XVR de 8 canales con soporte TVI/CVI/AHD, resolucion hasta 5MP por canal. Se instalan 6 camaras AHD de 4MP. Con un disco de 4 TB y compresion H.265+, el sistema graba en promedio a 15 fps con calidad media. Espacio estimado: 4MP@15fps = ~8 Mbps = ~40 GB/dia/canal. 6 canales = 240 GB/dia. Con 4 TB = ~16 dias en continua. Se ajusta a grabacion por movimiento en horario laboral y continua en nocturno para lograr 30+ dias.
+            </div>
+          </div>
+
+          <h3>Ejemplo 2: Migracion de CVBS a HD</h3>
+          <div class="tip-box tip-green">
+            <div class="tip-icon">E2</div>
+            <div>
+              <b>Situacion:</b> Un estacionamiento tiene 16 camaras CVBS antiguas con cables coaxial existentes. El cliente quiere mejorar la calidad sin recablear.
+              <br><br>
+              <b>Solucion:</b> Se reemplaza el DVR clasico por un XVR de 16 canales compatible con TVI/CVI/AHD/CVBS. Las camaras se reemplazan gradualmente por camaras AHD de 2MP en los puntos criticos (entradas, cajas) y se mantienen las CVBS en areas secundarias. El XVR maneja ambos formatos simultaneamente, permitiendo una transicion sin interrupciones del servicio.
+            </div>
+          </div>
+
+          <h3>Ejemplo 3: Calculo de espacio en disco</h3>
+          <div class="tip-box tip-orange">
+            <div class="tip-icon">E3</div>
+            <div>
+              <b>Datos:</b> 8 camaras AHD de 5MP, 15 fps, compresion H.265, grabacion por movimiento (promedio 30% de actividad).
+              <br><br>
+              <b>Calculo:</b> Sin compresion eficiente, 5MP@15fps = ~12 Mbps por camara. Con H.265 se reduce a ~6 Mbps. 8 camaras = 48 Mbps. Tasa de grabacion: 48 Mbps = 6 MB/s = 21.6 GB/hora. En movimiento al 30%: 21.6 x 0.30 = 6.48 GB/hora. Al dia: 6.48 x 24 = 155.5 GB. Un disco de 4 TB alberga aproximadamente 25 dias de grabacion. Para 30 dias se recomienda un disco de 6 TB.
+            </div>
+          </div>
+
+          <h3>Ejemplo 4: Conectores BNC - tipologias</h3>
+          <div class="tip-box tip-red">
+            <div class="tip-icon">E4</div>
+            <div>
+              <b>Tipos de conector BNC para CCTV:</b>
+              <br><br>
+              <b>BNC directo (crimpado):</b> Reemplaza el conector original del cable con un conector BNC de compresion. Se usa una herramienta de crimpado especial. Es la conexion mas profesional y confiable. Adecuado para instalaciones permanentes.
+              <br><br>
+              <b>BNC twin-lead (enroscable):</b> Se enrosca sobre el cable coaxial sin necesidad de herramientas. Rapido de instalar pero propenso a mal Contacto con el tiempo. Adecuado para pruebas o instalaciones temporales.
+              <br><br>
+              <b>BNC soldado:</b> Se suelda al conductor central y a la malla. La conexion mas estable pero requiere soldador y habilidad. Recomendado para entornos industriales con vibracion o interferencia.
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-practice" class="tab-content">
+          <h3>Practica: Configuracion de XVR de 8 canales con 4 camaras</h3>
+          <p>En esta practica, el estudiante configurara un sistema completo de videovigilancia analogica HD usando un XVR de 8 canales y 4 camaras de diferentes formatos.</p>
+
+          <h4>Materiales necesarios</h4>
+          <ul>
+            <li>XVR de 8 canales (compatibilidad TVI/CVI/AHD/CVBS)</li>
+            <li>4 camaras analogicas HD (1 TVI 4MP, 1 CVI 4MP, 1 AHD 5MP, 1 CVBS)</li>
+            <li>8 cables coaxiales RG59 con conectores BNC instalados</li>
+            <li>1 disco duro SATA de 2 TB o superior</li>
+            <li>1 monitor con entrada HDMI o VGA</li>
+            <li>1 raton USB para navegacion en el menu</li>
+            <li>1 cable de red RJ-45 (para acceso remoto)</li>
+          </ul>
+
+          <h4>Pasos de instalacion</h4>
+          <ol class="steps">
+            <li><b>Preparacion del XVR:</b> Instalar el disco duro SATA en el compartimento interno del XVR. Conectar el cable de datos SATA y el cable de alimentacion del disco al主板 del XVR. Cerrar la tapa y conectar la alimentacion principal.</li>
+            <li><b>Conexion de camaras:</b> Conectar cada camara a un canal BNC del XVR usando cables coaxiales RG59. Canal 1: Camara TVI, Canal 2: Camara CVI, Canal 3: Camara AHD, Canal 4: Camara CVBS. Verificar que cada conector BNC este bien fijo (media vuelta de bayoneta).</li>
+            <li><b>Conexion de monitor y raton:</b> Conectar el monitor via HDMI al puerto HDMI del XVR. Conectar el raton USB a un puerto USB frontal o trasero. Encender el XVR y esperar a que inicie el sistema operativo.</li>
+            <li><b>Configuracion inicial:</b> Al iniciar por primera vez, el asistente de configuracion guidara el proceso: establecer contrasena de administrador, seleccionar idioma (Espanol), configurar fecha y hora, y seleccionar la resolucion de salida del monitor (recomendado: 1920x1080).</li>
+            <li><b>Verificacion de canales:</b> Navegar al menu de vista en vivo. Verificar que las 4 camaras muestren imagen. El XVR detectara automaticamente el formato de cada canal (TVI, CVI, AHD, CVBS). Ajustar los parametros de imagen (brillo, contraste, saturacion) de cada canal segun sea necesario.</li>
+            <li><b>Configuracion de grabacion:</b> Ir a Menu > Grabacion > Configuracion. Establecer: Resolucion por canal (recomendado: 1080p para TVI/CVI, 5MP para AHD, D1 para CVBS). Cuadros por segundo: 15 fps para canales HD, 25 fps para CVBS. Compresion: H.265+ para canales HD, H.264 para CVBS. Modo de grabacion: Continua en canales 1-3, por movimiento en canal 4.</li>
+            <li><b>Configuracion de red:</b> Conectar el cable RJ-45 al puerto de red del XVR. Acceder a Menu > Red > Configuracion TCP/IP. Establecer IP estatica (ej: 192.168.1.100), mascara (255.255.255.0) y gateway (192.168.1.1). Verificar conectividad con ping desde un PC en la misma red.</li>
+            <li><b>Prueba de acceso remoto:</b> Desde un PC en la misma red, abrir un navegador y acceder a la IP del XVR (http://192.168.1.100). Descargar e instalar el plugin si es necesario. Verificar que las 4 camaras se visualizan en tiempo real. Probar la reproduccion de grabaciones recientes.</li>
+          </ol>
+
+          <div class="callout callout-success">
+            <b>Resultado esperado:</b> Un sistema de videovigilancia completamente funcional con 4 camaras de diferentes formatos analogicos grabando simultaneamente en un XVR de 8 canales, accesible via red local y con reproduccion de evidencia configurada.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="case-box">
+        <div class="case-header">Caso Practico Resuelto</div>
+        <div class="case-body">
+          <h4>Planteamiento</h4>
+          <p>Un banco menor con 3 sucursales necesita modernizar su sistema de CCTV. Actualmente cuenta con 12 camaras CVBS en cada sucursal (36 total) distribuidas en DVR de 16 canales. El cliente solicita mejorar la resolucion de las camaras en areas criticas (cajas, entradas, cajeros automaticos) sin reemplazar toda la infraestructura de cableado coaxial existente.</p>
+
+          <h4>Analisis del problema</h4>
+          <p>El cableado coaxial RG59 existente es compatible con formatos HD (TVI/CVI/AHD) hasta 500 metros. No es necesario recablear. El reto esta en seleccionar el equipo correcto y planificar la migracion gradual.</p>
+
+          <h4>Solucion propuesta</h4>
+          <ol>
+            <li><b>Reemplazo de DVR por XVR:</b> Se instala un XVR de 16 canales por sucursal (total 3 unidades). Cada XVR soporta TVI/CVI/AHD/CVBS, permitiendo operar camaras antiguas y nuevas simultaneamente.</li>
+            <li><b>Migracion gradual de camaras:</b> En la primera fase, se reemplazan 4 camaras criticas por AHD de 5MP (entradas, cajas). En la segunda fase (3 meses), se reemplazan las 4 camaras de cajeros automaticos por TVI de 8MP con vision nocturna mejorada. Las 4 camaras restantes se mantienen en CVBS.</li>
+            <li><b>Almacenamiento:</b> Se instalan discos de 6 TB en cada XVR. Con compresion H.265+ y grabacion por movimiento en CVBS, se garantiza 30+ dias de retencion.</li>
+            <li><b>Acceso remoto:</b> Se configura red interna del banco con IP estatica para cada XVR. Se instala software de Video Management System (VMS) centralizado para monitoreo desde la oficina central.</li>
+          </ol>
+
+          <h4>Resultado</h4>
+          <p>Las 3 sucursales operan con sistema moderno de alta definicion sin recablear. El costo de migracion se redujo en un 60% al aprovechar el cableado existente. La calidad de imagen paso de 480i (CVBS) a 5MP/8MP en areas criticas, mejorando significativamente la capacidad de identificacion de personas y eventos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <h2>Reto del estudiante</h4>
+      <p>Investiga y compara precios de al menos 3 marcas de XVR de 8 canales (ej: Hikvision, Dahua, Uniview). Elabora una tabla comparativa incluyendo: soporte de formatos (TVI/CVI/AHD/CVBS), resolucion maxima por canal, numero de discos duros soportados, puertos de red, capacidad de audio, y precio aproximado. Presenta una recomendacion justificada para un proyecto de videovigilancia de una farmacia con 6 camaras.</p>
+    </section>
+
+    <section class="card span-12 quiz-section" id="quiz">
+      <h2>Cuestionario de aprendizaje (20 preguntas)</h2>
+      <p>Selecciona una alternativa por pregunta y presiona <b>Calificar</b>.</p>
+      <div class="progress-bar"><span></span></div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>1. Que significa la sigla DVR en sistemas de videovigilancia?</strong>
+        <label class="opt"><input type="radio" name="q1" value="a"> a) Digital Video Receiver</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> b) Digital Video Recorder</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> c) Data Video Router</label>
+        <label class="opt"><input type="radio" name="q1" value="d"> d) Direct Video Recorder</label>
+        <div class="explanation">DVR significa Digital Video Recorder (Grabador de Video Digital). Es el equipo central que recibe senales analogicas, las convierte a digital y las almacena en disco duro.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>2. Cual es la principal ventaja de un XVR sobre un DVR clasico?</strong>
+        <label class="opt"><input type="radio" name="q2" value="a"> a) Es mas pequeno fisicamente</label>
+        <label class="opt"><input type="radio" name="q2" value="b"> b) Tiene menor precio</label>
+        <label class="opt"><input type="radio" name="q2" value="c"> c) Compatibilidad con multiples formatos analogicos HD</label>
+        <label class="opt"><input type="radio" name="q2" value="d"> d) No requiere disco duro</label>
+        <div class="explanation">El XVR (eXtended Video Recorder) puede recibir y procesar simultaneamente senales TVI, CVI, AHD y CVBS en cada canal, ofreciendo compatibilidad multi-formato que el DVR clasico no tiene.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>3. Que formatos son compatibles con un XVR moderno?</strong>
+        <label class="opt"><input type="radio" name="q3" value="a"> a) TVI, CVI, AHD y CVBS</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> b) Solo TVI y CVI</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> c) Solo AHD y CVBS</label>
+        <label class="opt"><input type="radio" name="q3" value="d"> d) Unicamente CVBS</label>
+        <div class="explanation">Un XVR moderno es compatible con los cuatro formatos principales de senal analogica HD: TVI (Hikvision), CVI (Dahua), AHD (Nextchip) y CVBS (analogico clasico).</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>4. Que empresa desarrollo el formato TVI?</strong>
+        <label class="opt"><input type="radio" name="q4" value="a"> a) Dahua</label>
+        <label class="opt"><input type="radio" name="q4" value="b"> b) Nextchip</label>
+        <label class="opt"><input type="radio" name="q4" value="c"> c) Axis</label>
+        <label class="opt"><input type="radio" name="q4" value="d"> d) Hikvision</label>
+        <div class="explanation">TVI (Transport Video Interface) fue desarrollado por Hikvision y es actualmente el formato con mayor presencia en el mercado global de videovigilancia analogica HD.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>5. Que tecnologia es el formato AHD y quien la develop?</strong>
+        <label class="opt"><input type="radio" name="q5" value="a"> a) Propietaria, desarrollada por Hikvision</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> b) Abierta, desarrollada por Nextchip</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> c) Abierta, desarrollada por Dahua</label>
+        <label class="opt"><input type="radio" name="q5" value="d"> d) Propietaria, desarrollada por Samsung</label>
+        <div class="explanation">AHD (Analog High Definition) es una tecnologia abierta desarrollada por Nextchip, lo que permite que multiples fabricantes la implementen sin licencia exclusiva.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>6. Cual es la resolucion del formato 4K en camaras analogicas HD?</strong>
+        <label class="opt"><input type="radio" name="q6" value="a"> a) 1920 x 1080</label>
+        <label class="opt"><input type="radio" name="q6" value="b"> b) 2560 x 1440</label>
+        <label class="opt"><input type="radio" name="q6" value="c"> c) 3840 x 2160</label>
+        <label class="opt"><input type="radio" name="q6" value="d"> d) 4096 x 2160</label>
+        <div class="explanation">El formato 4K Ultra HD en camaras analogicas corresponde a 3840 x 2160 pixeles (8 megapixeles), que es la resolucion maxima actualmente soportada por TVI, CVI y AHD.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>7. Que conector se utiliza en la mayoria de instalaciones analogicas CCTV?</strong>
+        <label class="opt"><input type="radio" name="q7" value="a"> a) BNC (Bayonet Neill-Concelman)</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> b) RJ-45</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> c) HDMI</label>
+        <label class="opt"><input type="radio" name="q7" value="d"> d) USB</label>
+        <div class="explanation">El conector BNC (Bayonet Neill-Concelman) es el estandar de conexion en sistemas analogicos CCTV. Se conecta mediante un movimiento de media vuelta (bayoneta) y garantiza unaunion segura.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>8. Cual es la impedancia del cable coaxial RG59 utilizado en CCTV?</strong>
+        <label class="opt"><input type="radio" name="q8" value="a"> a) 50 ohmios</label>
+        <label class="opt"><input type="radio" name="q8" value="b"> b) 75 ohmios</label>
+        <label class="opt"><input type="radio" name="q8" value="c"> c) 100 ohmios</label>
+        <label class="opt"><input type="radio" name="q8" value="d"> d) 300 ohmios</label>
+        <div class="explanation">El cable coaxial RG59 utilizado en CCTV tiene una impedancia de 75 ohmios, que es el estandar para transmision de video analogico.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>9. Cuantos canales tiene un DVR tipico para una oficina mediana?</strong>
+        <label class="opt"><input type="radio" name="q9" value="a"> a) 4 canales</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> b) 64 canales</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> c) 8 canales</label>
+        <label class="opt"><input type="radio" name="q9" value="d"> d) 32 canales</label>
+        <div class="explanation">Un DVR de 8 canales es la configuracion tipica para oficinas y locales medianos, ya que permite cubrir los puntos de vigilancia principales (entradas, areas de trabajo, estacionamiento) sin exceder el presupuesto.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>10. Que significa UTC en el contexto de camaras TVI?</strong>
+        <label class="opt"><input type="radio" name="q10" value="a"> a) Universal Time Coordinated</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> b) Universal Transfer Control</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> c) Up To Cloud</label>
+        <label class="opt"><input type="radio" name="q10" value="d"> d) Up the Coax</label>
+        <div class="explanation">UTC en TVI significa Up the Coax, un protocolo que permite controlar los ajustes de la camara (brillo, contraste, OSD) a traves del mismo cable coaxial que transmite el video.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>11. Cual es la distancia maxima de transmision de un formato TVI por coaxial RG59?</strong>
+        <label class="opt"><input type="radio" name="q11" value="a"> a) 500 metros</label>
+        <label class="opt"><input type="radio" name="q11" value="b"> b) 100 metros</label>
+        <label class="opt"><input type="radio" name="q11" value="c"> c) 300 metros</label>
+        <label class="opt"><input type="radio" name="q11" value="d"> d) 1000 metros</label>
+        <div class="explanation">Los formatos TVI, CVI y AHD pueden transmitir video de alta definicion hasta 500 metros por cable coaxial RG59, lo cual supera la distancia maxima de 100 metros del cable UTP de redes.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>12. Que modo de grabacion consume mas espacio en disco duro?</strong>
+        <label class="opt"><input type="radio" name="q12" value="a"> a) Por deteccion de movimiento</label>
+        <label class="opt"><input type="radio" name="q12" value="b"> b) Continua (24/7)</label>
+        <label class="opt"><input type="radio" name="q12" value="c"> c) Por horario programado</label>
+        <label class="opt"><input type="radio" name="q12" value="d"> d) Todas consumen igual</label>
+        <div class="explanation">La grabacion continua (24/7) graba sin importar si hay o no actividad, consumiendo el maximo espacio posible en disco. En contraste, la grabacion por movimiento solo graba cuando hay actividad, reduciendo significativamente el consumo de almacenamiento.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>13. Que codec de compresion es mas eficiente para sistemas DVR/XVR modernos?</strong>
+        <label class="opt"><input type="radio" name="q13" value="a"> a) MPEG-2</label>
+        <label class="opt"><input type="radio" name="q13" value="b"> b) H.264</label>
+        <label class="opt"><input type="radio" name="q13" value="c"> c) H.265 (HEVC)</label>
+        <label class="opt"><input type="radio" name="q13" value="d"> d) MJPEG</label>
+        <div class="explanation">H.265 (High Efficiency Video Coding o HEVC) ofrece una compresion hasta un 50% mas eficiente que H.264, reduciendo significativamente el espacio de almacenamiento necesario manteniendo la misma calidad de imagen.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>14. Que tipo de disco duro se utiliza tipicamente en un DVR/XVR?</strong>
+        <label class="opt"><input type="radio" name="q14" value="a"> a) SSD</label>
+        <label class="opt"><input type="radio" name="q14" value="b"> b) NVMe</label>
+        <label class="opt"><input type="radio" name="q14" value="c"> c) IDE</label>
+        <label class="opt"><input type="radio" name="q14" value="d"> d) SATA</label>
+        <div class="explanation">Los DVR/XVR utilizan discos duros SATA de 3.5 pulgadas, especialmente los modelos optimizados para videovigilancia (ej: WD Purple, Seagate SkyHawk) que soportan escritura continua 24/7.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>15. Que forma de conector BNC es mas profesional y confiable?</strong>
+        <label class="opt"><input type="radio" name="q15" value="a"> a) Directo (crimpado)</label>
+        <label class="opt"><input type="radio" name="q15" value="b"> b) Twin-lead (enroscable)</label>
+        <label class="opt"><input type="radio" name="q15" value="c"> c) Both son igualmente confiables</label>
+        <label class="opt"><input type="radio" name="q15" value="d"> d) Connector soldado es el unico profesional</label>
+        <div class="explanation">El conector BNC directo (crimpado) es la forma mas profesional y confiable de conexion. Reemplaza el conector original del cable con un BNC de compresion usando una herramienta de crimpado especial.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>16. Que resolucion corresponde a 5 megapixeles en camaras analogicas HD?</strong>
+        <label class="opt"><input type="radio" name="q16" value="a"> a) 2304 x 1296</label>
+        <label class="opt"><input type="radio" name="q16" value="b"> b) 2592 x 1944</label>
+        <label class="opt"><input type="radio" name="q16" value="c"> c) 2560 x 1440</label>
+        <label class="opt"><input type="radio" name="q16" value="d"> d) 1920 x 1080</label>
+        <div class="explanation">5 megapixeles corresponde a una resolucion de 2592 x 1944 pixeles (aproximadamente 5.04 MP), que es una de las resoluciones disponibles en formatos TVI, CVI y AHD.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="c">
+        <strong>17. Que metodo de busqueda en DVR permite filtrar grabaciones por actividad detectada?</strong>
+        <label class="opt"><input type="radio" name="q17" value="a"> a) Busqueda por fecha y hora</label>
+        <label class="opt"><input type="radio" name="q17" value="b"> b) Linea de tiempo visual</label>
+        <label class="opt"><input type="radio" name="q17" value="c"> c) Busqueda por eventos</label>
+        <label class="opt"><input type="radio" name="q17" value="d"> d) Busqueda por imagen</label>
+        <div class="explanation">La busqueda por eventos permite filtrar grabaciones donde el DVR detecto movimiento en un canal especifico, facilitando la localizacion rapida de momentos relevantes sin revisar horas de grabacion continua.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="d">
+        <strong>18. Cuantos canales BNC tiene un DVR de 32 canales?</strong>
+        <label class="opt"><input type="radio" name="q18" value="a"> a) 16</label>
+        <label class="opt"><input type="radio" name="q18" value="b"> b) 24</label>
+        <label class="opt"><input type="radio" name="q18" value="c"> c) 48</label>
+        <label class="opt"><input type="radio" name="q18" value="d"> d) 32</label>
+        <div class="explanation">Un DVR de 32 canales tiene exactamente 32 puertos BNC de entrada en su panel trasero, cada uno dedicado a recibir la senal de una camara analogica individual.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="a">
+        <strong>19. Que entrada de audio comun se encuentra en los DVR/XVR modernos?</strong>
+        <label class="opt"><input type="radio" name="q19" value="a"> a) RCA (conector de audio analogico)</label>
+        <label class="opt"><input type="radio" name="q19" value="b"> b) USB-C</label>
+        <label class="opt"><input type="radio" name="q19" value="c"> c) DisplayPort</label>
+        <label class="opt"><input type="radio" name="q19" value="d"> d) HDMI ARC</label>
+        <div class="explanation">Los DVR/XVR modernos incluyen entradas de audio RCA dedicadas en el panel trasero, que permiten conectar microfonos externos o sistemas de audio para grabar sonido junto con el video.</div>
+      </div>
+
+      <div class="quiz-q" data-answer="b">
+        <strong>20. Para que sirve el puerto USB en un DVR/XVR?</strong>
+        <label class="opt"><input type="radio" name="q20" value="a"> a) Para conectar camaras IP</label>
+        <label class="opt"><input type="radio" name="q20" value="b"> b) Para backup de evidencia en dispositivos externos</label>
+        <label class="opt"><input type="radio" name="q20" value="c"> c) Para conexion a Internet directa</label>
+        <label class="opt"><input type="radio" name="q20" value="d"> d) Para actualizar el firmware via USB</label>
+        <div class="explanation">Los puertos USB en un DVR/XVR se utilizan principalmente para realizar backup (copias de seguridad) de evidencia de video en dispositivos de almacenamiento externos como memorias USB o discos duros portatiles.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="gradeQuiz()">Calificar</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar</button>
+      <div id="result" class="quiz-score"></div>
+    </section>
+
+    <div class="card span-12 nav-bottom">
+      <a class="btn btn-outline" href="../tema_12/index.html">Anterior</a>
+      <a class="btn btn-primary" href="../tema_14/index.html">Siguiente</a>
+    </div>
+
+  </div></div></main>
+
+  <footer><b>Instructor: Ing. Gunar Castro Inigo</b><br>CTP - Curso de Redes Informaticas y Videovigilancia</footer>
+  <button class="back-top" aria-label="Volver arriba">&#8593;</button>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
